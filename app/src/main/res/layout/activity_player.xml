@@ -65,6 +65,12 @@
 		<!-- Episodes only; hidden for everything else. -->
 		<Button android:id="@+id/btnPrevEpisode" style="@style/BarButton" android:text="@string/previous_episode" android:visibility="gone" />
 		<Button android:id="@+id/btnNextEpisode" style="@style/BarButton" android:text="@string/next_episode" android:visibility="gone" />
+		<Button android:id="@+id/btnBack10" style="@style/BarButton" android:text="@string/back_10" android:visibility="gone" />
+		<Button android:id="@+id/btnBack60" style="@style/BarButton" android:text="@string/back_1_min" android:visibility="gone" />
+		<Button android:id="@+id/btnFwd10" style="@style/BarButton" android:text="@string/forward_10" android:visibility="gone" />
+		<Button android:id="@+id/btnFwd60" style="@style/BarButton" android:text="@string/forward_1_min" android:visibility="gone" />
+		<Button android:id="@+id/btnTime" style="@style/BarButton" android:text="@string/time" android:visibility="gone" />
+		<Button android:id="@+id/btnMute" style="@style/BarButton" android:text="@string/mute" />
 		<Button android:id="@+id/btnAudio" style="@style/BarButton" android:text="@string/audio_track" />
 		<Button android:id="@+id/btnSubs" style="@style/BarButton" android:text="@string/subtitles" />
 		<Button android:id="@+id/btnRecord" style="@style/BarButton" android:text="@string/record" />

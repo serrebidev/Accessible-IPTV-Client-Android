@@ -8,6 +8,13 @@ object Format {
 	fun date(ms: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ms))
 	fun dateTime(ms: Long): String = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(ms))
 
+	/** A playback position or length: "12:34", or "1:02:03" past an hour. */
+	fun duration(ms: Long): String {
+		val s = (ms.coerceAtLeast(0) / 1000).toInt()
+		return if (s >= 3600) "%d:%02d:%02d".format(java.util.Locale.US, s / 3600, s % 3600 / 60, s % 60)
+		else "%d:%02d".format(java.util.Locale.US, s / 60, s % 60)
+	}
+
 	/** "Title, 18:00 to 18:30" — one phrase a screen reader reads cleanly. */
 	fun programme(p: Programme): String = "${p.title}, ${time(p.start)} to ${time(p.stop)}"
 

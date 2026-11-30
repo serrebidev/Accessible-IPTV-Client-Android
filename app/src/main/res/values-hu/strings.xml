@@ -240,4 +240,20 @@
 	<string name="subtitle_timing_set">Felirat időzítése: %1$d ms</string>
 	<string name="subtitle_timing_invalid">Nem szám</string>
 	<string name="reset_timing">Visszaállítás</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">Némítás</string>
+	<string name="unmute">Némítás ki</string>
+	<string name="muted">Némítva</string>
+	<string name="unmuted">Némítás kikapcsolva</string>
+	<string name="back_10">Vissza 10 mp</string>
+	<string name="forward_10">Előre 10 mp</string>
+	<string name="back_1_min">Vissza 1 perc</string>
+	<string name="forward_1_min">Előre 1 perc</string>
+	<string name="time">Idő</string>
+	<string name="time_position">%1$s / %2$s, még %3$s</string>
+	<string name="time_unknown">Még nincs idő.</string>
+	<string name="add_to_calendar">Hozzáadás a naptárhoz</string>
+	<string name="no_calendar_app">Nincs naptáralkalmazás.</string>
+	<string name="not_enough_space">Nincs elég hely. %1$s szabad.</string>
 </resources>

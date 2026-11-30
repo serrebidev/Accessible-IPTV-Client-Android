@@ -28,6 +28,8 @@ Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergang
 
 Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Minuten vor Beginn kommt eine Benachrichtigung. Mehr, Erinnerungen listet sie auf; wähle eine aus, um sie zu löschen.
 
+Zu den Aktionen eines Programms gehört „Zum Kalender hinzufügen“: Die Kalender-App öffnet sich mit Titel, Sender und Zeiten.
+
 # Player
 
 Tasten: Pause, Ton, Untertitel, Aufnehmen, Streamen, Vollbild, Schließen. Tastatur: Wiedergabe/Pause, A für Ton, S für Untertitel, F für Vollbild.
@@ -48,6 +50,8 @@ Eine Folge hat die Schaltflächen Vorherige Folge und Nächste Folge; die Medien
 
 Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing verschiebt Untertitel mit einer positiven Zahl von Millisekunden nach hinten, mit einer negativen nach vorn (nur geladene Dateien). Zurücksetzen setzt 0.
 
+„Stumm“ schaltet den Ton aus und hält ihn über Senderwechsel und Wiederverbindungen hinweg aus, bis Sie ihn wieder einschalten. Bei Filmen, Episoden, Catch-up und Aufnahmen gibt es außerdem Zurück- und Vor-Tasten (10 Sekunden oder 1 Minute) und eine Zeit-Taste, die vergangene, gesamte und verbleibende Zeit ansagt. Live hat keine Suchtasten.
+
 # Aufnahmen
 
 Gespeichert in Movies/AccessibleIPTV. Laufende Aufnahmen stehen oben; aktivieren stoppt sie.
@@ -57,6 +61,8 @@ Geplante Aufnahmen laufen 2 Minuten über das Ende und überstehen einen Neustar
 Ein Mediathek-Download, der zu früh endet, wird neu geladen.
 
 HLS-Anfragen werden nacheinander ausgeführt. Downloads benötigen den Stream für sich allein.
+
+Aufnehmen und Herunterladen brauchen mindestens 256 MB frei dort, wo Aufnahmen gespeichert werden. Reicht es nicht, verweigert die App und sagt, wie viel frei ist.
 
 # Einstellungen
 

@@ -247,4 +247,20 @@
 	<string name="subtitle_timing_set">Sincronização das legendas %1$d ms</string>
 	<string name="subtitle_timing_invalid">Não é um número</string>
 	<string name="reset_timing">Redefinir</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">Silenciar</string>
+	<string name="unmute">Ativar som</string>
+	<string name="muted">Silenciado</string>
+	<string name="unmuted">Som ativado</string>
+	<string name="back_10">Voltar 10 s</string>
+	<string name="forward_10">Avançar 10 s</string>
+	<string name="back_1_min">Voltar 1 min</string>
+	<string name="forward_1_min">Avançar 1 min</string>
+	<string name="time">Tempo</string>
+	<string name="time_position">%1$s de %2$s, restam %3$s</string>
+	<string name="time_unknown">Sem tempo ainda.</string>
+	<string name="add_to_calendar">Adicionar ao calendário</string>
+	<string name="no_calendar_app">Nenhum app de calendário.</string>
+	<string name="not_enough_space">Espaço insuficiente. %1$s livres.</string>
 </resources>

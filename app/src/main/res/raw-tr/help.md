@@ -28,6 +28,8 @@ Eylemler menüsü: favori, ayrıntılar, rehber, kaydet veya kaydı durdur, indi
 
 Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan 5 dakika önce bildirim gelir. Diğer, Hatırlatıcılar bunları listeler; iptal etmek için birini seçin.
 
+Bir programın eylemleri arasında «Takvime ekle» vardır: takvim uygulamanızı başlık, kanal ve saatler dolu olarak açar.
+
 # Oynatıcı
 
 Düğmeler: Duraklat, Ses, Altyazı, Kaydet, Yayınla, Tam ekran, Kapat. Tuşlar: oynat/duraklat, ses için A, altyazı için S, tam ekran için F.
@@ -48,6 +50,8 @@ Bir bölümde Önceki bölüm ve Sonraki bölüm düğmeleri vardır; medya iler
 
 Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı zamanlaması altyazıları pozitif bir milisaniye sayısıyla geciktirir, negatif sayıyla öne alır (yalnızca yüklenen dosyalar). Sıfırla 0 yapar.
 
+«Sessize al» sesi kapatır ve sesi açana kadar kanallar ve yeniden bağlantılar arasında kapalı tutar. Filmlerde, bölümlerde, catch-up ve kayıtlarda Geri ve İleri düğmeleri (10 saniye veya 1 dakika) ve geçen, toplam ve kalan süreyi söyleyen bir «Süre» düğmesi de vardır. Canlıda arama düğmesi yoktur.
+
 # Kayıtlar
 
 Movies/AccessibleIPTV klasörüne kaydedilir. Süren kayıtlar en üsttedir; durdurmak için birini etkinleştirin.
@@ -57,6 +61,8 @@ Planlı kayıtlar bitişten 2 dakika sonrasına kadar sürer ve yeniden başlatm
 Erken biten bir geri izleme indirmesi yeniden indirilir.
 
 HLS istekleri sırayla gerçekleştirilir. İndirmeler yayını tek başına kullanır.
+
+Kayıt ve indirme, kayıtların saklandığı yerde en az 256 MB boş alan ister. Yetersizse uygulama reddeder ve ne kadar boş alan olduğunu söyler.
 
 # Ayarlar
 

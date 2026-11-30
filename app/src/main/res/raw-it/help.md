@@ -28,6 +28,8 @@ In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i prog
 
 Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifica 5 minuti prima dell'inizio. Altro, Promemoria li elenca; scegline uno per annullarlo.
 
+Le azioni di un programma includono «Aggiungi al calendario»: apre l’app calendario con titolo, canale e orari già inseriti.
+
 # Lettore
 
 Pulsanti: Pausa, Audio, Sottotitoli, Registra, Trasmetti, Schermo intero, Chiudi. Tasti: riproduci/pausa, A per l’audio, S per i sottotitoli, F per lo schermo intero.
@@ -48,6 +50,8 @@ Un episodio ha i pulsanti Episodio precedente ed Episodio successivo; i tasti mu
 
 Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione sottotitoli li ritarda con un numero positivo di millisecondi, o li anticipa con uno negativo (solo file caricati). Ripristina imposta 0.
 
+«Silenzia» spegne l’audio e lo tiene spento tra canali e riconnessioni finché non lo riattivi. Per film, episodi, catch-up e registrazioni ci sono anche i pulsanti Indietro e Avanti (10 secondi o 1 minuto) e un pulsante «Tempo» che dice trascorso, totale e restante. Il live non ha pulsanti di ricerca.
+
 # Registrazioni
 
 Salvate in Movies/AccessibleIPTV. Le registrazioni in corso sono in cima; attivane una per fermarla.
@@ -57,6 +61,8 @@ Le registrazioni programmate durano 2 minuti oltre la fine e sopravvivono a un r
 Un download replay che finisce in anticipo viene riscaricato.
 
 Le richieste HLS vengono eseguite una alla volta. I download richiedono l’uso esclusivo del flusso.
+
+Registrare e scaricare richiedono almeno 256 MB liberi dove vengono salvate le registrazioni. Quando non bastano, l’app rifiuta e dice quanto spazio è libero.
 
 # Impostazioni
 

@@ -30,9 +30,11 @@ On now lists everything airing. A channel's guide plays past programmes marked c
 
 A programme that has not started has Remind me in its actions: a notification comes 5 minutes before it starts. More, Reminders lists them; pick one to cancel it.
 
+A programme’s actions include Add to calendar: it opens your calendar app with the title, channel and times filled in.
+
 # Player
 
-Buttons: Pause, Audio, Subtitles, Record, Cast, Full screen, Close. Keys: play/pause, A for audio, S for subtitles, F for full screen.
+Buttons: Pause, seek and Time on seekable media, Mute, Audio, Subtitles, Record, Cast, Full screen, Close. Keys: play/pause, A for audio, S for subtitles, F for full screen.
 
 Full screen hides the buttons. Tap, Back, OK or F brings them back.
 
@@ -50,6 +52,8 @@ An episode has Previous episode and Next episode buttons; the media next and pre
 
 Subtitles, Subtitle file loads an SRT or WebVTT file. Subtitle timing moves subtitles later with a positive number of milliseconds, or earlier with a negative one (loaded files only). Reset sets 0.
 
+Mute turns the sound off and keeps it off across channels and reconnects until you unmute. On movies, episodes, catch-up and recordings there are also Back and Forward buttons (10 seconds or 1 minute) and a Time button that says elapsed, total and remaining. Live has no seek buttons.
+
 # Recordings
 
 Saved to Movies/AccessibleIPTV. Recordings in progress are listed first; activate one to stop it.
@@ -59,6 +63,8 @@ Scheduled recordings run 2 minutes past the end and survive a restart. Change th
 A catch-up download that ends early is fetched again.
 
 HLS requests run one at a time. Downloads need the stream to themselves.
+
+Recording and downloading need at least 256 MB free where recordings are saved. When there is not enough, the app refuses and says how much is free.
 
 # Settings
 

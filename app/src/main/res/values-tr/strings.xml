@@ -240,4 +240,20 @@
 	<string name="subtitle_timing_set">Altyazı zamanlaması %1$d ms</string>
 	<string name="subtitle_timing_invalid">Sayı değil</string>
 	<string name="reset_timing">Sıfırla</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">Sessize al</string>
+	<string name="unmute">Sesi aç</string>
+	<string name="muted">Sessizde</string>
+	<string name="unmuted">Ses açık</string>
+	<string name="back_10">10 sn geri</string>
+	<string name="forward_10">10 sn ileri</string>
+	<string name="back_1_min">1 dk geri</string>
+	<string name="forward_1_min">1 dk ileri</string>
+	<string name="time">Süre</string>
+	<string name="time_position">%2$s içinde %1$s, kalan %3$s</string>
+	<string name="time_unknown">Henüz süre yok.</string>
+	<string name="add_to_calendar">Takvime ekle</string>
+	<string name="no_calendar_app">Takvim uygulaması yok.</string>
+	<string name="not_enough_space">Yer yetersiz. Boş: %1$s.</string>
 </resources>

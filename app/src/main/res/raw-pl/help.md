@@ -28,6 +28,8 @@ Teraz pokazuje wszystko, co jest nadawane. Program kanału odtwarza minione audy
 
 Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomienie przychodzi 5 minut przed początkiem. Więcej, Przypomnienia pokazuje listę; wybierz jedno, aby je anulować.
 
+Akcje programu obejmują «Dodaj do kalendarza»: otwiera aplikację kalendarza z wpisanym tytułem, kanałem i godzinami.
+
 # Odtwarzacz
 
 Przyciski: Pauza, Dźwięk, Napisy, Nagraj, Przesyłaj, Pełny ekran, Zamknij. Klawisze: odtwórz/pauza, A dla dźwięku, S dla napisów, F dla pełnego ekranu.
@@ -48,6 +50,8 @@ Odcinek ma przyciski Poprzedni odcinek i Następny odcinek; klawisze multimedial
 
 Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opóźnia napisy o dodatnią liczbę milisekund albo przyspiesza o ujemną (tylko wczytane pliki). Resetuj ustawia 0.
 
+«Wycisz» wyłącza dźwięk i utrzymuje go wyłączonym przy zmianie kanałów i ponownych połączeniach, aż wyłączysz wyciszenie. Przy filmach, odcinkach, catch-up i nagraniach są też przyciski Cofnij i Do przodu (10 sekund lub 1 minuta) oraz przycisk «Czas», który podaje czas miniony, całkowity i pozostały. Transmisja na żywo nie ma przycisków przewijania.
+
 # Nagrania
 
 Zapisywane w Movies/AccessibleIPTV. Trwające nagrania są na początku; aktywuj jedno, aby je zatrzymać.
@@ -57,6 +61,8 @@ Zaplanowane nagrania trwają 2 minuty po końcu i przetrwają ponowne uruchomien
 Pobieranie z archiwum, które skończy się za wcześnie, jest ponawiane.
 
 Żądania HLS są wykonywane pojedynczo. Pobieranie wymaga wyłącznego dostępu do strumienia.
+
+Nagrywanie i pobieranie wymagają co najmniej 256 MB wolnego miejsca tam, gdzie zapisują się nagrania. Gdy go brakuje, aplikacja odmawia i podaje, ile jest wolnego.
 
 # Ustawienia
 

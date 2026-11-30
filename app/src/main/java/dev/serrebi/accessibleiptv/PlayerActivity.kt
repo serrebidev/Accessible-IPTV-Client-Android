@@ -114,6 +114,9 @@ class PlayerActivity : AppCompatActivity() {
 	private var castContext: CastContext? = null
 	private lateinit var status: TextView
 	private lateinit var pause: Button
+	private lateinit var mute: Button
+	/** Seek buttons, shown only for seekable media (not live). */
+	private val seekIds = listOf(R.id.btnBack10, R.id.btnBack60, R.id.btnFwd10, R.id.btnFwd60, R.id.btnTime)
 	private var channelKey = ""
 	private var autoTrackDone = false
 	private lateinit var cushion: Cushion
@@ -324,6 +327,7 @@ class PlayerActivity : AppCompatActivity() {
 		val item = MediaItem.Builder().setUri(plain).setMimeType(mimeOf(plain)).build()
 		player.setMediaItem(item)
 		player.addListener(listener)
+		applyMute()
 		if (!restoringChannel) player.prepare()
 		if (!live && channelKey.isNotEmpty() && !catchup) {
 			app.prefs.resume.firstOrNull { it.first == channelKey }?.second?.takeIf { it > 5_000 }?.let { player.seekTo(it) }
@@ -357,6 +361,19 @@ class PlayerActivity : AppCompatActivity() {
 				player.play()
 			}
 		}
+		mute = findViewById(R.id.btnMute)
+		applyMute()
+		mute.setOnClickListener {
+			app.prefs.muted = !app.prefs.muted
+			applyMute()
+			say(getString(if (app.prefs.muted) R.string.muted else R.string.unmuted), 2)
+		}
+		findViewById<Button>(R.id.btnBack10).setOnClickListener { seekBy(-10_000) }
+		findViewById<Button>(R.id.btnBack60).setOnClickListener { seekBy(-60_000) }
+		findViewById<Button>(R.id.btnFwd10).setOnClickListener { seekBy(10_000) }
+		findViewById<Button>(R.id.btnFwd60).setOnClickListener { seekBy(60_000) }
+		findViewById<Button>(R.id.btnTime).setOnClickListener { sayTime() }
+		updateSeekButtons()
 		castButton = findViewById(R.id.btnCast)
 		castButton.setOnClickListener { cast() }
 		findViewById<Button>(R.id.btnAudio).setOnClickListener { chooseAudio() }
@@ -375,8 +392,10 @@ class PlayerActivity : AppCompatActivity() {
 				}
 				!Recorder.canStart(c) -> say(getString(R.string.stream_busy), 1)
 				else -> {
-					Recorder.start(this, c, app.epg.nowNext(c).now?.title.orEmpty())
-					say(getString(R.string.recording_channel, c.name), 2)
+					val low = Recorder.lowSpace(this)
+					if (low != null) say(low, 1)
+					else if (Recorder.start(this, c, app.epg.nowNext(c).now?.title.orEmpty())) say(getString(R.string.recording_channel, c.name), 2)
+					else say(Recorder.lowSpace(this) ?: getString(R.string.recording_failed, c.name), 1)
 				}
 			}
 			updateRecordButton()
@@ -406,6 +425,8 @@ class PlayerActivity : AppCompatActivity() {
 			status.removeCallbacks(watchdog)
 			status.post(watchdog)
 			player.prepare()
+			applyMute()
+			updateSeekButtons()
 			if (live) status.post(pace)
 			showProgramme(announce = false)
 		}
@@ -485,6 +506,42 @@ class PlayerActivity : AppCompatActivity() {
 		val loud = app.prefs.announceLevel >= priority
 		status.accessibilityLiveRegion = if (loud) View.ACCESSIBILITY_LIVE_REGION_POLITE else View.ACCESSIBILITY_LIVE_REGION_NONE
 		status.text = text
+	}
+
+	/** Seekable media: movies, episodes, catch-up and recordings — everything that is not live. */
+	private fun seekable() = !live
+
+	/** Shows the seek buttons for seekable media only; live gets none (GONE, not dimmed). */
+	private fun updateSeekButtons() {
+		val v = if (seekable()) View.VISIBLE else View.GONE
+		for (id in seekIds) findViewById<View>(id).visibility = v
+	}
+
+	private fun seekBy(deltaMs: Long) {
+		if (!seekable()) return
+		val duration = player.duration
+		var target = player.currentPosition + deltaMs
+		if (target < 0) target = 0
+		if (duration != C.TIME_UNSET && duration > 0 && target > duration) target = duration
+		player.seekTo(target)
+	}
+
+	/** The Time button speaks where playback is: elapsed, total, remaining. */
+	private fun sayTime() {
+		val duration = player.duration
+		if (duration == C.TIME_UNSET || duration <= 0) return say(getString(R.string.time_unknown), 1)
+		val at = player.currentPosition.coerceIn(0, duration)
+		say(getString(R.string.time_position, Format.duration(at), Format.duration(duration), Format.duration(duration - at)), 2)
+	}
+
+	/**
+	 * Applies the saved mute to the player and the button. The setting lives in prefs, so it
+	 * survives channel changes (a new player) and reconnects (this player re-prepares).
+	 */
+	private fun applyMute() {
+		if (!this::player.isInitialized || !this::mute.isInitialized) return
+		player.volume = if (app.prefs.muted) 0f else 1f
+		mute.setText(if (app.prefs.muted) R.string.unmute else R.string.mute)
 	}
 
 	/** The Record button says what pressing it will do, including for a recording already running. */
@@ -868,6 +925,7 @@ class PlayerActivity : AppCompatActivity() {
 		updateRecordButton()
 		if (!pausedByStop || player.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE) return
 		pausedByStop = false
+		applyMute()
 		if (restoringChannel) return
 		if (!reclaimStream()) return say(getString(R.string.stream_busy), 1)
 		// The player was stopped while away: this open is a fresh start, not a recovery.

@@ -28,6 +28,8 @@ Ahora muestra todo lo que se emite. La guía de un canal reproduce los programas
 
 Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una notificación 5 minutos antes de que empiece. Más, Recordatorios los muestra; elige uno para cancelarlo.
 
+Las acciones de un programa incluyen «Añadir al calendario»: abre tu aplicación de calendario con el título, el canal y los horarios rellenos.
+
 # Reproductor
 
 Botones: Pausa, Audio, Subtítulos, Grabar, Enviar, Pantalla completa, Cerrar. Teclas: reproducir/pausa, A para audio, S para subtítulos, F para pantalla completa.
@@ -48,6 +50,8 @@ Un episodio tiene los botones Episodio anterior y Episodio siguiente; las teclas
 
 Subtítulos, Archivo de subtítulos carga un archivo SRT o WebVTT. Sincronización de subtítulos los retrasa con un número positivo de milisegundos, o los adelanta con uno negativo (solo archivos cargados). Restablecer pone 0.
 
+«Silenciar» apaga el sonido y lo mantiene apagado entre canales y reconexiones hasta que lo actives. En películas, episodios, repeticiones y grabaciones también hay botones de retroceso y avance (10 segundos o 1 minuto) y un botón «Tiempo» que dice el transcurrido, el total y el restante. El directo no tiene botones de búsqueda.
+
 # Grabaciones
 
 Se guardan en Movies/AccessibleIPTV. Las grabaciones en curso aparecen primero; activa una para detenerla.
@@ -57,6 +61,8 @@ Las grabaciones programadas siguen 2 minutos tras el final y sobreviven a un rei
 Una descarga en diferido que termina antes de tiempo se vuelve a descargar.
 
 Las solicitudes HLS se realizan de una en una. Las descargas necesitan el uso exclusivo de la transmisión.
+
+Grabar y descargar necesitan al menos 256 MB libres donde se guardan las grabaciones. Cuando no hay suficiente, la aplicación se niega y dice cuánto hay libre.
 
 # Ajustes
 

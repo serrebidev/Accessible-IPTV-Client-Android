@@ -28,6 +28,8 @@ A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága l
 
 A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 perccel a kezdés előtt értesítés érkezik. A Továbbiak, Emlékeztetők felsorolja őket; válasszon egyet a törléséhez.
 
+Egy műsor műveletei közt ott a „Hozzáadás a naptárhoz”: megnyitja a naptáralkalmazást a címmel, a csatornával és az időkkel kitöltve.
+
 # Lejátszó
 
 Gombok: Szünet, Hang, Feliratok, Rögzítés, Átküldés, Teljes képernyő, Bezárás. Billentyűk: lejátszás/szünet, A a hanghoz, S a feliratokhoz, F a teljes képernyőhöz.
@@ -48,6 +50,8 @@ Az epizódnak Előző epizód és Következő epizód gombja van; a médiabillen
 
 A Feliratok, Feliratfájl SRT vagy WebVTT fájlt tölt be. A Felirat időzítése pozitív ezredmásodperccel későbbre, negatívval korábbra teszi a feliratokat (csak betöltött fájlnál). A Visszaállítás 0-ra állítja.
 
+A „Némítás” kikapcsolja a hangot, és csatornaváltásokon és újracsatlakozásokon át is kikapcsolva tartja, amíg ki nem kapcsolja a némítást. Filmeknél, epizódoknál, catch-upnál és rögzítéseknél Vissza és Előre gombok (10 másodperc vagy 1 perc) és egy „Idő” gomb is van, amely bemondja az eltelt, a teljes és a hátralévő időt. Élő adásnál nincsenek keresőgombok.
+
 # Rögzítések
 
 Mentés helye: Movies/AccessibleIPTV. A folyamatban lévő rögzítések elöl vannak; aktiváljon egyet a leállításához.
@@ -57,6 +61,8 @@ Az ütemezett rögzítések a vége után még 2 percig futnak, és túlélik az
 Az idő előtt véget ért visszajátszás-letöltést újra letölti.
 
 A HLS-kérések egymás után futnak. A letöltések kizárólagosan használják az adatfolyamot.
+
+A rögzítéshez és letöltéshez legalább 256 MB szabad hely kell ott, ahová a rögzítések mentődnek. Ha nincs elég, az alkalmazás elutasítja, és bemondja, mennyi a szabad hely.
 
 # Beállítások
 

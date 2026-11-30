@@ -27,6 +27,29 @@ object Recorder {
 	const val NOTIF_CHANNEL = "recordings"
 	const val FOLDER = "Movies/AccessibleIPTV"
 
+	/** A recording or download is refused below this much free space at the recordings location. */
+	const val MIN_FREE_BYTES = 256L * 1024 * 1024
+
+	/** The threshold rule, pure so the unit tests can pin it. */
+	fun enoughSpace(freeBytes: Long) = freeBytes >= MIN_FREE_BYTES
+
+	/**
+	 * Free bytes on the volume that holds Movies/AccessibleIPTV (where MediaStore writes):
+	 * usable space of the first folder that exists on the way up from the Movies folder.
+	 * Unknown reads as plenty: a probe failure must not refuse every recording.
+	 */
+	fun freeBytes(): Long = runCatching {
+		val movies = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES)
+		generateSequence(movies) { it.parentFile }.firstOrNull { it.exists() }?.usableSpace ?: Long.MAX_VALUE
+	}.getOrDefault(Long.MAX_VALUE)
+
+	/** The refusal line naming the free space, or null when a recording may start. */
+	fun lowSpace(c: Context): String? {
+		val free = freeBytes()
+		return if (enoughSpace(free)) null
+		else c.getString(R.string.not_enough_space, android.text.format.Formatter.formatShortFileSize(c, free))
+	}
+
 	data class Scheduled(val id: Int, val channelKey: String, val name: String, val title: String, val start: Long, val end: Long) {
 		fun toJson() = JSONObject().put("id", id).put("ch", channelKey).put("n", name).put("t", title).put("s", start).put("e", end)
 		companion object {
@@ -63,23 +86,27 @@ object Recorder {
 		)
 	}
 
-	/** Starts recording now. [endMs] 0 = until stopped. */
-	fun start(c: Context, ch: Channel, title: String, endMs: Long = 0) {
+	/** Starts recording now. [endMs] 0 = until stopped. False when refused for low space. */
+	fun start(c: Context, ch: Channel, title: String, endMs: Long = 0): Boolean {
+		if (lowSpace(c) != null) return false
 		val i = Intent(c, RecordService::class.java)
 			.putExtra("key", ch.key).putExtra("url", ch.url).putExtra("name", ch.name)
 			.putExtra("title", title).putExtra("end", endMs)
 		askNotifications(c)
 		c.startForegroundService(i)
+		return true
 	}
 
-	/** Saves a catch-up programme or any finite URL to a file (catch-up downloads). */
-	fun download(c: Context, url: String, name: String, title: String, expectMs: Long = 0) {
+	/** Saves a catch-up programme or any finite URL to a file (catch-up downloads). False when refused for low space. */
+	fun download(c: Context, url: String, name: String, title: String, expectMs: Long = 0): Boolean {
+		if (lowSpace(c) != null) return false
 		askNotifications(c)
 		c.startForegroundService(
 			Intent(c, RecordService::class.java)
 				.putExtra("key", "dl:" + url.hashCode()).putExtra("url", url).putExtra("name", name)
 				.putExtra("title", title).putExtra("end", 0L).putExtra("expect", expectMs),
 		)
+		return true
 	}
 
 	/** Stops one recording or download; what was written is kept. */
@@ -235,10 +262,10 @@ object Recorder {
 						app.channel(s.channelKey)
 					}
 					if (ch != null) {
-						start(c, ch, s.title, s.end)
 						// Only a recording that really started is done with; a failed one stays on
 						// the Recordings screen instead of vanishing without a trace.
-						save(c, scheduled(c).filter { it.id != s.id })
+						if (start(c, ch, s.title, s.end)) save(c, scheduled(c).filter { it.id != s.id })
+						else failed(c, s.name)
 					} else failed(c, s.name)
 				} catch (e: Exception) {
 					// Android refused the background start (no exact-alarm exemption) or the playlist could not load.

@@ -247,4 +247,20 @@
 	<string name="subtitle_timing_set">Synchronisation des sous-titres %1$d ms</string>
 	<string name="subtitle_timing_invalid">Ce n\'est pas un nombre</string>
 	<string name="reset_timing">Réinitialiser</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">Couper le son</string>
+	<string name="unmute">Rétablir le son</string>
+	<string name="muted">Son coupé</string>
+	<string name="unmuted">Son rétabli</string>
+	<string name="back_10">Reculer de 10 s</string>
+	<string name="forward_10">Avancer de 10 s</string>
+	<string name="back_1_min">Reculer de 1 min</string>
+	<string name="forward_1_min">Avancer de 1 min</string>
+	<string name="time">Temps</string>
+	<string name="time_position">%1$s sur %2$s, encore %3$s</string>
+	<string name="time_unknown">Pas encore de temps.</string>
+	<string name="add_to_calendar">Ajouter au calendrier</string>
+	<string name="no_calendar_app">Aucune application de calendrier.</string>
+	<string name="not_enough_space">Espace insuffisant. %1$s libre.</string>
 </resources>

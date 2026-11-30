@@ -28,6 +28,8 @@ No ar lista tudo o que está passando. O guia de um canal reproduz programas pas
 
 Um programa que ainda não começou tem Lembrar-me nas ações: uma notificação chega 5 minutos antes do início. Mais, Lembretes lista os lembretes; escolha um para cancelá-lo.
 
+As ações de um programa incluem «Adicionar ao calendário»: abre seu app de calendário com título, canal e horários preenchidos.
+
 # Player
 
 Botões: Pausar, Áudio, Legendas, Gravar, Transmitir, Tela cheia, Fechar. Teclas: reproduzir/pausar, A para áudio, S para legendas, F para tela cheia.
@@ -48,6 +50,8 @@ Um episódio tem os botões Episódio anterior e Próximo episódio; as teclas d
 
 Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização das legendas atrasa as legendas com um número positivo de milissegundos, ou adianta com um negativo (só arquivos carregados). Redefinir volta a 0.
 
+«Silenciar» desliga o som e o mantém desligado entre canais e reconexões até você ativar o som. Em filmes, episódios, catch-up e gravações há também botões Voltar e Avançar (10 segundos ou 1 minuto) e um botão «Tempo» que diz o decorrido, o total e o restante. O ao vivo não tem botões de busca.
+
 # Gravações
 
 Salvas em Movies/AccessibleIPTV. As gravações em andamento aparecem primeiro; ative uma para pará-la.
@@ -57,6 +61,8 @@ Gravações agendadas continuam 2 minutos após o fim e sobrevivem a uma reinici
 Um download de reprise que termina antes da hora é baixado de novo.
 
 As solicitações HLS são feitas uma de cada vez. Os downloads precisam de uso exclusivo da transmissão.
+
+Gravar e baixar exigem pelo menos 256 MB livres onde as gravações são salvas. Quando não há o suficiente, o app recusa e diz quanto está livre.
 
 # Configurações
 

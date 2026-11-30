@@ -134,6 +134,10 @@ class Prefs(context: Context) {
 	var autoNextEpisode: Boolean
 		get() = sp.getBoolean("autoNextEpisode", false)
 		set(v) = sp.edit { putBoolean("autoNextEpisode", v) }
+	/** Player mute: kept across channels and restarts, applied to every new player. */
+	var muted: Boolean
+		get() = sp.getBoolean("muted", false)
+		set(v) = sp.edit { putBoolean("muted", v) }
 
 	/** Live channels played, newest first; [0] is the one on now, [1] the previous channel. */
 	var recent: List<String>
@@ -168,7 +172,7 @@ class Prefs(context: Context) {
 			val v = all.getJSONObject(k)
 			val type = when (k) {
 				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions" -> "s"
-				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode" -> "b"
+				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode", "muted" -> "b"
 				"bufferSeconds", "maxBufferSeconds" -> "f"
 				"epgDaysAhead", "guideFingerprint", "prePad", "postPad", "announceLevel" -> "i"
 				"lastUpdateCheck", "lastEpgImport" -> "l"

@@ -22,8 +22,10 @@ class EpisodesActivity : ListScreen() {
 				RowAction(getString(R.string.download)) {
 					if (!Recorder.canStart(ep)) status.status(getString(R.string.stream_busy))
 					else {
-						Recorder.download(this, ep.url, showName, ep.name)
-						status.status(getString(R.string.downloading, ep.name))
+						val low = Recorder.lowSpace(this)
+						if (low != null) status.status(low)
+						else if (Recorder.download(this, ep.url, showName, ep.name)) status.status(getString(R.string.downloading, ep.name))
+						else status.status(Recorder.lowSpace(this) ?: getString(R.string.recording_failed, ep.name))
 					}
 				},
 			)

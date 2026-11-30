@@ -175,16 +175,20 @@ class MainActivity : AppCompatActivity() {
 				// One provider stream per device: say so instead of starting nothing.
 				if (!Recorder.canStart(ch)) status.status(getString(R.string.stream_busy))
 				else {
-					Recorder.start(this, ch, app.epg.nowNext(ch).now?.title.orEmpty())
-					status.status(getString(R.string.recording_channel, ch.name))
+					val low = Recorder.lowSpace(this)
+					if (low != null) status.status(low)
+					else if (Recorder.start(this, ch, app.epg.nowNext(ch).now?.title.orEmpty())) status.status(getString(R.string.recording_channel, ch.name))
+					else status.status(Recorder.lowSpace(this) ?: getString(R.string.recording_failed, ch.name))
 				}
 			}
 		} else if (ch.kind == Channel.KIND_MOVIE || ch.kind == Channel.KIND_EPISODE) {
 			out += RowAction(getString(R.string.download)) {
 				if (!Recorder.canStart(ch)) status.status(getString(R.string.stream_busy))
 				else {
-					Recorder.download(this, ch.url, ch.name, "")
-					status.status(getString(R.string.downloading, ch.name))
+					val low = Recorder.lowSpace(this)
+					if (low != null) status.status(low)
+					else if (Recorder.download(this, ch.url, ch.name, "")) status.status(getString(R.string.downloading, ch.name))
+					else status.status(Recorder.lowSpace(this) ?: getString(R.string.recording_failed, ch.name))
 				}
 			}
 		}

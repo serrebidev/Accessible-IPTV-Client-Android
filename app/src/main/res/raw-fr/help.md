@@ -28,6 +28,8 @@ En ce moment liste tout ce qui est diffusé. Le guide d’une chaîne lit les pr
 
 Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une notification arrive 5 minutes avant le début. Plus, Rappels les liste ; choisissez-en un pour l'annuler.
 
+Les actions d’un programme comprennent « Ajouter au calendrier » : votre application de calendrier s’ouvre avec le titre, la chaîne et les horaires remplis.
+
 # Lecteur
 
 Boutons : Pause, Audio, Sous-titres, Enregistrer, Caster, Plein écran, Fermer. Touches : lecture/pause, A pour l’audio, S pour les sous-titres, F pour le plein écran.
@@ -48,6 +50,8 @@ Un épisode a les boutons Épisode précédent et Épisode suivant ; les touches
 
 Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisation des sous-titres les retarde avec un nombre positif de millisecondes, ou les avance avec un nombre négatif (fichiers chargés uniquement). Réinitialiser remet 0.
 
+« Couper le son » coupe le son et le garde coupé d’une chaîne à l’autre et après les reconnexions jusqu’à ce que vous le rétablissiez. Pour les films, les épisodes, le rattrapage et les enregistrements, il y a aussi des boutons Reculer et Avancer (10 secondes ou 1 minute) et un bouton « Temps » qui dit le temps écoulé, total et restant. Le direct n’a pas de boutons de recherche.
+
 # Enregistrements
 
 Enregistrés dans Movies/AccessibleIPTV. Les enregistrements en cours sont listés en premier ; activez-en un pour l’arrêter.
@@ -57,6 +61,8 @@ Les enregistrements programmés continuent 2 minutes après la fin et survivent 
 Un téléchargement de replay qui s’arrête trop tôt est relancé.
 
 Les requêtes HLS sont effectuées une à une. Les téléchargements nécessitent l’usage exclusif du flux.
+
+L’enregistrement et le téléchargement demandent au moins 256 Mo libres là où les enregistrements sont sauvés. Quand il n’y en a pas assez, l’application refuse et dit combien il en reste.
 
 # Réglages
 

@@ -233,4 +233,20 @@
 	<string name="subtitle_timing_set">字幕同步 %1$d 毫秒</string>
 	<string name="subtitle_timing_invalid">不是数字</string>
 	<string name="reset_timing">重置</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">静音</string>
+	<string name="unmute">取消静音</string>
+	<string name="muted">已静音</string>
+	<string name="unmuted">未静音</string>
+	<string name="back_10">后退 10 秒</string>
+	<string name="forward_10">前进 10 秒</string>
+	<string name="back_1_min">后退 1 分钟</string>
+	<string name="forward_1_min">前进 1 分钟</string>
+	<string name="time">时间</string>
+	<string name="time_position">%1$s / %2$s，还剩 %3$s</string>
+	<string name="time_unknown">尚无时间。</string>
+	<string name="add_to_calendar">添加到日历</string>
+	<string name="no_calendar_app">没有日历应用。</string>
+	<string name="not_enough_space">空间不足。可用 %1$s。</string>
 </resources>
