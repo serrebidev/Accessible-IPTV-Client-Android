@@ -32,6 +32,8 @@ Um programa que ainda não começou tem Lembrar-me nas ações: uma notificaçã
 
 As ações de um programa incluem «Adicionar ao calendário»: abre seu app de calendário com título, canal e horários preenchidos.
 
+Atribuir guia de programas, nas ações de um canal ao vivo, permite escolher o canal do guia para esse canal. Pesquise por nome ou ID do guia e escolha um, ou escolha Usar correspondência automática para remover a escolha. A escolha é salva para aquela lista e se aplica aos rótulos dos programas, às visualizações do guia, às pesquisas e às gravações agendadas. Se o guia escolhido desaparecer após uma atualização, o canal ficará sem programas até você escolher outro ou restaurar a correspondência automática.
+
 # Player
 
 Botões: Pausar, Áudio, Legendas, Gravar, Transmitir, Tela cheia, Fechar. Teclas: reproduzir/pausar, A para áudio, S para legendas, F para tela cheia.

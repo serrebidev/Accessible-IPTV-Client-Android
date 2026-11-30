@@ -32,6 +32,8 @@ Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una 
 
 Las acciones de un programa incluyen «Añadir al calendario»: abre tu aplicación de calendario con el título, el canal y los horarios rellenos.
 
+Asignar guía de programas, en las acciones de un canal en directo, te permite elegir el canal de la guía para ese canal. Busca por nombre o ID de la guía y elige uno, o elige Usar coincidencia automática para quitar la elección. La elección se guarda para esa lista y se aplica a las etiquetas de programas, las vistas de la guía, las búsquedas y las grabaciones programadas. Si la guía elegida desaparece tras una actualización, el canal no tendrá programas hasta que elijas otra o restaures la coincidencia automática.
+
 # Reproductor
 
 Botones: Pausa, Audio, Subtítulos, Grabar, Enviar, Pantalla completa, Cerrar. Teclas: reproducir/pausa, A para audio, S para subtítulos, F para pantalla completa.

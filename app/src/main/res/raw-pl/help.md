@@ -32,6 +32,8 @@ Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomieni
 
 Akcje programu obejmują «Dodaj do kalendarza»: otwiera aplikację kalendarza z wpisanym tytułem, kanałem i godzinami.
 
+Przypisz przewodnik programowy w czynnościach kanału na żywo pozwala wybrać kanał przewodnika dla tego kanału. Szukaj po nazwie lub ID przewodnika i wybierz jeden, albo wybierz Użyj automatycznego dopasowania, aby usunąć wybór. Wybór jest zapisywany dla tej listy i dotyczy etykiet programów, widoków przewodnika, wyszukiwań i zaplanowanych nagrań. Jeśli wybrany przewodnik zniknie po odświeżeniu, kanał nie będzie miał programów, dopóki nie wybierzesz innego lub nie przywrócisz automatycznego dopasowania.
+
 # Odtwarzacz
 
 Przyciski: Pauza, Dźwięk, Napisy, Nagraj, Przesyłaj, Pełny ekran, Zamknij. Klawisze: odtwórz/pauza, A dla dźwięku, S dla napisów, F dla pełnego ekranu.

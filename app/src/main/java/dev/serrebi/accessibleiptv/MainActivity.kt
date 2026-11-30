@@ -173,6 +173,7 @@ class MainActivity : AppCompatActivity() {
 		}
 		out += RowAction(getString(R.string.programme_details)) { alert(ch.name, detailsText(ch)) }
 		if (ch.isLive) {
+			out += RowAction(getString(R.string.assign_guide)) { startActivity(AssignGuideActivity.forChannel(this, ch)) }
 			out += RowAction(getString(if (ch.hasCatchup) R.string.guide_and_catchup else R.string.channel_guide)) { startActivity(ProgrammesActivity.forChannel(this, ch)) }
 			out += if (Recorder.isRecording(ch.key)) RowAction(getString(R.string.stop_recording_channel)) {
 				Recorder.stop(this, ch.key)

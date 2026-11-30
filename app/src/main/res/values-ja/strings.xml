@@ -250,4 +250,10 @@
 	<string name="no_calendar_app">カレンダーアプリがありません。</string>
 	<string name="not_enough_space">容量不足です。空き %1$s。</string>
 	<string name="playlists_refreshed">プレイリストを更新しました。</string>
+	<string name="assign_guide">番組ガイドを割り当て</string>
+	<string name="search_guide_channels">ガイドチャンネルを検索</string>
+	<string name="use_automatic_matching">自動一致を使う</string>
+	<string name="guide_assigned">ガイドを設定: %1$s</string>
+	<string name="guide_auto">自動一致に戻しました。</string>
+	<string name="assigned_guide_is">ガイド：%1$s</string>
 </resources>

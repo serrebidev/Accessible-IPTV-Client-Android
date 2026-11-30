@@ -32,6 +32,8 @@ A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 pe
 
 Egy műsor műveletei közt ott a „Hozzáadás a naptárhoz”: megnyitja a naptáralkalmazást a címmel, a csatornával és az időkkel kitöltve.
 
+A Műsorújság hozzárendelése egy élő csatorna műveleteiben lehetővé teszi a csatorna műsorújság-csatornájának kiválasztását. Keressen név vagy műsorújság-azonosító alapján, és válasszon egyet, vagy válassza az Automatikus egyeztetés használata lehetőséget a választás eltávolításához. A választás az adott lejátszási listához mentődik, és a műsorcímkékre, a műsorújság nézeteire, a keresésekre és az ütemezett rögzítésekre vonatkozik. Ha a választott műsorújság frissítés után eltűnik, a csatornának nem lesz műsora, amíg másikat nem választ, vagy vissza nem állítja az automatikus egyeztetést.
+
 # Lejátszó
 
 Gombok: Szünet, Hang, Feliratok, Rögzítés, Átküldés, Teljes képernyő, Bezárás. Billentyűk: lejátszás/szünet, A a hanghoz, S a feliratokhoz, F a teljes képernyőhöz.

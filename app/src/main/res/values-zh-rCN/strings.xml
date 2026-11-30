@@ -250,4 +250,10 @@
 	<string name="no_calendar_app">没有日历应用。</string>
 	<string name="not_enough_space">空间不足。可用 %1$s。</string>
 	<string name="playlists_refreshed">播放列表已刷新。</string>
+	<string name="assign_guide">分配节目指南</string>
+	<string name="search_guide_channels">搜索指南频道</string>
+	<string name="use_automatic_matching">使用自动匹配</string>
+	<string name="guide_assigned">指南已设：%1$s</string>
+	<string name="guide_auto">已恢复自动匹配。</string>
+	<string name="assigned_guide_is">指南：%1$s</string>
 </resources>

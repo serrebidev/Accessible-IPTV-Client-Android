@@ -43,6 +43,7 @@
 			android:theme="@style/PlayerTheme" />
 		<activity android:name=".ProgrammesActivity" android:windowSoftInputMode="stateHidden" />
 		<activity android:name=".ChannelGuideActivity" android:windowSoftInputMode="stateHidden" />
+		<activity android:name=".AssignGuideActivity" android:windowSoftInputMode="stateHidden" />
 		<!-- Recreating this screen would throw away the half-filled Add/Edit dialog. -->
 		<activity
 			android:name=".SourcesActivity"

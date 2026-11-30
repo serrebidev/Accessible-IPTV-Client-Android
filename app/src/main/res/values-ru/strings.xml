@@ -271,4 +271,10 @@
 	<string name="no_calendar_app">Нет приложения календаря.</string>
 	<string name="not_enough_space">Не хватает места. Свободно %1$s.</string>
 	<string name="playlists_refreshed">Плейлисты обновлены.</string>
+	<string name="assign_guide">Назначить телегид</string>
+	<string name="search_guide_channels">Поиск каналов телегида</string>
+	<string name="use_automatic_matching">Использовать автоматическое сопоставление</string>
+	<string name="guide_assigned">Телегид назначен: %1$s</string>
+	<string name="guide_auto">Автоматическое сопоставление восстановлено.</string>
+	<string name="assigned_guide_is">Телегид: %1$s</string>
 </resources>

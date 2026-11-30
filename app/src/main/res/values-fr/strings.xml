@@ -264,4 +264,10 @@
 	<string name="no_calendar_app">Aucune application de calendrier.</string>
 	<string name="not_enough_space">Espace insuffisant. %1$s libre.</string>
 	<string name="playlists_refreshed">Listes actualisées.</string>
+	<string name="assign_guide">Attribuer le guide des programmes</string>
+	<string name="search_guide_channels">Rechercher des chaînes du guide</string>
+	<string name="use_automatic_matching">Utiliser la correspondance automatique</string>
+	<string name="guide_assigned">Guide défini : %1$s</string>
+	<string name="guide_auto">Correspondance automatique restaurée.</string>
+	<string name="assigned_guide_is">Guide : %1$s</string>
 </resources>

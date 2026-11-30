@@ -257,4 +257,10 @@
 	<string name="no_calendar_app">Nincs naptáralkalmazás.</string>
 	<string name="not_enough_space">Nincs elég hely. %1$s szabad.</string>
 	<string name="playlists_refreshed">Lejátszási listák frissítve.</string>
+	<string name="assign_guide">Műsorújság hozzárendelése</string>
+	<string name="search_guide_channels">Műsorújság-csatornák keresése</string>
+	<string name="use_automatic_matching">Automatikus egyeztetés használata</string>
+	<string name="guide_assigned">Műsorújság beállítva: %1$s</string>
+	<string name="guide_auto">Automatikus egyeztetés visszaállítva.</string>
+	<string name="assigned_guide_is">Műsorújság: %1$s</string>
 </resources>

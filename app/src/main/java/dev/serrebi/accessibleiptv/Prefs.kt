@@ -107,6 +107,22 @@ class Prefs(context: Context) {
 		get() = sp.getLong("lastEpgImport", 0)
 		set(v) = sp.edit { putLong("lastEpgImport", v) }
 
+	/** Manual guide assignments: [GuideAssign.key] -> guide channel id. Desktop key: epg_channel_overrides. */
+	var epgOverrides: Map<String, String>
+		get() = runCatching {
+			val o = JSONObject(sp.getString("epgChannelOverrides", "{}")!!)
+			o.keys().asSequence().associateWith { o.getString(it) }
+				.filter { (k, v) -> k.length == 64 && v.isNotEmpty() && v.length <= 1024 }
+		}.getOrDefault(emptyMap())
+		set(v) = sp.edit { putString("epgChannelOverrides", JSONObject(v as Map<*, *>).toString()) }
+
+	/** Assigns [guideId] to [ch]; a blank guide id removes the assignment (automatic matching). */
+	@Synchronized fun setEpgOverride(ch: Channel, guideId: String) {
+		val k = GuideAssign.key(ch)
+		if (k.isEmpty()) return
+		epgOverrides = if (guideId.isBlank()) epgOverrides - k else epgOverrides + (k to guideId.trim())
+	}
+
 	/** When the last automatic playlist refresh finished; see [PlaylistRefresh]. */
 	var lastPlaylistRefresh: Long
 		get() = sp.getLong("lastPlaylistRefresh", 0)
@@ -176,7 +192,7 @@ class Prefs(context: Context) {
 		for (k in all.keys()) {
 			val v = all.getJSONObject(k)
 			val type = when (k) {
-				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions" -> "s"
+				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions", "epgChannelOverrides" -> "s"
 				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode", "muted" -> "b"
 				"bufferSeconds", "maxBufferSeconds" -> "f"
 				"epgDaysAhead", "guideFingerprint", "prePad", "postPad", "announceLevel" -> "i"
@@ -189,6 +205,7 @@ class Prefs(context: Context) {
 				"sources" -> JSONArray(v.getString("s")).let { a -> repeat(a.length()) { Source.fromJson(a.getJSONObject(it)) } }
 				"recent" -> JSONArray(v.getString("s")).let { a -> repeat(a.length()) { a.getString(it) } }
 				"channelTracks" -> JSONObject(v.getString("s"))
+				"epgChannelOverrides" -> JSONObject(v.getString("s"))
 				"bufferSeconds", "maxBufferSeconds" -> require(v.getDouble("f").isFinite() && v.getDouble("f") > 0 && v.getDouble("f") <= 300) { "Invalid buffer" }
 				"epgDaysAhead" -> require(v.getInt("i") in 1..14) { "Invalid guide window" }
 				"prePad", "postPad" -> require(v.getInt("i") in 0..180) { "Invalid recording padding" }

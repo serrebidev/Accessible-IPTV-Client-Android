@@ -32,6 +32,8 @@ Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan
 
 Bir programın eylemleri arasında «Takvime ekle» vardır: takvim uygulamanızı başlık, kanal ve saatler dolu olarak açar.
 
+Bir canlı kanalın işlemlerindeki Program rehberini ata, o kanal için rehber kanalını seçmenizi sağlar. Ad veya rehber kimliğiyle arayıp birini seçin ya da seçimi kaldırmak için Otomatik eşleştirmeyi kullan’ı seçin. Seçim o liste için kaydedilir ve program etiketlerine, rehber görünümlerine, aramalara ve zamanlanmış kayıtlara uygulanır. Seçilen rehber yenilemeden sonra kaybolursa, başka birini seçene veya otomatik eşleştirmeyi geri yükleyene kadar kanalın programı olmaz.
+
 # Oynatıcı
 
 Düğmeler: Duraklat, Ses, Altyazı, Kaydet, Yayınla, Tam ekran, Kapat. Tuşlar: oynat/duraklat, ses için A, altyazı için S, tam ekran için F.

@@ -30,6 +30,7 @@ class App : Application() {
 		super.onCreate()
 		prefs = Prefs(this)
 		epg = Epg(this)
+		epg.overrides = { prefs.epgOverrides }
 		Recorder.createChannel(this)
 		keepContentClearOfSystemBars()
 		// 0.1.0 cached as channels_<id>.json, before sections existed.
@@ -314,7 +315,8 @@ class App : Application() {
 	 * gained channels since the last import has channels with no guide at all.
 	 * The fingerprint is the set of match keys; any change means re-import now.
 	 */
-	private fun guideFingerprint(list: List<Channel> = channels): Int = list.mapTo(HashSet()) { it.tvgId.lowercase().ifEmpty { Xmltv.nameKey(it.name) } }.hashCode()
+	private fun guideFingerprint(list: List<Channel> = channels): Int =
+		(list.mapTo(HashSet()) { it.tvgId.lowercase().ifEmpty { Xmltv.nameKey(it.name) } } + prefs.epgOverrides.values.map { it.lowercase() }).hashCode()
 
 	/**
 	 * A guide the playlist or the user named is there, no import has happened yet today, or the

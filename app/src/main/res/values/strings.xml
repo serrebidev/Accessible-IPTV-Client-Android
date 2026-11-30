@@ -282,4 +282,10 @@
 	<string name="no_calendar_app">No calendar app.</string>
 	<string name="not_enough_space">Not enough space. %1$s free.</string>
 	<string name="playlists_refreshed">Playlists refreshed.</string>
+	<string name="assign_guide">Assign Programme Guide</string>
+	<string name="search_guide_channels">Search guide channels</string>
+	<string name="use_automatic_matching">Use Automatic Matching</string>
+	<string name="guide_assigned">Guide set: %1$s</string>
+	<string name="guide_auto">Automatic matching restored.</string>
+	<string name="assigned_guide_is">Guide: %1$s</string>
 </resources>

@@ -32,6 +32,8 @@ Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Min
 
 Zu den Aktionen eines Programms gehört „Zum Kalender hinzufügen“: Die Kalender-App öffnet sich mit Titel, Sender und Zeiten.
 
+Programmführer zuweisen in den Aktionen eines Live-Senders lässt dich den Guidesender für diesen Sender wählen. Suche nach Name oder Guide-ID und wähle einen, oder wähle Automatische Zuordnung verwenden, um die Wahl zu entfernen. Die Wahl wird für diese Playlist gespeichert und gilt für Programmbeschriftungen, Guide-Ansichten, Suchen und geplante Aufnahmen. Verschwindet der gewählte Guide nach einer Aktualisierung, hat der Sender keine Programme, bis du einen anderen wählst oder die automatische Zuordnung wiederherstellst.
+
 # Player
 
 Tasten: Pause, Ton, Untertitel, Aufnehmen, Streamen, Vollbild, Schließen. Tastatur: Wiedergabe/Pause, A für Ton, S für Untertitel, F für Vollbild.

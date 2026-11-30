@@ -271,4 +271,10 @@
 	<string name="no_calendar_app">Brak aplikacji kalendarza.</string>
 	<string name="not_enough_space">Za mało miejsca. Wolne: %1$s.</string>
 	<string name="playlists_refreshed">Listy zaktualizowane.</string>
+	<string name="assign_guide">Przypisz przewodnik programowy</string>
+	<string name="search_guide_channels">Szukaj kanałów przewodnika</string>
+	<string name="use_automatic_matching">Użyj automatycznego dopasowania</string>
+	<string name="guide_assigned">Ustawiono przewodnik: %1$s</string>
+	<string name="guide_auto">Przywrócono automatyczne dopasowanie.</string>
+	<string name="assigned_guide_is">Przewodnik: %1$s</string>
 </resources>

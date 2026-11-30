@@ -257,4 +257,10 @@
 	<string name="no_calendar_app">Keine Kalender-App.</string>
 	<string name="not_enough_space">Nicht genug Platz. %1$s frei.</string>
 	<string name="playlists_refreshed">Playlists aktualisiert.</string>
+	<string name="assign_guide">Programmführer zuweisen</string>
+	<string name="search_guide_channels">Guidesender suchen</string>
+	<string name="use_automatic_matching">Automatische Zuordnung verwenden</string>
+	<string name="guide_assigned">Programmführer gesetzt: %1$s</string>
+	<string name="guide_auto">Automatische Zuordnung wiederhergestellt.</string>
+	<string name="assigned_guide_is">Programmführer: %1$s</string>
 </resources>

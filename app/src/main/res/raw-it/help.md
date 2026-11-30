@@ -32,6 +32,8 @@ Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifi
 
 Le azioni di un programma includono «Aggiungi al calendario»: apre l’app calendario con titolo, canale e orari già inseriti.
 
+Assegna guida ai programmi, nelle azioni di un canale in diretta, ti permette di scegliere il canale della guida per quel canale. Cerca per nome o ID della guida e scegline uno, oppure scegli Usa la corrispondenza automatica per rimuovere la scelta. La scelta viene salvata per quella playlist e si applica alle etichette dei programmi, alle viste della guida, alle ricerche e alle registrazioni programmate. Se la guida scelta scompare dopo un aggiornamento, il canale non avrà programmi finché non ne sceglierai un’altra o non ripristinerai la corrispondenza automatica.
+
 # Lettore
 
 Pulsanti: Pausa, Audio, Sottotitoli, Registra, Trasmetti, Schermo intero, Chiudi. Tasti: riproduci/pausa, A per l’audio, S per i sottotitoli, F per lo schermo intero.

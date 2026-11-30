@@ -10,7 +10,7 @@ import org.xmlpull.v1.XmlPullParser
  * Guide storage. Programmes are keyed by the XMLTV channel id; a channel finds its
  * guide by tvg-id first, then by a normalised name.
  */
-class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 1) {
+class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 2) {
 	// Channel rows read now/next on the main thread while an import holds a write
 	// transaction open for minutes of download. Without WAL those reads wait: ANR.
 	init { setWriteAheadLoggingEnabled(true) }
@@ -22,10 +22,16 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 1) {
 		db.execSQL("CREATE TABLE prog (ch TEXT NOT NULL, start INTEGER NOT NULL, stop INTEGER NOT NULL, title TEXT, descr TEXT)")
 		db.execSQL("CREATE INDEX prog_ch ON prog (ch, start)")
 		db.execSQL("CREATE INDEX prog_time ON prog (start, stop)")
-		db.execSQL("CREATE TABLE gch (id TEXT PRIMARY KEY, namekey TEXT)")
+		db.execSQL("CREATE TABLE gch (id TEXT PRIMARY KEY, namekey TEXT, display TEXT)")
 	}
 
-	override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+	override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+		// v2 adds the guide channel display name the assignment picker shows.
+		if (oldVersion < 2) runCatching { db.execSQL("ALTER TABLE gch ADD COLUMN display TEXT") }
+	}
+
+	/** Manual guide assignments, wired to Prefs by [App]; empty in tests that do not set it. */
+	var overrides: () -> Map<String, String> = { emptyMap() }
 
 	@Volatile private var byId: Map<String, String> = emptyMap()
 	@Volatile private var byName: Map<String, String> = emptyMap()
@@ -44,8 +50,21 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 1) {
 		byName = names
 	}
 
-	fun guideId(ch: Channel): String? =
-		ch.tvgId.takeIf { it.isNotEmpty() }?.let { byId[it.lowercase()] } ?: byName[Xmltv.nameKey(ch.name)]
+	fun guideId(ch: Channel): String? {
+		// A manual assignment wins over automatic matching, and only that guide counts:
+		// if it is not in the imported guide, the channel has no programmes.
+		GuideAssign.assigned(overrides(), ch)?.let { return byId[it.lowercase()] }
+		return ch.tvgId.takeIf { it.isNotEmpty() }?.let { byId[it.lowercase()] } ?: byName[Xmltv.nameKey(ch.name)]
+	}
+
+	/** Every imported guide channel as (id, display name), sorted by name then id, for the assignment picker. */
+	fun guideChannels(): List<Pair<String, String>> {
+		val out = ArrayList<Pair<String, String>>()
+		readableDatabase.rawQuery("SELECT id, display FROM gch", null).use { c ->
+			while (c.moveToNext()) out += c.getString(0) to c.getString(1).orEmpty().ifEmpty { c.getString(0) }
+		}
+		return out.sortedWith(compareBy({ it.second.lowercase() }, { it.first.lowercase() }))
+	}
 
 	val hasGuide get() = byId.isNotEmpty()
 
@@ -119,6 +138,9 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 1) {
 	fun import(urls: List<String>, channels: List<Channel>, fromMs: Long, toMs: Long, progress: (Int) -> Unit): Int = synchronized(importLock) {
 		val wantIds = channels.mapNotNullTo(HashSet()) { it.tvgId.lowercase().ifEmpty { null } }
 		val wantNames = channels.mapTo(HashSet()) { Xmltv.nameKey(it.name) }
+		// Assigned guide channels are kept too, even when nothing matches them automatically.
+		val assignedIds = channels.mapNotNull { GuideAssign.assigned(overrides(), it) }
+		wantIds += assignedIds.map { it.lowercase() }
 		val db = writableDatabase
 		// One transaction for the whole guide held ~185 MB of native memory and got the app
 		// killed on a 2 GB TV. Small page cache, and commit every 20,000 programmes.
@@ -128,7 +150,7 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 1) {
 		db.execSQL("DROP TABLE IF EXISTS prog_new")
 		db.execSQL("DROP TABLE IF EXISTS gch_new")
 		db.execSQL("CREATE TABLE prog_new (ch TEXT NOT NULL, start INTEGER NOT NULL, stop INTEGER NOT NULL, title TEXT, descr TEXT)")
-		db.execSQL("CREATE TABLE gch_new (id TEXT PRIMARY KEY, namekey TEXT)")
+		db.execSQL("CREATE TABLE gch_new (id TEXT PRIMARY KEY, namekey TEXT, display TEXT)")
 		// A channel id two guides both carry is taken from the first only; otherwise every
 		// programme appears twice and "Now" and "Next" read the same show.
 		val taken = HashSet<String>()
@@ -136,7 +158,7 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 1) {
 		var count = 0
 		try {
 			val insProg = db.compileStatement("INSERT INTO prog_new (ch, start, stop, title, descr) VALUES (?,?,?,?,?)")
-			val insCh = db.compileStatement("INSERT OR IGNORE INTO gch_new (id, namekey) VALUES (?,?)")
+			val insCh = db.compileStatement("INSERT OR IGNORE INTO gch_new (id, namekey, display) VALUES (?,?,?)")
 			for (url in urls) {
 				val kept = HashSet<String>()
 				Net.open(url).use { input ->
@@ -150,14 +172,16 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 1) {
 							"channel" -> {
 								val id = p.getAttributeValue(null, "id").orEmpty()
 								val names = ArrayList<String>()
+								val displays = ArrayList<String>()
 								while (!endOf(p, "channel")) {
-									if (p.eventType == XmlPullParser.START_TAG && p.name == "display-name") names += Xmltv.nameKey(p.nextText())
+									if (p.eventType == XmlPullParser.START_TAG && p.name == "display-name") { val d = p.nextText(); displays += d; names += Xmltv.nameKey(d) }
 								}
 								val match = id.lowercase() in wantIds || names.any { it in wantNames }
 								if (id.isNotEmpty() && match && id !in taken) {
 									kept += id
 									insCh.bindString(1, id)
 									insCh.bindString(2, names.firstOrNull { it in wantNames } ?: names.firstOrNull().orEmpty())
+									insCh.bindString(3, displays.firstOrNull().orEmpty())
 									insCh.executeInsert()
 								}
 							}

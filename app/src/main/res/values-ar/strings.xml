@@ -285,4 +285,10 @@
 	<string name="no_calendar_app">لا يوجد تطبيق تقويم.</string>
 	<string name="not_enough_space">مساحة غير كافية. المتاح %1$s.</string>
 	<string name="playlists_refreshed">تم تحديث قوائم التشغيل.</string>
+	<string name="assign_guide">تعيين دليل البرامج</string>
+	<string name="search_guide_channels">بحث في قنوات الدليل</string>
+	<string name="use_automatic_matching">استخدام المطابقة التلقائية</string>
+	<string name="guide_assigned">تم تعيين الدليل: %1$s</string>
+	<string name="guide_auto">تمت استعادة المطابقة التلقائية.</string>
+	<string name="assigned_guide_is">الدليل: %1$s</string>
 </resources>

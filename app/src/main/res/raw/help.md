@@ -35,6 +35,8 @@ A programme that has not started has Remind me in its actions: a notification co
 
 A programme’s actions include Add to calendar: it opens your calendar app with the title, channel and times filled in.
 
+Assign Programme Guide, in a live channel’s actions, lets you choose the guide channel for that channel. Search by name or guide ID and pick one, or choose Use Automatic Matching to remove the choice. The choice is saved for that playlist and applies to programme labels, guide views, searches and scheduled recordings. If the chosen guide disappears after a refresh, the channel has no programmes until you pick another or restore automatic matching.
+
 # Player
 
 Buttons: Pause, seek and Time on seekable media, Mute, Audio, Subtitles, Record, Cast, Full screen, Close. Keys: play/pause, A for audio, S for subtitles, F for full screen.

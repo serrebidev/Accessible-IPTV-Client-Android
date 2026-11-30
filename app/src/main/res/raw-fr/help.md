@@ -32,6 +32,8 @@ Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une no
 
 Les actions d’un programme comprennent « Ajouter au calendrier » : votre application de calendrier s’ouvre avec le titre, la chaîne et les horaires remplis.
 
+Attribuer le guide des programmes, dans les actions d’une chaîne en direct, vous permet de choisir la chaîne du guide pour cette chaîne. Recherchez par nom ou par ID du guide et choisissez-en une, ou choisissez Utiliser la correspondance automatique pour retirer le choix. Le choix est enregistré pour cette liste et s’applique aux libellés des programmes, aux vues du guide, aux recherches et aux enregistrements programmés. Si le guide choisi disparaît après une actualisation, la chaîne n’a aucun programme tant que vous n’en choisissez pas un autre ou ne restaurez pas la correspondance automatique.
+
 # Lecteur
 
 Boutons : Pause, Audio, Sous-titres, Enregistrer, Caster, Plein écran, Fermer. Touches : lecture/pause, A pour l’audio, S pour les sous-titres, F pour le plein écran.

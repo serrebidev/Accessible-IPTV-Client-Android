@@ -257,4 +257,10 @@
 	<string name="no_calendar_app">कोई कैलेंडर ऐप नहीं है।</string>
 	<string name="not_enough_space">जगह कम है। %1$s खाली है।</string>
 	<string name="playlists_refreshed">प्लेलिस्ट ताज़ा हो गईं।</string>
+	<string name="assign_guide">कार्यक्रम गाइड सौंपें</string>
+	<string name="search_guide_channels">गाइड चैनल खोजें</string>
+	<string name="use_automatic_matching">स्वचालित मिलान इस्तेमाल करें</string>
+	<string name="guide_assigned">गाइड सेट: %1$s</string>
+	<string name="guide_auto">स्वचालित मिलान बहाल किया गया।</string>
+	<string name="assigned_guide_is">गाइड: %1$s</string>
 </resources>
