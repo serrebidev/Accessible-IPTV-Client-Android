@@ -26,6 +26,8 @@ Eylemler menüsü: favori, ayrıntılar, rehber, kaydet veya kaydı durdur, indi
 
 Şimdi yayında, yayındaki her şeyi listeler. Bir kanalın rehberi geri izleme işaretli geçmiş programları oynatır ve gelecektekileri planlar. Rehberde ara yaklaşan programları bulur.
 
+Bir programın eylemleri arasında «Takvime ekle» vardır: takvim uygulamanızı başlık, kanal ve saatler dolu olarak açar.
+
 # Oynatıcı
 
 Düğmeler: Duraklat, Ses, Altyazı, Kaydet, Yayınla, Tam ekran, Kapat. Tuşlar: oynat/duraklat, ses için A, altyazı için S, tam ekran için F.
@@ -42,6 +44,8 @@ Kopan canlı yayın kendiliğinden yeniden bağlanır.
 
 Cihaz başına tek sağlayıcı yayını kullanılabilir. Aynı canlı TS yayınını izlemek, başka ekrana aktarmak ve kaydetmek bu yayını paylaşır; mevcut yayın durdurulana kadar farklı bir yayın reddedilir. Başka uygulamaların bağlantıları sınırlanamadığı için harici oynatıcıya aktarım kullanılamaz.
 
+«Sessize al» sesi kapatır ve sesi açana kadar kanallar ve yeniden bağlantılar arasında kapalı tutar. Filmlerde, bölümlerde, catch-up ve kayıtlarda Geri ve İleri düğmeleri (10 saniye veya 1 dakika) ve geçen, toplam ve kalan süreyi söyleyen bir «Süre» düğmesi de vardır. Canlıda arama düğmesi yoktur.
+
 # Kayıtlar
 
 Movies/AccessibleIPTV klasörüne kaydedilir. Süren kayıtlar en üsttedir; durdurmak için birini etkinleştirin.
@@ -51,6 +55,8 @@ Planlı kayıtlar bitişten 2 dakika sonrasına kadar sürer ve yeniden başlatm
 Erken biten bir geri izleme indirmesi yeniden indirilir.
 
 HLS istekleri sırayla gerçekleştirilir. İndirmeler yayını tek başına kullanır.
+
+Kayıt ve indirme, kayıtların saklandığı yerde en az 256 MB boş alan ister. Yetersizse uygulama reddeder ve ne kadar boş alan olduğunu söyler.
 
 # Ayarlar
 

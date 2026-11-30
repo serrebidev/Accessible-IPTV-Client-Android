@@ -245,4 +245,20 @@
 	<string name="report_issue">الإبلاغ عن مشكلة على GitHub</string>
 	<string name="report_issue_summary">العنوان</string>
 	<string name="report_issue_details">الوصف</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">كتم الصوت</string>
+	<string name="unmute">إلغاء كتم الصوت</string>
+	<string name="muted">مكتوم</string>
+	<string name="unmuted">غير مكتوم</string>
+	<string name="back_10">رجوع 10 ثوانٍ</string>
+	<string name="forward_10">تقديم 10 ثوانٍ</string>
+	<string name="back_1_min">رجوع دقيقة</string>
+	<string name="forward_1_min">تقديم دقيقة</string>
+	<string name="time">الوقت</string>
+	<string name="time_position">%1$s من %2$s، يتبقى %3$s</string>
+	<string name="time_unknown">لا يوجد وقت بعد.</string>
+	<string name="add_to_calendar">إضافة إلى التقويم</string>
+	<string name="no_calendar_app">لا يوجد تطبيق تقويم.</string>
+	<string name="not_enough_space">مساحة غير كافية. المتاح %1$s.</string>
 </resources>

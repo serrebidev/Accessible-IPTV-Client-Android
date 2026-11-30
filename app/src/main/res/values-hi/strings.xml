@@ -217,4 +217,20 @@
 	<string name="report_issue">GitHub पर समस्या की रिपोर्ट करें</string>
 	<string name="report_issue_summary">शीर्षक</string>
 	<string name="report_issue_details">विवरण</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">म्यूट करें</string>
+	<string name="unmute">अनम्यूट करें</string>
+	<string name="muted">म्यूट है</string>
+	<string name="unmuted">अनम्यूट है</string>
+	<string name="back_10">10 सेकंड पीछे</string>
+	<string name="forward_10">10 सेकंड आगे</string>
+	<string name="back_1_min">1 मिनट पीछे</string>
+	<string name="forward_1_min">1 मिनट आगे</string>
+	<string name="time">समय</string>
+	<string name="time_position">%1$s / %2$s, %3$s बाकी</string>
+	<string name="time_unknown">अभी कोई समय नहीं है।</string>
+	<string name="add_to_calendar">कैलेंडर में जोड़ें</string>
+	<string name="no_calendar_app">कोई कैलेंडर ऐप नहीं है।</string>
+	<string name="not_enough_space">जगह कम है। %1$s खाली है।</string>
 </resources>

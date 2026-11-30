@@ -3,6 +3,7 @@ package dev.serrebi.accessibleiptv
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.provider.CalendarContract
 import android.provider.Settings
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
@@ -190,15 +191,36 @@ class ProgrammesActivity : ListScreen() {
 		val speech = listOf(Format.programme(p), if (oneChannel) "" else ch.name, stateText).filter { it.isNotEmpty() }.joinToString(", ")
 		val actions = ArrayList<RowAction>()
 		if (p.description.isNotBlank()) actions += RowAction(getString(R.string.programme_details)) { alert(p.title, detailsText(p)) }
+		actions += RowAction(getString(R.string.add_to_calendar)) { addToCalendar(p, ch) }
 		if (p.stop > now) actions += RowAction(getString(R.string.schedule_recording)) { schedule(p, ch) }
 		if (catchupState(p, ch, now)) actions += RowAction(getString(R.string.download)) {
 			if (!Recorder.canDownload()) status.status(getString(R.string.stream_busy)) else withCatchup(p, ch) { url ->
-				Recorder.download(this, url, ch.name, p.title, expectMs = p.stop - p.start)
-				status.status(getString(R.string.downloading, p.title))
+				val low = Recorder.lowSpace(this)
+				if (low != null) status.status(low)
+				else if (Recorder.download(this, url, ch.name, p.title, expectMs = p.stop - p.start)) status.status(getString(R.string.downloading, p.title))
+				else status.status(Recorder.lowSpace(this) ?: getString(R.string.recording_failed, p.title))
 			}
 		}
 		if (!oneChannel) actions += RowAction(getString(R.string.channel_guide)) { startActivity(forChannel(this, ch)) }
 		bindRow(row, speech, { open(p, ch) }, actions)
+	}
+
+	/**
+	 * Hands the programme to the calendar app as a new event: title, channel as location,
+	 * channel and description as the notes, start and end. The insert intent needs no
+	 * calendar permission — the user confirms in the calendar app.
+	 */
+	private fun addToCalendar(p: Programme, ch: Channel) {
+		val intent = Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI)
+			.putExtra(CalendarContract.Events.TITLE, p.title)
+			.putExtra(CalendarContract.Events.EVENT_LOCATION, ch.name)
+			.putExtra(
+				CalendarContract.Events.DESCRIPTION,
+				listOf(ch.name, p.description.trim()).filter { it.isNotEmpty() }.joinToString("\n"),
+			)
+			.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, p.start)
+			.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, p.stop)
+		runCatching { startActivity(intent) }.onFailure { status.status(getString(R.string.no_calendar_app)) }
 	}
 
 	/** Title, day, times and the description, as the iOS guide reads a programme out. */

@@ -26,6 +26,8 @@ Aktionsmenü: Favorit, Details, Programm, aufnehmen oder Aufnahme stoppen, herun
 
 Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergangene Sendungen mit Mediathek ab und plant kommende. Programmsuche findet kommende Sendungen.
 
+Zu den Aktionen eines Programms gehört „Zum Kalender hinzufügen“: Die Kalender-App öffnet sich mit Titel, Sender und Zeiten.
+
 # Player
 
 Tasten: Pause, Ton, Untertitel, Aufnehmen, Streamen, Vollbild, Schließen. Tastatur: Wiedergabe/Pause, A für Ton, S für Untertitel, F für Vollbild.
@@ -42,6 +44,8 @@ Ein abgebrochener Live-Stream verbindet sich selbst neu.
 
 Ein Anbieterstream pro Gerät. Ansehen, Übertragen und Aufnehmen desselben TS-Livestreams teilen sich diesen; ein anderer Stream wird abgewiesen, bis der aktuelle gestoppt wird. Die Übergabe an externe Player ist nicht verfügbar, da sich die Verbindungen anderer Apps nicht begrenzen lassen.
 
+„Stumm“ schaltet den Ton aus und hält ihn über Senderwechsel und Wiederverbindungen hinweg aus, bis Sie ihn wieder einschalten. Bei Filmen, Episoden, Catch-up und Aufnahmen gibt es außerdem Zurück- und Vor-Tasten (10 Sekunden oder 1 Minute) und eine Zeit-Taste, die vergangene, gesamte und verbleibende Zeit ansagt. Live hat keine Suchtasten.
+
 # Aufnahmen
 
 Gespeichert in Movies/AccessibleIPTV. Laufende Aufnahmen stehen oben; aktivieren stoppt sie.
@@ -51,6 +55,8 @@ Geplante Aufnahmen laufen 2 Minuten über das Ende und überstehen einen Neustar
 Ein Mediathek-Download, der zu früh endet, wird neu geladen.
 
 HLS-Anfragen werden nacheinander ausgeführt. Downloads benötigen den Stream für sich allein.
+
+Aufnehmen und Herunterladen brauchen mindestens 256 MB frei dort, wo Aufnahmen gespeichert werden. Reicht es nicht, verweigert die App und sagt, wie viel frei ist.
 
 # Einstellungen
 

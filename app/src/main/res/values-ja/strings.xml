@@ -210,4 +210,20 @@
 	<string name="report_issue">GitHub で問題を報告</string>
 	<string name="report_issue_summary">タイトル</string>
 	<string name="report_issue_details">説明</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">ミュート</string>
+	<string name="unmute">ミュート解除</string>
+	<string name="muted">ミュート中</string>
+	<string name="unmuted">ミュート解除</string>
+	<string name="back_10">10秒戻る</string>
+	<string name="forward_10">10秒進む</string>
+	<string name="back_1_min">1分戻る</string>
+	<string name="forward_1_min">1分進む</string>
+	<string name="time">時間</string>
+	<string name="time_position">%2$s 中 %1$s、残り %3$s</string>
+	<string name="time_unknown">時間はまだありません。</string>
+	<string name="add_to_calendar">カレンダーに追加</string>
+	<string name="no_calendar_app">カレンダーアプリがありません。</string>
+	<string name="not_enough_space">容量不足です。空き %1$s。</string>
 </resources>

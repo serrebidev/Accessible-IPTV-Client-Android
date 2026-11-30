@@ -224,4 +224,20 @@
 	<string name="report_issue">Segnala un problema su GitHub</string>
 	<string name="report_issue_summary">Titolo</string>
 	<string name="report_issue_details">Descrizione</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">Silenzia</string>
+	<string name="unmute">Riattiva audio</string>
+	<string name="muted">Silenziato</string>
+	<string name="unmuted">Audio attivo</string>
+	<string name="back_10">Indietro 10 s</string>
+	<string name="forward_10">Avanti 10 s</string>
+	<string name="back_1_min">Indietro 1 min</string>
+	<string name="forward_1_min">Avanti 1 min</string>
+	<string name="time">Tempo</string>
+	<string name="time_position">%1$s di %2$s, restano %3$s</string>
+	<string name="time_unknown">Tempo non ancora disponibile.</string>
+	<string name="add_to_calendar">Aggiungi al calendario</string>
+	<string name="no_calendar_app">Nessuna app calendario.</string>
+	<string name="not_enough_space">Spazio insufficiente. %1$s liberi.</string>
 </resources>

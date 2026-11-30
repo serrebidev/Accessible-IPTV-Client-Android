@@ -26,6 +26,8 @@ Menú de acciones: favorito, detalles, guía, grabar o detener la grabación, de
 
 Ahora muestra todo lo que se emite. La guía de un canal reproduce los programas pasados marcados como diferido y programa los futuros. Buscar en la guía encuentra los próximos programas.
 
+Las acciones de un programa incluyen «Añadir al calendario»: abre tu aplicación de calendario con el título, el canal y los horarios rellenos.
+
 # Reproductor
 
 Botones: Pausa, Audio, Subtítulos, Grabar, Enviar, Pantalla completa, Cerrar. Teclas: reproducir/pausa, A para audio, S para subtítulos, F para pantalla completa.
@@ -42,6 +44,8 @@ Una emisión en directo que se corta se reconecta sola.
 
 Una transmisión del proveedor por dispositivo. Ver, enviar y grabar la misma transmisión TS en directo comparten esa transmisión; se rechaza cualquier otra hasta detener la actual. No se puede usar un reproductor externo porque no se pueden limitar las conexiones de otra app.
 
+«Silenciar» apaga el sonido y lo mantiene apagado entre canales y reconexiones hasta que lo actives. En películas, episodios, repeticiones y grabaciones también hay botones de retroceso y avance (10 segundos o 1 minuto) y un botón «Tiempo» que dice el transcurrido, el total y el restante. El directo no tiene botones de búsqueda.
+
 # Grabaciones
 
 Se guardan en Movies/AccessibleIPTV. Las grabaciones en curso aparecen primero; activa una para detenerla.
@@ -51,6 +55,8 @@ Las grabaciones programadas siguen 2 minutos tras el final y sobreviven a un rei
 Una descarga en diferido que termina antes de tiempo se vuelve a descargar.
 
 Las solicitudes HLS se realizan de una en una. Las descargas necesitan el uso exclusivo de la transmisión.
+
+Grabar y descargar necesitan al menos 256 MB libres donde se guardan las grabaciones. Cuando no hay suficiente, la aplicación se niega y dice cuánto hay libre.
 
 # Ajustes
 

@@ -26,6 +26,8 @@ Menu de ações: favorito, detalhes, guia, gravar ou parar gravação, baixar. S
 
 No ar lista tudo o que está passando. O guia de um canal reproduz programas passados marcados como reprise e agenda os futuros. Pesquisar no guia encontra os próximos programas.
 
+As ações de um programa incluem «Adicionar ao calendário»: abre seu app de calendário com título, canal e horários preenchidos.
+
 # Player
 
 Botões: Pausar, Áudio, Legendas, Gravar, Transmitir, Tela cheia, Fechar. Teclas: reproduzir/pausar, A para áudio, S para legendas, F para tela cheia.
@@ -42,6 +44,8 @@ Uma transmissão ao vivo que cai se reconecta sozinha.
 
 Uma transmissão do provedor por dispositivo. Assistir, transmitir e gravar a mesma transmissão TS ao vivo compartilham essa transmissão; outra é recusada até que a atual seja parada. O envio para um player externo não está disponível porque não é possível limitar as conexões de outro app.
 
+«Silenciar» desliga o som e o mantém desligado entre canais e reconexões até você ativar o som. Em filmes, episódios, catch-up e gravações há também botões Voltar e Avançar (10 segundos ou 1 minuto) e um botão «Tempo» que diz o decorrido, o total e o restante. O ao vivo não tem botões de busca.
+
 # Gravações
 
 Salvas em Movies/AccessibleIPTV. As gravações em andamento aparecem primeiro; ative uma para pará-la.
@@ -51,6 +55,8 @@ Gravações agendadas continuam 2 minutos após o fim e sobrevivem a uma reinici
 Um download de reprise que termina antes da hora é baixado de novo.
 
 As solicitações HLS são feitas uma de cada vez. Os downloads precisam de uso exclusivo da transmissão.
+
+Gravar e baixar exigem pelo menos 256 MB livres onde as gravações são salvas. Quando não há o suficiente, o app recusa e diz quanto está livre.
 
 # Configurações
 

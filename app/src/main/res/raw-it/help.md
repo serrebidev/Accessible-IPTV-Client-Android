@@ -26,6 +26,8 @@ Menu azioni: preferito, dettagli, guida, registra o ferma la registrazione, scar
 
 In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i programmi passati segnati come replay e programma quelli futuri. Cerca nella guida trova i prossimi programmi.
 
+Le azioni di un programma includono «Aggiungi al calendario»: apre l’app calendario con titolo, canale e orari già inseriti.
+
 # Lettore
 
 Pulsanti: Pausa, Audio, Sottotitoli, Registra, Trasmetti, Schermo intero, Chiudi. Tasti: riproduci/pausa, A per l’audio, S per i sottotitoli, F per lo schermo intero.
@@ -42,6 +44,8 @@ Una diretta che cade si riconnette da sola.
 
 Un flusso del fornitore per dispositivo. La visione, la trasmissione e la registrazione dello stesso flusso TS in diretta lo condividono; un flusso diverso viene rifiutato finché quello attuale non viene fermato. Il passaggio a un lettore esterno non è disponibile perché non è possibile limitare le connessioni di un’altra app.
 
+«Silenzia» spegne l’audio e lo tiene spento tra canali e riconnessioni finché non lo riattivi. Per film, episodi, catch-up e registrazioni ci sono anche i pulsanti Indietro e Avanti (10 secondi o 1 minuto) e un pulsante «Tempo» che dice trascorso, totale e restante. Il live non ha pulsanti di ricerca.
+
 # Registrazioni
 
 Salvate in Movies/AccessibleIPTV. Le registrazioni in corso sono in cima; attivane una per fermarla.
@@ -51,6 +55,8 @@ Le registrazioni programmate durano 2 minuti oltre la fine e sopravvivono a un r
 Un download replay che finisce in anticipo viene riscaricato.
 
 Le richieste HLS vengono eseguite una alla volta. I download richiedono l’uso esclusivo del flusso.
+
+Registrare e scaricare richiedono almeno 256 MB liberi dove vengono salvate le registrazioni. Quando non bastano, l’app rifiuta e dice quanto spazio è libero.
 
 # Impostazioni
 

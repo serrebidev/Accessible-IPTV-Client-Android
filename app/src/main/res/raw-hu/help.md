@@ -26,6 +26,8 @@ Műveletek menü: kedvenc, részletek, műsorújság, rögzítés vagy rögzít�
 
 A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága lejátssza a visszajátszással jelölt korábbi műsorokat, és ütemezi a jövőbelieket. A Keresés a műsorújságban a következő műsorokat találja meg.
 
+Egy műsor műveletei közt ott a „Hozzáadás a naptárhoz”: megnyitja a naptáralkalmazást a címmel, a csatornával és az időkkel kitöltve.
+
 # Lejátszó
 
 Gombok: Szünet, Hang, Feliratok, Rögzítés, Átküldés, Teljes képernyő, Bezárás. Billentyűk: lejátszás/szünet, A a hanghoz, S a feliratokhoz, F a teljes képernyőhöz.
@@ -42,6 +44,8 @@ A megszakadt élő adás magától újrakapcsolódik.
 
 Eszközönként egy szolgáltatói adatfolyam használható. Ugyanazon élő TS-adatfolyam nézése, átküldése és rögzítése közös adatfolyamot használ; másik adatfolyam csak az aktuális leállítása után indítható. Külső lejátszó nem használható, mert más alkalmazások kapcsolatai nem korlátozhatók.
 
+A „Némítás” kikapcsolja a hangot, és csatornaváltásokon és újracsatlakozásokon át is kikapcsolva tartja, amíg ki nem kapcsolja a némítást. Filmeknél, epizódoknál, catch-upnál és rögzítéseknél Vissza és Előre gombok (10 másodperc vagy 1 perc) és egy „Idő” gomb is van, amely bemondja az eltelt, a teljes és a hátralévő időt. Élő adásnál nincsenek keresőgombok.
+
 # Rögzítések
 
 Mentés helye: Movies/AccessibleIPTV. A folyamatban lévő rögzítések elöl vannak; aktiváljon egyet a leállításához.
@@ -51,6 +55,8 @@ Az ütemezett rögzítések a vége után még 2 percig futnak, és túlélik az
 Az idő előtt véget ért visszajátszás-letöltést újra letölti.
 
 A HLS-kérések egymás után futnak. A letöltések kizárólagosan használják az adatfolyamot.
+
+A rögzítéshez és letöltéshez legalább 256 MB szabad hely kell ott, ahová a rögzítések mentődnek. Ha nincs elég, az alkalmazás elutasítja, és bemondja, mennyi a szabad hely.
 
 # Beállítások
 

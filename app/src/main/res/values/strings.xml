@@ -242,4 +242,20 @@
 	<string name="report_issue">Report an issue on GitHub</string>
 	<string name="report_issue_summary">Title</string>
 	<string name="report_issue_details">Description</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">Mute</string>
+	<string name="unmute">Unmute</string>
+	<string name="muted">Muted</string>
+	<string name="unmuted">Unmuted</string>
+	<string name="back_10">Back 10 s</string>
+	<string name="forward_10">Forward 10 s</string>
+	<string name="back_1_min">Back 1 min</string>
+	<string name="forward_1_min">Forward 1 min</string>
+	<string name="time">Time</string>
+	<string name="time_position">%1$s of %2$s, %3$s left</string>
+	<string name="time_unknown">No time yet.</string>
+	<string name="add_to_calendar">Add to calendar</string>
+	<string name="no_calendar_app">No calendar app.</string>
+	<string name="not_enough_space">Not enough space. %1$s free.</string>
 </resources>

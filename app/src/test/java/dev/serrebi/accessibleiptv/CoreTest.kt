@@ -34,6 +34,14 @@ class CoreTest {
 		assertEquals("a lower-case name is the same header", "Zebra", M3uParser.splitHeaders("http://a/b.ts|user-agent=Zebra").second["User-Agent"])
 	}
 
+	@Test fun recordingNeeds256MiBFree() {
+		assertFalse(Recorder.enoughSpace(0))
+		assertFalse(Recorder.enoughSpace(Recorder.MIN_FREE_BYTES - 1))
+		assertTrue(Recorder.enoughSpace(Recorder.MIN_FREE_BYTES))
+		assertTrue(Recorder.enoughSpace(Recorder.MIN_FREE_BYTES * 4))
+		assertEquals(256L * 1024 * 1024, Recorder.MIN_FREE_BYTES)
+	}
+
 	private fun ch(url: String, attrs: Map<String, String>) = Channel("s", "1", "C", "G", url, attrs = attrs)
 
 	@Test fun xtreamTimeshiftUrl() {

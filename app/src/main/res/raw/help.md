@@ -28,9 +28,11 @@ Actions menu: favourite, details, guide, record or stop recording, download. Wit
 
 On now lists everything airing. A channel's guide plays past programmes marked catch-up, and schedules future ones. Guide search finds upcoming programmes.
 
+A programme’s actions include Add to calendar: it opens your calendar app with the title, channel and times filled in.
+
 # Player
 
-Buttons: Pause, Audio, Subtitles, Record, Cast, Full screen, Close. Keys: play/pause, A for audio, S for subtitles, F for full screen.
+Buttons: Pause, seek and Time on seekable media, Mute, Audio, Subtitles, Record, Cast, Full screen, Close. Keys: play/pause, A for audio, S for subtitles, F for full screen.
 
 Full screen hides the buttons. Tap, Back, OK or F brings them back.
 
@@ -44,6 +46,8 @@ A live stream that drops reconnects by itself.
 
 One provider stream per device. Watching, casting and recording the same live TS stream share it; a different stream is refused until it stops. External player handoff is unavailable because connections from another app cannot be limited.
 
+Mute turns the sound off and keeps it off across channels and reconnects until you unmute. On movies, episodes, catch-up and recordings there are also Back and Forward buttons (10 seconds or 1 minute) and a Time button that says elapsed, total and remaining. Live has no seek buttons.
+
 # Recordings
 
 Saved to Movies/AccessibleIPTV. Recordings in progress are listed first; activate one to stop it.
@@ -53,6 +57,8 @@ Scheduled recordings run 2 minutes past the end and survive a restart. Change th
 A catch-up download that ends early is fetched again.
 
 HLS requests run one at a time. Downloads need the stream to themselves.
+
+Recording and downloading need at least 256 MB free where recordings are saved. When there is not enough, the app refuses and says how much is free.
 
 # Settings
 

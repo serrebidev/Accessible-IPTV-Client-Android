@@ -231,4 +231,20 @@
 	<string name="report_issue">Zgłoś problem na GitHubie</string>
 	<string name="report_issue_summary">Tytuł</string>
 	<string name="report_issue_details">Opis</string>
+
+	<!-- Parity 2026-11-30: mute, seek, calendar, free space -->
+	<string name="mute">Wycisz</string>
+	<string name="unmute">Wyłącz wyciszenie</string>
+	<string name="muted">Wyciszono</string>
+	<string name="unmuted">Wyłączono wyciszenie</string>
+	<string name="back_10">Cofnij 10 s</string>
+	<string name="forward_10">Do przodu 10 s</string>
+	<string name="back_1_min">Cofnij 1 min</string>
+	<string name="forward_1_min">Do przodu 1 min</string>
+	<string name="time">Czas</string>
+	<string name="time_position">%1$s z %2$s, zostało %3$s</string>
+	<string name="time_unknown">Brak czasu.</string>
+	<string name="add_to_calendar">Dodaj do kalendarza</string>
+	<string name="no_calendar_app">Brak aplikacji kalendarza.</string>
+	<string name="not_enough_space">Za mało miejsca. Wolne: %1$s.</string>
 </resources>
