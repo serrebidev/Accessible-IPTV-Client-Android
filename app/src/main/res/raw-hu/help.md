@@ -2,6 +2,8 @@
 
 Nyissa meg a Lejátszási listákat. Adjon hozzá Xtream-fiókot, M3U URL-t, M3U fájlt vagy Stalker portált (cím és MAC). Az Xtream és a Stalker saját műsorújságot hoz. Az az M3U, amely megnevezi a műsorújságát, szintén hozza; különben adja meg a műsorújság URL-jét. Ha kiszolgálóként egy teljes Xtream panelhivatkozást illeszt be, a felhasználónév és a jelszó kitöltődik.
 
+A lejátszási listák az alkalmazás indításakor és futása közben háromóránként frissülnek.
+
 # Főképernyő
 
 A Keresés felül van. A szakasz összes csoportjában keres; a pontos nevek elöl vannak. A mellette lévő Hang beszéddel tölti ki. A Vissza törli.

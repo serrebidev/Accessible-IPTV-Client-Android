@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
 	private var group = App.ALL
 	private var searchJob: Job? = null
 	private var channelsJob: Job? = null
+	private var autoRefreshJob: Job? = null
 
 	// Back with search text clears the search first, like Escape on the desktop.
 	// Voice search: the system recogniser's best guess goes into the search field.
@@ -109,7 +110,12 @@ class MainActivity : AppCompatActivity() {
 		findViewById<View>(R.id.btnVoice).setOnClickListener { startVoice() }
 
 		group = app.prefs.lastGroup.ifEmpty { App.ALL }
-		load(force = false)
+		// Playlists refresh on start (the desktop does the same), then every three
+		// hours while the app runs. A recreated screen is not a new start.
+		val firstStart = !app.playlistSessionStarted
+		app.playlistSessionStarted = true
+		load(force = firstStart, all = firstStart)
+		startAutoRefresh()
 		// Once a day, quietly: only speaks up when there is something to install.
 		if (System.currentTimeMillis() - app.prefs.lastUpdateCheck > 86_400_000L) checkUpdates(quiet = true)
 	}
@@ -227,6 +233,7 @@ class MainActivity : AppCompatActivity() {
 			// Warm the stream hosts' connections while the user browses: picking a
 			// channel then starts at the first byte, not at a TLS handshake.
 			Net.warmUp(app.channels.map { it.url })
+			if (force && errors.isEmpty()) app.prefs.lastPlaylistRefresh = System.currentTimeMillis()
 			status.status(
 				if (errors.isEmpty()) countText(app.list(section).size)
 				else getString(R.string.load_errors, errors.joinToString("; ")),
@@ -282,6 +289,17 @@ class MainActivity : AppCompatActivity() {
 			channelsHeading.text = if (q.isEmpty()) getString(R.string.list_heading, groupLabel(group), list.size)
 			else resources.getQuantityString(R.plurals.result_count, list.size, list.size)
 		}.also { channelsJob = it }
+	}
+
+	/** Every three hours while this screen runs: refresh the playlists again, quietly. */
+	private fun startAutoRefresh() {
+		if (autoRefreshJob?.isActive == true) return
+		autoRefreshJob = lifecycleScope.launch {
+			while (true) {
+				delay(PlaylistRefresh.delayMs(app.prefs.lastPlaylistRefresh, System.currentTimeMillis()).coerceAtLeast(1_000L))
+				if (app.prefs.sources.isNotEmpty()) load(force = true, all = true)
+			}
+		}
 	}
 
 	/** Background guide loads are silent; only a failure, or a refresh the user asked for, is spoken. */

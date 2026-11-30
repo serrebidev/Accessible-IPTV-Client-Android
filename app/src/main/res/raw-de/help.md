@@ -2,6 +2,8 @@
 
 Listen öffnen. Einen Xtream-Zugang, eine M3U-URL, eine M3U-Datei oder ein Stalker-Portal (Adresse und MAC) hinzufügen. Xtream und Stalker bringen ihr eigenes Programm mit. Eine M3U, die ihr Programm nennt, bringt es ebenfalls mit; sonst die Programm-URL eintragen. Ein ganzer Xtream-Panel-Link, als Server eingefügt, füllt die Zugangsdaten aus.
 
+Playlists werden beim Start der App und alle drei Stunden aktualisiert, solange sie läuft.
+
 # Hauptbildschirm
 
 Suchen ist oben. Es durchsucht alle Gruppen des Bereichs; exakte Namen zuerst. Sprache daneben füllt es per Spracheingabe. Zurück leert es.

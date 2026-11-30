@@ -249,4 +249,5 @@
 	<string name="add_to_calendar">カレンダーに追加</string>
 	<string name="no_calendar_app">カレンダーアプリがありません。</string>
 	<string name="not_enough_space">容量不足です。空き %1$s。</string>
+	<string name="playlists_refreshed">プレイリストを更新しました。</string>
 </resources>

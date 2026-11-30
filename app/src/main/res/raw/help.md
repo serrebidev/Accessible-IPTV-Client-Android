@@ -4,6 +4,9 @@ Open Playlists. Add an Xtream login, an M3U URL, an M3U file, or a Stalker porta
 
 Xtream logins can list backup servers, one per line; the app tries each until one answers. Films and episodes left half watched appear under More, Continue watching, and resume where they were left.
 
+
+Playlists refresh when the app starts and every three hours while it runs.
+
 # Main screen
 
 Search is at the top. It searches every group in the section; exact names come first. Voice, next to it, fills it by speech. Back clears it.

@@ -107,6 +107,11 @@ class Prefs(context: Context) {
 		get() = sp.getLong("lastEpgImport", 0)
 		set(v) = sp.edit { putLong("lastEpgImport", v) }
 
+	/** When the last automatic playlist refresh finished; see [PlaylistRefresh]. */
+	var lastPlaylistRefresh: Long
+		get() = sp.getLong("lastPlaylistRefresh", 0)
+		set(v) = sp.edit { putLong("lastPlaylistRefresh", v) }
+
 	var lastGroup: String
 		get() = sp.getString("lastGroup", "")!!
 		set(v) = sp.edit { putString("lastGroup", v) }
@@ -175,7 +180,7 @@ class Prefs(context: Context) {
 				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode", "muted" -> "b"
 				"bufferSeconds", "maxBufferSeconds" -> "f"
 				"epgDaysAhead", "guideFingerprint", "prePad", "postPad", "announceLevel" -> "i"
-				"lastUpdateCheck", "lastEpgImport" -> "l"
+				"lastUpdateCheck", "lastEpgImport", "lastPlaylistRefresh" -> "l"
 				"favorites" -> "set"
 				else -> v.keys().asSequence().singleOrNull()
 			}

@@ -256,4 +256,5 @@
 	<string name="add_to_calendar">Hozzáadás a naptárhoz</string>
 	<string name="no_calendar_app">Nincs naptáralkalmazás.</string>
 	<string name="not_enough_space">Nincs elég hely. %1$s szabad.</string>
+	<string name="playlists_refreshed">Lejátszási listák frissítve.</string>
 </resources>

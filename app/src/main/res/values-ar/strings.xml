@@ -284,4 +284,5 @@
 	<string name="add_to_calendar">إضافة إلى التقويم</string>
 	<string name="no_calendar_app">لا يوجد تطبيق تقويم.</string>
 	<string name="not_enough_space">مساحة غير كافية. المتاح %1$s.</string>
+	<string name="playlists_refreshed">تم تحديث قوائم التشغيل.</string>
 </resources>

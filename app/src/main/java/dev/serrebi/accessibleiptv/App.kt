@@ -17,6 +17,9 @@ class App : Application() {
 	private val lists = ConcurrentHashMap<String, List<Channel>>()
 	private val stalkers = ConcurrentHashMap<String, Stalker>()
 
+	/** True once this process has done its on-start playlist refresh. */
+	var playlistSessionStarted = false
+
 	/** Live channels: what the guide, recordings and catch-up work with. */
 	val channels: List<Channel> get() = lists[LIVE].orEmpty()
 

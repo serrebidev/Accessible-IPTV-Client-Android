@@ -263,4 +263,5 @@
 	<string name="add_to_calendar">Aggiungi al calendario</string>
 	<string name="no_calendar_app">Nessuna app calendario.</string>
 	<string name="not_enough_space">Spazio insufficiente. %1$s liberi.</string>
+	<string name="playlists_refreshed">Playlist aggiornate.</string>
 </resources>

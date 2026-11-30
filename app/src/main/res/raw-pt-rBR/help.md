@@ -2,6 +2,8 @@
 
 Abra Listas. Adicione um acesso Xtream, uma URL M3U, um arquivo M3U ou um portal Stalker (endereço e MAC). Xtream e Stalker trazem o próprio guia. Uma M3U que indica seu guia também o traz; se não, adicione a URL do guia. Um link completo de painel Xtream colado como servidor preenche usuário e senha.
 
+As listas são atualizadas quando o app abre e a cada três horas enquanto ele está aberto.
+
 # Tela principal
 
 Pesquisar fica no topo. Pesquisa em todos os grupos da seção; nomes exatos vêm primeiro. Voz, ao lado, preenche falando. Voltar limpa.

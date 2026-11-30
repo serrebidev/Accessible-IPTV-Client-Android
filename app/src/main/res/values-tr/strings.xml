@@ -256,4 +256,5 @@
 	<string name="add_to_calendar">Takvime ekle</string>
 	<string name="no_calendar_app">Takvim uygulaması yok.</string>
 	<string name="not_enough_space">Yer yetersiz. Boş: %1$s.</string>
+	<string name="playlists_refreshed">Listeler yenilendi.</string>
 </resources>

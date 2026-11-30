@@ -270,4 +270,5 @@
 	<string name="add_to_calendar">Добавить в календарь</string>
 	<string name="no_calendar_app">Нет приложения календаря.</string>
 	<string name="not_enough_space">Не хватает места. Свободно %1$s.</string>
+	<string name="playlists_refreshed">Плейлисты обновлены.</string>
 </resources>

@@ -256,4 +256,5 @@
 	<string name="add_to_calendar">कैलेंडर में जोड़ें</string>
 	<string name="no_calendar_app">कोई कैलेंडर ऐप नहीं है।</string>
 	<string name="not_enough_space">जगह कम है। %1$s खाली है।</string>
+	<string name="playlists_refreshed">प्लेलिस्ट ताज़ा हो गईं।</string>
 </resources>

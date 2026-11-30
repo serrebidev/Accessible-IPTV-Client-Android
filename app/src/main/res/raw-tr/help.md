@@ -2,6 +2,8 @@
 
 Listeler’i açın. Bir Xtream girişi, M3U URL’si, M3U dosyası veya Stalker portalı (adres ve MAC) ekleyin. Xtream ve Stalker kendi rehberini getirir. Rehberini belirten bir M3U da getirir; yoksa rehber URL’sini ekleyin. Sunucu olarak yapıştırılan tam bir Xtream panel bağlantısı kullanıcı adını ve parolayı doldurur.
 
+Listeler uygulama başladığında ve çalışırken her üç saatte bir yenilenir.
+
 # Ana ekran
 
 Ara en üstte. Bölümdeki tüm gruplarda arar; tam eşleşen adlar önce gelir. Yanındaki Ses, konuşarak doldurur. Geri temizler.

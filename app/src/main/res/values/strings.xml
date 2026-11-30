@@ -281,4 +281,5 @@
 	<string name="add_to_calendar">Add to calendar</string>
 	<string name="no_calendar_app">No calendar app.</string>
 	<string name="not_enough_space">Not enough space. %1$s free.</string>
+	<string name="playlists_refreshed">Playlists refreshed.</string>
 </resources>

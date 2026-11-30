@@ -2,6 +2,8 @@
 
 Otwórz Listy. Dodaj login Xtream, URL M3U, plik M3U lub portal Stalker (adres i MAC). Xtream i Stalker mają własny program. Lista M3U, która podaje swój program, też go przynosi; w innym wypadku dodaj URL programu. Pełny link z panelu Xtream wklejony jako serwer wypełnia login i hasło.
 
+Listy odświeżają się przy starcie aplikacji i co trzy godziny, gdy działa.
+
 # Ekran główny
 
 Szukaj jest na górze. Szuka we wszystkich grupach sekcji; dokładne nazwy są pierwsze. Głos obok wypełnia je mową. Wstecz je czyści.

@@ -249,4 +249,5 @@
 	<string name="add_to_calendar">添加到日历</string>
 	<string name="no_calendar_app">没有日历应用。</string>
 	<string name="not_enough_space">空间不足。可用 %1$s。</string>
+	<string name="playlists_refreshed">播放列表已刷新。</string>
 </resources>

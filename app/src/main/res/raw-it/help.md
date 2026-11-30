@@ -2,6 +2,8 @@
 
 Apri Liste. Aggiungi un accesso Xtream, un URL M3U, un file M3U o un portale Stalker (indirizzo e MAC). Xtream e Stalker portano la propria guida. Anche una M3U che indica la sua guida la porta; altrimenti aggiungi l’URL della guida. Un link completo di un pannello Xtream incollato come server compila nome utente e password.
 
+Le playlist si aggiornano all’avvio dell’app e ogni tre ore mentre è in esecuzione.
+
 # Schermata principale
 
 Cerca è in alto. Cerca in tutti i gruppi della sezione; i nomi esatti vengono prima. Voce, accanto, lo compila parlando. Indietro lo svuota.
