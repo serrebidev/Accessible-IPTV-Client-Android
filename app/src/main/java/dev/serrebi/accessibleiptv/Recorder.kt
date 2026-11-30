@@ -33,10 +33,10 @@ object Recorder {
 	/** The threshold rule, pure so the unit tests can pin it. */
 	fun enoughSpace(freeBytes: Long) = freeBytes >= MIN_FREE_BYTES
 
-	/** Free bytes on the volume that holds Movies/AccessibleIPTV (where MediaStore writes). */
+	/** Free bytes on the volume that holds Movies/AccessibleIPTV (where MediaStore writes). Unknown reads as plenty: a probe failure must not refuse every recording. */
 	fun freeBytes(): Long = runCatching {
 		android.os.StatFs(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES).absolutePath).availableBytes
-	}.getOrDefault(0)
+	}.getOrDefault(Long.MAX_VALUE)
 
 	/** The refusal line naming the free space, or null when a recording may start. */
 	fun lowSpace(c: Context): String? {
