@@ -972,75 +972,92 @@ private class LiveSource(
 	private val tap: TapDataSource,
 	private val base: () -> DataSource,
 ) : DataSource {
-	private var use: DataSource = tap
-	private var uri: Uri = Uri.EMPTY
+	private var use: DataSource? = null
 
 	override fun open(dataSpec: DataSpec): Long {
-		uri = dataSpec.uri
-		use = if (live() && dataSpec.uri.toString() == plain) tap else base()
-		return use.open(dataSpec)
+		// A reader of its own per load: a cancelled load's late close must not touch the next one.
+		val source = if (live() && dataSpec.uri.toString() == plain) tap.reader() else base()
+		use = source
+		return source.open(dataSpec)
 	}
 
-	override fun read(buffer: ByteArray, offset: Int, length: Int): Int = use.read(buffer, offset, length)
+	override fun read(buffer: ByteArray, offset: Int, length: Int): Int = use?.read(buffer, offset, length) ?: -1
 
-	override fun getUri(): Uri? = if (use === tap) uri else use.uri
+	override fun getUri(): Uri? = use?.uri
 
-	override fun close() = use.close()
+	override fun close() { use?.close() }
 
 	override fun addTransferListener(transferListener: TransferListener) = Unit
 }
 
 /**
  * Plays a live channel from its shared tap instead of opening a second provider connection:
- * opening joins the channel (a recording of the same channel joins the same one) and starts
- * at the live edge; decoder recovery retains the socket until the new reader opens.
- * Leaving the screen releases every retained reader and closes an unshared socket.
+ * opening a [reader] joins the channel (a recording of the same channel joins the same one) and
+ * starts at the live edge; decoder recovery retains the socket until the new reader opens.
+ * Leaving the screen releases every reader and the retained place and closes an unshared socket.
+ *
+ * Each load gets its own reader. ExoPlayer closes a cancelled load on its loader thread, which
+ * can run after the replacement load opened; with one shared reader that late close left the
+ * new load's channel and dropped the provider connection after a decoder reset.
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-private class TapDataSource(private val key: String, private val url: String, private val headers: Map<String, String>) : DataSource {
-	private var channel: LiveChannel? = null
+private class TapDataSource(private val key: String, private val url: String, private val headers: Map<String, String>) {
+	private val readers = LinkedHashSet<Reader>()
 	private var retained: LiveChannel? = null
-	@Volatile private var input: InputStream? = null
-	private var uri: Uri = Uri.EMPTY
 
-	/** The shared channel this reader has, while it has it: watched for reconnecting. */
-	val joined: LiveChannel? get() = synchronized(this) { (channel ?: retained)?.takeIf { !it.isClosed } }
+	/** The shared channel the player has, while it has it: watched for reconnecting. */
+	val joined: LiveChannel? get() = synchronized(this) {
+		(readers.lastOrNull { it.channel?.isClosed == false }?.channel ?: retained)?.takeIf { !it.isClosed }
+	}
 
+	fun reader(): DataSource = Reader()
+
+	/** Keeps the channel open across a decoder reset: the next reader to open takes this place. */
 	@Synchronized fun retainForRecovery() {
-		val active = channel?.takeIf { !it.isClosed } ?: return
+		val active = readers.lastOrNull { it.channel?.isClosed == false }?.channel ?: return
 		if (retained == null) retained = active.join()
 	}
 
-	@Synchronized override fun open(dataSpec: DataSpec): Long {
-		uri = dataSpec.uri
-		close()
-		val held = retained
-		retained = null
-		if (held?.isClosed == true) LiveChannels.leave(held)
-		val joining = held?.takeIf { !it.isClosed } ?: LiveChannels.attachUrl(key, url, headers)
-			?: throw IOException("Another stream is in use")
-		channel = joining
-		input = joining.reader()
-		// A live stream has no length, and nothing before the live edge is worth having.
-		return C.LENGTH_UNSET.toLong()
-	}
-
-	override fun read(buffer: ByteArray, offset: Int, length: Int): Int = input?.read(buffer, offset, length) ?: -1
-
-	override fun getUri(): Uri = uri
-
-	@Synchronized override fun close() {
-		runCatching { input?.close() }
-		input = null
-		channel?.let { LiveChannels.leave(it) }
-		channel = null
-	}
-
 	@Synchronized fun release() {
-		close()
+		readers.toList().forEach { it.close() }
 		retained?.let { LiveChannels.leave(it) }
 		retained = null
 	}
 
-	override fun addTransferListener(transferListener: TransferListener) = Unit
+	private inner class Reader : DataSource {
+		var channel: LiveChannel? = null
+		@Volatile private var input: InputStream? = null
+		private var uri: Uri = Uri.EMPTY
+
+		override fun open(dataSpec: DataSpec): Long = synchronized(this@TapDataSource) {
+			uri = dataSpec.uri
+			closeLocked()
+			val held = retained
+			retained = null
+			if (held?.isClosed == true) LiveChannels.leave(held)
+			val joining = held?.takeIf { !it.isClosed } ?: LiveChannels.attachUrl(key, url, headers)
+				?: throw IOException("Another stream is in use")
+			channel = joining
+			input = joining.reader()
+			readers += this
+			// A live stream has no length, and nothing before the live edge is worth having.
+			C.LENGTH_UNSET.toLong()
+		}
+
+		override fun read(buffer: ByteArray, offset: Int, length: Int): Int = input?.read(buffer, offset, length) ?: -1
+
+		override fun getUri(): Uri = uri
+
+		override fun close() = synchronized(this@TapDataSource) { closeLocked() }
+
+		private fun closeLocked() {
+			runCatching { input?.close() }
+			input = null
+			channel?.let { LiveChannels.leave(it) }
+			channel = null
+			readers -= this
+		}
+
+		override fun addTransferListener(transferListener: TransferListener) = Unit
+	}
 }
