@@ -217,4 +217,27 @@
 	<string name="report_issue">GitHub पर समस्या की रिपोर्ट करें</string>
 	<string name="report_issue_summary">शीर्षक</string>
 	<string name="report_issue_details">विवरण</string>
+	<string name="reminders">रिमाइंडर</string>
+	<string name="remind_me">मुझे याद दिलाएँ</string>
+	<string name="cancel_reminder">रिमाइंडर रद्द करें</string>
+	<string name="reminder_set">रिमाइंडर सेट: %1$s, %2$s</string>
+	<string name="reminder_failed">%1$s के लिए रिमाइंडर सेट नहीं हो सका</string>
+	<string name="reminder_cancelled">रिमाइंडर रद्द: %1$s</string>
+	<string name="reminder_text">%1$s, %2$s पर शुरू</string>
+	<string name="no_reminders">कोई रिमाइंडर नहीं</string>
+	<string name="previous_episode">पिछला एपिसोड</string>
+	<string name="next_episode">अगला एपिसोड</string>
+	<string name="no_next_episode">कोई अगला एपिसोड नहीं</string>
+	<string name="no_previous_episode">कोई पिछला एपिसोड नहीं</string>
+	<string name="next_episode_countdown">%1$s %2$d सेकंड में चलेगा।</string>
+	<string name="play_now">अभी चलाएँ</string>
+	<string name="auto_next_episode">अगला एपिसोड अपने आप चलाएँ</string>
+	<string name="subtitle_file">सबटाइटल फ़ाइल</string>
+	<string name="subtitle_file_loaded">सबटाइटल फ़ाइल लोड हुई, %1$d पंक्तियाँ</string>
+	<string name="subtitle_file_failed">इस फ़ाइल में कोई सबटाइटल नहीं</string>
+	<string name="subtitle_timing">सबटाइटल टाइमिंग</string>
+	<string name="subtitle_timing_hint">मिलीसेकंड में देरी</string>
+	<string name="subtitle_timing_set">सबटाइटल टाइमिंग %1$d ms</string>
+	<string name="subtitle_timing_invalid">यह संख्या नहीं है</string>
+	<string name="reset_timing">रीसेट करें</string>
 </resources>

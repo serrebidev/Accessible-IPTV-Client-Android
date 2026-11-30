@@ -28,6 +28,8 @@ Actions menu: favourite, details, guide, record or stop recording, download. Wit
 
 On now lists everything airing. A channel's guide plays past programmes marked catch-up, and schedules future ones. Guide search finds upcoming programmes.
 
+A programme that has not started has Remind me in its actions: a notification comes 5 minutes before it starts. More, Reminders lists them; pick one to cancel it.
+
 # Player
 
 Buttons: Pause, Audio, Subtitles, Record, Cast, Full screen, Close. Keys: play/pause, A for audio, S for subtitles, F for full screen.
@@ -43,6 +45,10 @@ When the programme changes, the player says what is on now. Settings, Announceme
 A live stream that drops reconnects by itself.
 
 One provider stream per device. Watching, casting and recording the same live TS stream share it; a different stream is refused until it stops. External player handoff is unavailable because connections from another app cannot be limited.
+
+An episode has Previous episode and Next episode buttons; the media next and previous keys and Ctrl+Page Up or Page Down do the same. With Play the next episode automatically on in Settings, the next episode starts 10 seconds after one ends; Play now starts it at once, Cancel stops it.
+
+Subtitles, Subtitle file loads an SRT or WebVTT file. Subtitle timing moves subtitles later with a positive number of milliseconds, or earlier with a negative one (loaded files only). Reset sets 0.
 
 # Recordings
 

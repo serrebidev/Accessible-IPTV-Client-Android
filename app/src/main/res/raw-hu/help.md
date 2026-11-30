@@ -26,6 +26,8 @@ Műveletek menü: kedvenc, részletek, műsorújság, rögzítés vagy rögzít�
 
 A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága lejátssza a visszajátszással jelölt korábbi műsorokat, és ütemezi a jövőbelieket. A Keresés a műsorújságban a következő műsorokat találja meg.
 
+A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 perccel a kezdés előtt értesítés érkezik. A Továbbiak, Emlékeztetők felsorolja őket; válasszon egyet a törléséhez.
+
 # Lejátszó
 
 Gombok: Szünet, Hang, Feliratok, Rögzítés, Átküldés, Teljes képernyő, Bezárás. Billentyűk: lejátszás/szünet, A a hanghoz, S a feliratokhoz, F a teljes képernyőhöz.
@@ -41,6 +43,10 @@ Ha változik a műsor, a lejátszó bemondja, mi megy most. A Beállítások, Be
 A megszakadt élő adás magától újrakapcsolódik.
 
 Eszközönként egy szolgáltatói adatfolyam használható. Ugyanazon élő TS-adatfolyam nézése, átküldése és rögzítése közös adatfolyamot használ; másik adatfolyam csak az aktuális leállítása után indítható. Külső lejátszó nem használható, mert más alkalmazások kapcsolatai nem korlátozhatók.
+
+Az epizódnak Előző epizód és Következő epizód gombja van; a médiabillentyűk (következő, előző) és a Ctrl+Page Up vagy Page Down ugyanezt teszi. Ha a Beállításokban be van kapcsolva a Következő epizód automatikus lejátszása, egy epizód vége után 10 másodperccel indul a következő; a Lejátszás most azonnal elindítja, a Mégse leállítja.
+
+A Feliratok, Feliratfájl SRT vagy WebVTT fájlt tölt be. A Felirat időzítése pozitív ezredmásodperccel későbbre, negatívval korábbra teszi a feliratokat (csak betöltött fájlnál). A Visszaállítás 0-ra állítja.
 
 # Rögzítések
 

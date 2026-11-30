@@ -26,6 +26,8 @@ Eylemler menüsü: favori, ayrıntılar, rehber, kaydet veya kaydı durdur, indi
 
 Şimdi yayında, yayındaki her şeyi listeler. Bir kanalın rehberi geri izleme işaretli geçmiş programları oynatır ve gelecektekileri planlar. Rehberde ara yaklaşan programları bulur.
 
+Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan 5 dakika önce bildirim gelir. Diğer, Hatırlatıcılar bunları listeler; iptal etmek için birini seçin.
+
 # Oynatıcı
 
 Düğmeler: Duraklat, Ses, Altyazı, Kaydet, Yayınla, Tam ekran, Kapat. Tuşlar: oynat/duraklat, ses için A, altyazı için S, tam ekran için F.
@@ -41,6 +43,10 @@ Program değişince oynatıcı şimdi neyin yayında olduğunu söyler. Ayarlar,
 Kopan canlı yayın kendiliğinden yeniden bağlanır.
 
 Cihaz başına tek sağlayıcı yayını kullanılabilir. Aynı canlı TS yayınını izlemek, başka ekrana aktarmak ve kaydetmek bu yayını paylaşır; mevcut yayın durdurulana kadar farklı bir yayın reddedilir. Başka uygulamaların bağlantıları sınırlanamadığı için harici oynatıcıya aktarım kullanılamaz.
+
+Bir bölümde Önceki bölüm ve Sonraki bölüm düğmeleri vardır; medya ileri ve geri tuşları ile Ctrl+Page Up veya Page Down aynı işi yapar. Ayarlar'da Sonraki bölümü otomatik oynat açıksa, bir bölüm bittikten 10 saniye sonra sonraki başlar; Şimdi oynat hemen başlatır, İptal durdurur.
+
+Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı zamanlaması altyazıları pozitif bir milisaniye sayısıyla geciktirir, negatif sayıyla öne alır (yalnızca yüklenen dosyalar). Sıfırla 0 yapar.
 
 # Kayıtlar
 

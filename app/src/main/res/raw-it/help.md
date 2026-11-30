@@ -26,6 +26,8 @@ Menu azioni: preferito, dettagli, guida, registra o ferma la registrazione, scar
 
 In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i programmi passati segnati come replay e programma quelli futuri. Cerca nella guida trova i prossimi programmi.
 
+Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifica 5 minuti prima dell'inizio. Altro, Promemoria li elenca; scegline uno per annullarlo.
+
 # Lettore
 
 Pulsanti: Pausa, Audio, Sottotitoli, Registra, Trasmetti, Schermo intero, Chiudi. Tasti: riproduci/pausa, A per l’audio, S per i sottotitoli, F per lo schermo intero.
@@ -41,6 +43,10 @@ Quando cambia il programma, il lettore dice cosa va in onda. Impostazioni, Annun
 Una diretta che cade si riconnette da sola.
 
 Un flusso del fornitore per dispositivo. La visione, la trasmissione e la registrazione dello stesso flusso TS in diretta lo condividono; un flusso diverso viene rifiutato finché quello attuale non viene fermato. Il passaggio a un lettore esterno non è disponibile perché non è possibile limitare le connessioni di un’altra app.
+
+Un episodio ha i pulsanti Episodio precedente ed Episodio successivo; i tasti multimediali avanti e indietro e Ctrl+Pagina su o Pagina giù fanno lo stesso. Con Riproduci automaticamente l'episodio successivo attivo nelle Impostazioni, l'episodio successivo parte 10 secondi dopo la fine; Riproduci ora lo avvia subito, Annulla lo ferma.
+
+Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione sottotitoli li ritarda con un numero positivo di millisecondi, o li anticipa con uno negativo (solo file caricati). Ripristina imposta 0.
 
 # Registrazioni
 

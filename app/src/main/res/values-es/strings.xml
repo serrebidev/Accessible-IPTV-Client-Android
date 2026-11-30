@@ -224,4 +224,27 @@
 	<string name="report_issue">Informar de un problema en GitHub</string>
 	<string name="report_issue_summary">Título</string>
 	<string name="report_issue_details">Descripción</string>
+	<string name="reminders">Recordatorios</string>
+	<string name="remind_me">Recordarme</string>
+	<string name="cancel_reminder">Cancelar recordatorio</string>
+	<string name="reminder_set">Recordatorio creado: %1$s, %2$s</string>
+	<string name="reminder_failed">No se puede crear un recordatorio para %1$s</string>
+	<string name="reminder_cancelled">Recordatorio cancelado: %1$s</string>
+	<string name="reminder_text">%1$s, empieza a las %2$s</string>
+	<string name="no_reminders">No hay recordatorios</string>
+	<string name="previous_episode">Episodio anterior</string>
+	<string name="next_episode">Episodio siguiente</string>
+	<string name="no_next_episode">No hay episodio siguiente</string>
+	<string name="no_previous_episode">No hay episodio anterior</string>
+	<string name="next_episode_countdown">%1$s empieza en %2$d segundos.</string>
+	<string name="play_now">Reproducir ahora</string>
+	<string name="auto_next_episode">Reproducir el siguiente episodio automáticamente</string>
+	<string name="subtitle_file">Archivo de subtítulos</string>
+	<string name="subtitle_file_loaded">Archivo de subtítulos cargado, %1$d líneas</string>
+	<string name="subtitle_file_failed">No hay subtítulos en ese archivo</string>
+	<string name="subtitle_timing">Sincronización de subtítulos</string>
+	<string name="subtitle_timing_hint">Retardo en milisegundos</string>
+	<string name="subtitle_timing_set">Sincronización de subtítulos %1$d ms</string>
+	<string name="subtitle_timing_invalid">No es un número</string>
+	<string name="reset_timing">Restablecer</string>
 </resources>

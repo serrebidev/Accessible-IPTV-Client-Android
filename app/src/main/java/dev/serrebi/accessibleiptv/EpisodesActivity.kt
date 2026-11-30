@@ -28,7 +28,7 @@ class EpisodesActivity : ListScreen() {
 				},
 			)
 			ep.attrs["plot"]?.takeIf { it.isNotBlank() }?.let { plot -> actions.add(0, RowAction(getString(R.string.programme_details)) { alert(ep.name, plot) }) }
-			bindRow(row, ep.name, { Player.open(this, ep, status) }, actions)
+			bindRow(row, ep.name, { Player.open(this, ep, status, series = intent.getStringExtra("key").orEmpty()) }, actions)
 		}
 		list.adapter = adapter
 		enableFilter { q -> show(q) }
@@ -53,5 +53,16 @@ class EpisodesActivity : ListScreen() {
 
 	companion object {
 		fun intent(c: Context, show: Channel) = Intent(c, EpisodesActivity::class.java).putExtra("key", show.key)
+	}
+}
+
+/** Desktop Previous / Next Episode and Automatically Play the Next Episode. */
+object Episodes {
+	const val COUNTDOWN_SECONDS = 10
+
+	/** The episode [step] places from [key] in the show's season order, or null at either end or when [key] is not in it. */
+	fun neighbour(list: List<Channel>, key: String, step: Int): Channel? {
+		val i = list.indexOfFirst { it.key == key }
+		return if (i < 0) null else list.getOrNull(i + step)
 	}
 }

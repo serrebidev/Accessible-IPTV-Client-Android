@@ -242,4 +242,27 @@
 	<string name="report_issue">Report an issue on GitHub</string>
 	<string name="report_issue_summary">Title</string>
 	<string name="report_issue_details">Description</string>
+	<string name="reminders">Reminders</string>
+	<string name="remind_me">Remind me</string>
+	<string name="cancel_reminder">Cancel reminder</string>
+	<string name="reminder_set">Reminder set: %1$s, %2$s</string>
+	<string name="reminder_failed">Cannot set a reminder for %1$s</string>
+	<string name="reminder_cancelled">Reminder cancelled: %1$s</string>
+	<string name="reminder_text">%1$s, starts %2$s</string>
+	<string name="no_reminders">No reminders</string>
+	<string name="previous_episode">Previous episode</string>
+	<string name="next_episode">Next episode</string>
+	<string name="no_next_episode">No next episode</string>
+	<string name="no_previous_episode">No previous episode</string>
+	<string name="next_episode_countdown">%1$s plays in %2$d seconds.</string>
+	<string name="play_now">Play now</string>
+	<string name="auto_next_episode">Play the next episode automatically</string>
+	<string name="subtitle_file">Subtitle file</string>
+	<string name="subtitle_file_loaded">Subtitle file loaded, %1$d lines</string>
+	<string name="subtitle_file_failed">No subtitles in that file</string>
+	<string name="subtitle_timing">Subtitle timing</string>
+	<string name="subtitle_timing_hint">Delay in milliseconds</string>
+	<string name="subtitle_timing_set">Subtitle timing %1$d ms</string>
+	<string name="subtitle_timing_invalid">Not a number</string>
+	<string name="reset_timing">Reset</string>
 </resources>

@@ -26,6 +26,8 @@ Menú de acciones: favorito, detalles, guía, grabar o detener la grabación, de
 
 Ahora muestra todo lo que se emite. La guía de un canal reproduce los programas pasados marcados como diferido y programa los futuros. Buscar en la guía encuentra los próximos programas.
 
+Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una notificación 5 minutos antes de que empiece. Más, Recordatorios los muestra; elige uno para cancelarlo.
+
 # Reproductor
 
 Botones: Pausa, Audio, Subtítulos, Grabar, Enviar, Pantalla completa, Cerrar. Teclas: reproducir/pausa, A para audio, S para subtítulos, F para pantalla completa.
@@ -41,6 +43,10 @@ Cuando cambia el programa, el reproductor dice lo que se emite ahora. Ajustes, A
 Una emisión en directo que se corta se reconecta sola.
 
 Una transmisión del proveedor por dispositivo. Ver, enviar y grabar la misma transmisión TS en directo comparten esa transmisión; se rechaza cualquier otra hasta detener la actual. No se puede usar un reproductor externo porque no se pueden limitar las conexiones de otra app.
+
+Un episodio tiene los botones Episodio anterior y Episodio siguiente; las teclas multimedia siguiente y anterior y Ctrl+Re Pág o Av Pág hacen lo mismo. Con Reproducir el siguiente episodio automáticamente activado en Ajustes, el siguiente episodio empieza 10 segundos después de que termine uno; Reproducir ahora lo inicia al momento y Cancelar lo detiene.
+
+Subtítulos, Archivo de subtítulos carga un archivo SRT o WebVTT. Sincronización de subtítulos los retrasa con un número positivo de milisegundos, o los adelanta con uno negativo (solo archivos cargados). Restablecer pone 0.
 
 # Grabaciones
 

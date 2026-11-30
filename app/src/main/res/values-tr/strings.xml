@@ -217,4 +217,27 @@
 	<string name="report_issue">GitHub\'da sorun bildir</string>
 	<string name="report_issue_summary">Başlık</string>
 	<string name="report_issue_details">Açıklama</string>
+	<string name="reminders">Hatırlatıcılar</string>
+	<string name="remind_me">Hatırlat</string>
+	<string name="cancel_reminder">Hatırlatıcıyı iptal et</string>
+	<string name="reminder_set">Hatırlatıcı kuruldu: %1$s, %2$s</string>
+	<string name="reminder_failed">%1$s için hatırlatıcı kurulamıyor</string>
+	<string name="reminder_cancelled">Hatırlatıcı iptal edildi: %1$s</string>
+	<string name="reminder_text">%1$s, başlangıç %2$s</string>
+	<string name="no_reminders">Hatırlatıcı yok</string>
+	<string name="previous_episode">Önceki bölüm</string>
+	<string name="next_episode">Sonraki bölüm</string>
+	<string name="no_next_episode">Sonraki bölüm yok</string>
+	<string name="no_previous_episode">Önceki bölüm yok</string>
+	<string name="next_episode_countdown">%1$s %2$d saniye içinde başlıyor.</string>
+	<string name="play_now">Şimdi oynat</string>
+	<string name="auto_next_episode">Sonraki bölümü otomatik oynat</string>
+	<string name="subtitle_file">Altyazı dosyası</string>
+	<string name="subtitle_file_loaded">Altyazı dosyası yüklendi, %1$d satır</string>
+	<string name="subtitle_file_failed">Bu dosyada altyazı yok</string>
+	<string name="subtitle_timing">Altyazı zamanlaması</string>
+	<string name="subtitle_timing_hint">Milisaniye cinsinden gecikme</string>
+	<string name="subtitle_timing_set">Altyazı zamanlaması %1$d ms</string>
+	<string name="subtitle_timing_invalid">Sayı değil</string>
+	<string name="reset_timing">Sıfırla</string>
 </resources>

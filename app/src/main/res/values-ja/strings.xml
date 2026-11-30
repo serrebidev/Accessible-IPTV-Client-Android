@@ -210,4 +210,27 @@
 	<string name="report_issue">GitHub で問題を報告</string>
 	<string name="report_issue_summary">タイトル</string>
 	<string name="report_issue_details">説明</string>
+	<string name="reminders">リマインダー</string>
+	<string name="remind_me">リマインド</string>
+	<string name="cancel_reminder">リマインダーを取り消す</string>
+	<string name="reminder_set">リマインダーを設定しました: %1$s、%2$s</string>
+	<string name="reminder_failed">%1$s のリマインダーを設定できません</string>
+	<string name="reminder_cancelled">リマインダーを取り消しました: %1$s</string>
+	<string name="reminder_text">%1$s、%2$s 開始</string>
+	<string name="no_reminders">リマインダーはありません</string>
+	<string name="previous_episode">前のエピソード</string>
+	<string name="next_episode">次のエピソード</string>
+	<string name="no_next_episode">次のエピソードはありません</string>
+	<string name="no_previous_episode">前のエピソードはありません</string>
+	<string name="next_episode_countdown">%1$s を %2$d 秒後に再生します。</string>
+	<string name="play_now">今すぐ再生</string>
+	<string name="auto_next_episode">次のエピソードを自動再生</string>
+	<string name="subtitle_file">字幕ファイル</string>
+	<string name="subtitle_file_loaded">字幕ファイルを読み込みました、%1$d 行</string>
+	<string name="subtitle_file_failed">このファイルに字幕はありません</string>
+	<string name="subtitle_timing">字幕のタイミング</string>
+	<string name="subtitle_timing_hint">遅延 (ミリ秒)</string>
+	<string name="subtitle_timing_set">字幕のタイミング %1$d ms</string>
+	<string name="subtitle_timing_invalid">数値ではありません</string>
+	<string name="reset_timing">リセット</string>
 </resources>

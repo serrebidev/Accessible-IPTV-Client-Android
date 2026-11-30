@@ -130,6 +130,11 @@ class Prefs(context: Context) {
 		get() = sp.getBoolean("speakSubtitles", true)
 		set(v) = sp.edit { putBoolean("speakSubtitles", v) }
 
+	/** Desktop Player > Automatically Play the Next Episode; off by default, as there. */
+	var autoNextEpisode: Boolean
+		get() = sp.getBoolean("autoNextEpisode", false)
+		set(v) = sp.edit { putBoolean("autoNextEpisode", v) }
+
 	/** Live channels played, newest first; [0] is the one on now, [1] the previous channel. */
 	var recent: List<String>
 		get() = JSONArray(sp.getString("recent", "[]")).let { a -> List(a.length()) { a.getString(it) } }
@@ -163,7 +168,7 @@ class Prefs(context: Context) {
 			val v = all.getJSONObject(k)
 			val type = when (k) {
 				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions" -> "s"
-				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles" -> "b"
+				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode" -> "b"
 				"bufferSeconds", "maxBufferSeconds" -> "f"
 				"epgDaysAhead", "guideFingerprint", "prePad", "postPad", "announceLevel" -> "i"
 				"lastUpdateCheck", "lastEpgImport" -> "l"

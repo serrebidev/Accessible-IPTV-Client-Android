@@ -191,6 +191,19 @@ class ProgrammesActivity : ListScreen() {
 		val actions = ArrayList<RowAction>()
 		if (p.description.isNotBlank()) actions += RowAction(getString(R.string.programme_details)) { alert(p.title, detailsText(p)) }
 		if (p.stop > now) actions += RowAction(getString(R.string.schedule_recording)) { schedule(p, ch) }
+		if (p.start > now) actions += if (Reminders.has(this, ch.key, p.start)) {
+			RowAction(getString(R.string.cancel_reminder)) {
+				Reminders.all(this).firstOrNull { it.channelKey == ch.key && it.start == p.start }?.let { Reminders.cancel(this, it) }
+				status.status(getString(R.string.reminder_cancelled, p.title))
+				list.adapter?.notifyDataSetChanged()
+			}
+		} else {
+			RowAction(getString(R.string.remind_me)) {
+				status.status(getString(if (Reminders.add(this, p, ch)) R.string.reminder_set else R.string.reminder_failed, p.title, Format.dateTime(p.start)))
+				Recorder.askNotifications(this)
+				list.adapter?.notifyDataSetChanged()
+			}
+		}
 		if (catchupState(p, ch, now)) actions += RowAction(getString(R.string.download)) {
 			if (!Recorder.canDownload()) status.status(getString(R.string.stream_busy)) else withCatchup(p, ch) { url ->
 				Recorder.download(this, url, ch.name, p.title, expectMs = p.stop - p.start)

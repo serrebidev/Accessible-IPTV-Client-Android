@@ -210,4 +210,27 @@
 	<string name="report_issue">在 GitHub 上报告问题</string>
 	<string name="report_issue_summary">标题</string>
 	<string name="report_issue_details">描述</string>
+	<string name="reminders">提醒</string>
+	<string name="remind_me">提醒我</string>
+	<string name="cancel_reminder">取消提醒</string>
+	<string name="reminder_set">已设置提醒：%1$s，%2$s</string>
+	<string name="reminder_failed">无法为 %1$s 设置提醒</string>
+	<string name="reminder_cancelled">已取消提醒：%1$s</string>
+	<string name="reminder_text">%1$s，%2$s 开始</string>
+	<string name="no_reminders">没有提醒</string>
+	<string name="previous_episode">上一集</string>
+	<string name="next_episode">下一集</string>
+	<string name="no_next_episode">没有下一集</string>
+	<string name="no_previous_episode">没有上一集</string>
+	<string name="next_episode_countdown">%1$s 将在 %2$d 秒后播放。</string>
+	<string name="play_now">立即播放</string>
+	<string name="auto_next_episode">自动播放下一集</string>
+	<string name="subtitle_file">字幕文件</string>
+	<string name="subtitle_file_loaded">已加载字幕文件，%1$d 行</string>
+	<string name="subtitle_file_failed">该文件中没有字幕</string>
+	<string name="subtitle_timing">字幕同步</string>
+	<string name="subtitle_timing_hint">延迟（毫秒）</string>
+	<string name="subtitle_timing_set">字幕同步 %1$d 毫秒</string>
+	<string name="subtitle_timing_invalid">不是数字</string>
+	<string name="reset_timing">重置</string>
 </resources>

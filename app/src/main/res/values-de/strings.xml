@@ -217,4 +217,27 @@
 	<string name="report_issue">Problem auf GitHub melden</string>
 	<string name="report_issue_summary">Titel</string>
 	<string name="report_issue_details">Beschreibung</string>
+	<string name="reminders">Erinnerungen</string>
+	<string name="remind_me">Erinnern</string>
+	<string name="cancel_reminder">Erinnerung löschen</string>
+	<string name="reminder_set">Erinnerung gesetzt: %1$s, %2$s</string>
+	<string name="reminder_failed">Keine Erinnerung möglich für %1$s</string>
+	<string name="reminder_cancelled">Erinnerung gelöscht: %1$s</string>
+	<string name="reminder_text">%1$s, beginnt %2$s</string>
+	<string name="no_reminders">Keine Erinnerungen</string>
+	<string name="previous_episode">Vorherige Folge</string>
+	<string name="next_episode">Nächste Folge</string>
+	<string name="no_next_episode">Keine nächste Folge</string>
+	<string name="no_previous_episode">Keine vorherige Folge</string>
+	<string name="next_episode_countdown">%1$s startet in %2$d Sekunden.</string>
+	<string name="play_now">Jetzt abspielen</string>
+	<string name="auto_next_episode">Nächste Folge automatisch abspielen</string>
+	<string name="subtitle_file">Untertiteldatei</string>
+	<string name="subtitle_file_loaded">Untertiteldatei geladen, %1$d Zeilen</string>
+	<string name="subtitle_file_failed">Keine Untertitel in dieser Datei</string>
+	<string name="subtitle_timing">Untertitel-Timing</string>
+	<string name="subtitle_timing_hint">Verzögerung in Millisekunden</string>
+	<string name="subtitle_timing_set">Untertitel-Timing %1$d ms</string>
+	<string name="subtitle_timing_invalid">Keine Zahl</string>
+	<string name="reset_timing">Zurücksetzen</string>
 </resources>

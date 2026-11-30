@@ -17,6 +17,7 @@ class SettingsActivity : AppCompatActivity() {
 	private lateinit var keywords: EditText
 	private lateinit var showUrl: CheckBox
 	private lateinit var speakSubs: CheckBox
+	private lateinit var autoNext: CheckBox
 	private lateinit var announce: RadioGroup
 	private lateinit var days: EditText
 	private lateinit var buffer: EditText
@@ -61,6 +62,7 @@ class SettingsActivity : AppCompatActivity() {
 		days = findViewById(R.id.days)
 		showUrl = findViewById(R.id.showUrl)
 		speakSubs = findViewById(R.id.speakSubs)
+		autoNext = findViewById(R.id.autoNext)
 		announce = findViewById(R.id.announce)
 		buffer = findViewById(R.id.buffer)
 		maxBuffer = findViewById(R.id.maxBuffer)
@@ -84,6 +86,7 @@ class SettingsActivity : AppCompatActivity() {
 		preferAd.isChecked = prefs.preferAudioDescription
 		keywords.setText(prefs.audioKeywords)
 		speakSubs.isChecked = prefs.speakSubtitles
+		autoNext.isChecked = prefs.autoNextEpisode
 		announce.check(levels[prefs.announceLevel.coerceIn(0, 3)])
 		days.setText(prefs.epgDaysAhead.toString())
 		buffer.setText(plain(prefs.bufferSeconds))
@@ -102,6 +105,7 @@ class SettingsActivity : AppCompatActivity() {
 		prefs.audioKeywords = keywords.text.toString().trim()
 		prefs.showStreamUrl = showUrl.isChecked
 		prefs.speakSubtitles = speakSubs.isChecked
+		prefs.autoNextEpisode = autoNext.isChecked
 		prefs.announceLevel = levels.indexOf(announce.checkedRadioButtonId).takeIf { it >= 0 } ?: 2
 		val d = days.text.toString().toIntOrNull()?.coerceIn(1, 14) ?: 2
 		if (d != prefs.epgDaysAhead) prefs.lastEpgImport = 0 // re-import with the new window

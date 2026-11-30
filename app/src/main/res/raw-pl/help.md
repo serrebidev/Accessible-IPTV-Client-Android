@@ -26,6 +26,8 @@ Menu akcji: ulubione, szczegóły, program, nagraj lub zatrzymaj nagrywanie, pob
 
 Teraz pokazuje wszystko, co jest nadawane. Program kanału odtwarza minione audycje oznaczone jako archiwum i planuje przyszłe. Szukaj w programie znajduje nadchodzące audycje.
 
+Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomienie przychodzi 5 minut przed początkiem. Więcej, Przypomnienia pokazuje listę; wybierz jedno, aby je anulować.
+
 # Odtwarzacz
 
 Przyciski: Pauza, Dźwięk, Napisy, Nagraj, Przesyłaj, Pełny ekran, Zamknij. Klawisze: odtwórz/pauza, A dla dźwięku, S dla napisów, F dla pełnego ekranu.
@@ -41,6 +43,10 @@ Gdy zmienia się audycja, odtwarzacz mówi, co jest teraz. Ustawienia, Komunikat
 Przerwany strumień na żywo łączy się ponownie sam.
 
 Jeden strumień dostawcy na urządzenie. Oglądanie, przesyłanie i nagrywanie tego samego strumienia TS na żywo współdzielą go; inny strumień jest odrzucany do czasu zatrzymania bieżącego. Przekazanie do zewnętrznego odtwarzacza jest niedostępne, ponieważ nie można ograniczyć połączeń innej aplikacji.
+
+Odcinek ma przyciski Poprzedni odcinek i Następny odcinek; klawisze multimedialne następny i poprzedni oraz Ctrl+Page Up lub Page Down działają tak samo. Gdy w Ustawieniach włączone jest Automatycznie odtwarzaj następny odcinek, następny odcinek startuje 10 sekund po końcu poprzedniego; Odtwórz teraz uruchamia go od razu, Anuluj zatrzymuje.
+
+Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opóźnia napisy o dodatnią liczbę milisekund albo przyspiesza o ujemną (tylko wczytane pliki). Resetuj ustawia 0.
 
 # Nagrania
 

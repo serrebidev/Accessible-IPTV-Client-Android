@@ -26,6 +26,8 @@ Menu de ações: favorito, detalhes, guia, gravar ou parar gravação, baixar. S
 
 No ar lista tudo o que está passando. O guia de um canal reproduz programas passados marcados como reprise e agenda os futuros. Pesquisar no guia encontra os próximos programas.
 
+Um programa que ainda não começou tem Lembrar-me nas ações: uma notificação chega 5 minutos antes do início. Mais, Lembretes lista os lembretes; escolha um para cancelá-lo.
+
 # Player
 
 Botões: Pausar, Áudio, Legendas, Gravar, Transmitir, Tela cheia, Fechar. Teclas: reproduzir/pausar, A para áudio, S para legendas, F para tela cheia.
@@ -41,6 +43,10 @@ Quando o programa muda, o player diz o que está no ar. Configurações, Anúnci
 Uma transmissão ao vivo que cai se reconecta sozinha.
 
 Uma transmissão do provedor por dispositivo. Assistir, transmitir e gravar a mesma transmissão TS ao vivo compartilham essa transmissão; outra é recusada até que a atual seja parada. O envio para um player externo não está disponível porque não é possível limitar as conexões de outro app.
+
+Um episódio tem os botões Episódio anterior e Próximo episódio; as teclas de mídia próximo e anterior e Ctrl+Page Up ou Page Down fazem o mesmo. Com Reproduzir o próximo episódio automaticamente ativado em Configurações, o próximo episódio começa 10 segundos após o fim de um; Reproduzir agora começa na hora, Cancelar interrompe.
+
+Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização das legendas atrasa as legendas com um número positivo de milissegundos, ou adianta com um negativo (só arquivos carregados). Redefinir volta a 0.
 
 # Gravações
 

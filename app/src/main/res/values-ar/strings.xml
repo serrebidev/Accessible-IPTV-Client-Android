@@ -245,4 +245,27 @@
 	<string name="report_issue">الإبلاغ عن مشكلة على GitHub</string>
 	<string name="report_issue_summary">العنوان</string>
 	<string name="report_issue_details">الوصف</string>
+	<string name="reminders">التذكيرات</string>
+	<string name="remind_me">ذكّرني</string>
+	<string name="cancel_reminder">إلغاء التذكير</string>
+	<string name="reminder_set">تم ضبط التذكير: %1$s، %2$s</string>
+	<string name="reminder_failed">تعذّر ضبط تذكير لـ %1$s</string>
+	<string name="reminder_cancelled">تم إلغاء التذكير: %1$s</string>
+	<string name="reminder_text">%1$s، يبدأ %2$s</string>
+	<string name="no_reminders">لا توجد تذكيرات</string>
+	<string name="previous_episode">الحلقة السابقة</string>
+	<string name="next_episode">الحلقة التالية</string>
+	<string name="no_next_episode">لا توجد حلقة تالية</string>
+	<string name="no_previous_episode">لا توجد حلقة سابقة</string>
+	<string name="next_episode_countdown">ستبدأ %1$s خلال %2$d ثانية.</string>
+	<string name="play_now">تشغيل الآن</string>
+	<string name="auto_next_episode">تشغيل الحلقة التالية تلقائيًا</string>
+	<string name="subtitle_file">ملف الترجمة</string>
+	<string name="subtitle_file_loaded">تم تحميل ملف الترجمة، %1$d سطر</string>
+	<string name="subtitle_file_failed">لا توجد ترجمة في هذا الملف</string>
+	<string name="subtitle_timing">توقيت الترجمة</string>
+	<string name="subtitle_timing_hint">التأخير بالمللي ثانية</string>
+	<string name="subtitle_timing_set">توقيت الترجمة %1$d مللي ثانية</string>
+	<string name="subtitle_timing_invalid">ليس رقمًا</string>
+	<string name="reset_timing">إعادة الضبط</string>
 </resources>

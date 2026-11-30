@@ -217,4 +217,27 @@
 	<string name="report_issue">Probléma bejelentése a GitHubon</string>
 	<string name="report_issue_summary">Cím</string>
 	<string name="report_issue_details">Leírás</string>
+	<string name="reminders">Emlékeztetők</string>
+	<string name="remind_me">Emlékeztessen</string>
+	<string name="cancel_reminder">Emlékeztető törlése</string>
+	<string name="reminder_set">Emlékeztető beállítva: %1$s, %2$s</string>
+	<string name="reminder_failed">Nem állítható be emlékeztető ehhez: %1$s</string>
+	<string name="reminder_cancelled">Emlékeztető törölve: %1$s</string>
+	<string name="reminder_text">%1$s, kezdés: %2$s</string>
+	<string name="no_reminders">Nincsenek emlékeztetők</string>
+	<string name="previous_episode">Előző epizód</string>
+	<string name="next_episode">Következő epizód</string>
+	<string name="no_next_episode">Nincs következő epizód</string>
+	<string name="no_previous_episode">Nincs előző epizód</string>
+	<string name="next_episode_countdown">%1$s %2$d másodperc múlva indul.</string>
+	<string name="play_now">Lejátszás most</string>
+	<string name="auto_next_episode">Következő epizód automatikus lejátszása</string>
+	<string name="subtitle_file">Feliratfájl</string>
+	<string name="subtitle_file_loaded">Feliratfájl betöltve, %1$d sor</string>
+	<string name="subtitle_file_failed">Ebben a fájlban nincs felirat</string>
+	<string name="subtitle_timing">Felirat időzítése</string>
+	<string name="subtitle_timing_hint">Késleltetés ezredmásodpercben</string>
+	<string name="subtitle_timing_set">Felirat időzítése: %1$d ms</string>
+	<string name="subtitle_timing_invalid">Nem szám</string>
+	<string name="reset_timing">Visszaállítás</string>
 </resources>

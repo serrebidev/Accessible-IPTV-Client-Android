@@ -300,6 +300,7 @@ class MainActivity : AppCompatActivity() {
 			getString(R.string.previous_channel) to { playPrevious() },
 			getString(R.string.recently_watched) to { showRecent() },
 			getString(R.string.continue_watching) to { showContinue() },
+			getString(R.string.reminders) to { showReminders() },
 			getString(R.string.go_to_number) to { askNumber() },
 			getString(R.string.refresh_playlists) to { load(force = true, all = true) },
 			getString(R.string.import_guide) to { importGuide(manual = true) },
@@ -338,6 +339,20 @@ class MainActivity : AppCompatActivity() {
 	}
 
 	/** Films, episodes and catch-up left half watched, newest first. */
+	/** Desktop "Programme Reminders": what will be announced, soonest first; picking one offers to cancel it. */
+	private fun showReminders() {
+		val items = Reminders.all(this)
+		if (items.isEmpty()) return status.status(getString(R.string.no_reminders))
+		AlertDialog.Builder(this).setTitle(R.string.reminders)
+			.setItems(items.map { "${it.title}, ${it.channelName}, ${Format.dateTime(it.start)}" }.toTypedArray()) { _, i ->
+				val r = items[i]
+				AlertDialog.Builder(this).setTitle(R.string.cancel_reminder).setMessage(r.title)
+					.setPositiveButton(R.string.cancel_reminder) { _, _ -> Reminders.cancel(this, r); status.status(getString(R.string.reminder_cancelled, r.title)) }
+					.setNegativeButton(R.string.keep, null).show()
+			}
+			.setNegativeButton(android.R.string.cancel, null).show()
+	}
+
 	private fun showContinue() {
 		val items = app.prefs.resume.mapNotNull { (key, _) -> app.channel(key)?.takeIf { !it.isLive } }
 		if (items.isEmpty()) return status.status(getString(R.string.nothing_to_continue))

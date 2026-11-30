@@ -26,6 +26,8 @@ Menu d’actions : favori, détails, guide, enregistrer ou arrêter l’enregist
 
 En ce moment liste tout ce qui est diffusé. Le guide d’une chaîne lit les programmes passés marqués replay et programme les suivants. Recherche dans le guide trouve les programmes à venir.
 
+Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une notification arrive 5 minutes avant le début. Plus, Rappels les liste ; choisissez-en un pour l'annuler.
+
 # Lecteur
 
 Boutons : Pause, Audio, Sous-titres, Enregistrer, Caster, Plein écran, Fermer. Touches : lecture/pause, A pour l’audio, S pour les sous-titres, F pour le plein écran.
@@ -41,6 +43,10 @@ Quand le programme change, le lecteur annonce ce qui passe. Réglages, Annonces 
 Un direct qui se coupe se reconnecte tout seul.
 
 Un flux du fournisseur par appareil. Le visionnage, la diffusion et l’enregistrement du même flux TS en direct le partagent ; tout autre flux est refusé jusqu’à l’arrêt du flux actuel. Le transfert vers un lecteur externe est indisponible, car les connexions d’une autre app ne peuvent pas être limitées.
+
+Un épisode a les boutons Épisode précédent et Épisode suivant ; les touches multimédia suivant et précédent et Ctrl+Page précédente ou Page suivante font de même. Avec Lire automatiquement l'épisode suivant activé dans les Réglages, l'épisode suivant démarre 10 secondes après la fin d'un épisode ; Lire maintenant le lance tout de suite, Annuler l'arrête.
+
+Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisation des sous-titres les retarde avec un nombre positif de millisecondes, ou les avance avec un nombre négatif (fichiers chargés uniquement). Réinitialiser remet 0.
 
 # Enregistrements
 

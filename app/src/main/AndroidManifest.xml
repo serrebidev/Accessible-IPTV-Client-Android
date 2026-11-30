@@ -60,6 +60,7 @@
 				android:value="Records a live TV stream the user chose to a file until its end time." />
 		</service>
 		<receiver android:name=".Recorder$AlarmReceiver" android:exported="false" />
+		<receiver android:name=".Reminders$AlarmReceiver" android:exported="false" />
 		<receiver android:name=".Recorder$BootReceiver" android:exported="true">
 			<intent-filter>
 				<action android:name="android.intent.action.BOOT_COMPLETED" />

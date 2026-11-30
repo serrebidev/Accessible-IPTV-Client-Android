@@ -54,15 +54,15 @@ internal fun tapKey(channelKey: String, url: String) = channelKey.ifEmpty { url 
 
 object Player {
 	/** Plays any list entry: shows open their episode list; Stalker links are fetched first. */
-	fun open(a: AppCompatActivity, ch: Channel, status: TextView? = null) {
+	fun open(a: AppCompatActivity, ch: Channel, status: TextView? = null, series: String = "") {
 		if (ch.kind == Channel.KIND_SERIES) return a.startActivity(EpisodesActivity.intent(a, ch))
 		// Recently watched / Previous channel: live channels only, as on the desktop.
 		if (ch.isLive) App.of(a).prefs.addRecent(ch.key)
-		if (!ch.needsResolve) return play(a, ch.url, ch.name, ch.key, status = status)
+		if (!ch.needsResolve) return play(a, ch.url, ch.name, ch.key, status = status, series = series)
 		status?.status(a.getString(R.string.connecting))
 		a.lifecycleScope.launch {
 			val url = withContext(Dispatchers.IO) { runCatching { App.of(a).resolveUrl(ch) } }
-			url.onSuccess { play(a, it, ch.name, ch.key, status = status) }
+			url.onSuccess { play(a, it, ch.name, ch.key, status = status, series = series) }
 				.onFailure { status?.status(a.getString(R.string.play_failed, it.message ?: "")) ?: a.alert(ch.name, it.message ?: "") }
 		}
 	}
@@ -71,7 +71,7 @@ object Player {
 	 * Opens the player, unless the one provider stream is taken by a different channel.
 	 * The refusal is spoken here, on the screen behind, so it is heard before anything opens.
 	 */
-	fun play(c: Context, url: String, title: String, channelKey: String, catchup: Boolean = false, status: TextView? = null) {
+	fun play(c: Context, url: String, title: String, channelKey: String, catchup: Boolean = false, status: TextView? = null, series: String = "") {
 		val plain = M3uParser.splitHeaders(url).first
 		if (!freeFor(c, plain, channelKey, catchup)) {
 			val busy = c.getString(R.string.stream_busy)
@@ -80,7 +80,7 @@ object Player {
 		}
 		c.startActivity(
 			Intent(c, PlayerActivity::class.java).putExtra("url", url).putExtra("title", title)
-				.putExtra("key", channelKey).putExtra("catchup", catchup),
+				.putExtra("key", channelKey).putExtra("catchup", catchup).putExtra("series", series),
 		)
 	}
 
@@ -150,6 +150,28 @@ class PlayerActivity : AppCompatActivity() {
 	/** A recovery gave up on this channel: the budget was spent, or it never played at all. */
 	private var gaveUp = false
 	private var resumeTicks = 0
+	/** The show an episode belongs to (desktop Previous / Next Episode); "" for anything else. */
+	private var seriesKey = ""
+	private var episodes: List<Channel>? = null
+	/** The newest episode lookup; a newer request or leaving the screen cancels it. */
+	private var episodeJob: kotlinx.coroutines.Job? = null
+	private var nextDialog: AlertDialog? = null
+	private val autoNext = Runnable { nextDialog?.dismiss(); switchEpisode(1) }
+	/** A loaded SRT/WebVTT file, shown by [subtitleTick] instead of the stream's own text. */
+	private var subtitleFile: SubtitleFile? = null
+	/** Desktop Subtitle Timing, in ms; positive shows text later. New media starts at 0. */
+	private var subtitleDelay = 0L
+	private var shownFileText = ""
+	private val subtitleTick: Runnable = object : Runnable {
+		override fun run() {
+			val file = subtitleFile ?: return
+			showSubtitle(file.at(exo.currentPosition, subtitleDelay))
+			subtitles.postDelayed(this, 200)
+		}
+	}
+	private val pickSubtitle = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+		if (uri != null) loadSubtitleFile(uri)
+	}
 
 	/**
 	 * Announces the shared live socket's reconnect once a second. The watchdog handles
@@ -220,6 +242,7 @@ class PlayerActivity : AppCompatActivity() {
 		val url = intent.getStringExtra("url").orEmpty()
 		val name = intent.getStringExtra("title").orEmpty()
 		channelKey = intent.getStringExtra("key").orEmpty()
+		seriesKey = intent.getStringExtra("series").orEmpty()
 		val catchup = intent.getBooleanExtra("catchup", false)
 		title = getString(if (catchup) R.string.catchup_title else R.string.player_title, name)
 		status = findViewById(R.id.playerStatus)
@@ -360,6 +383,10 @@ class PlayerActivity : AppCompatActivity() {
 		}
 		updateRecordButton()
 		findViewById<Button>(R.id.btnFull).setOnClickListener { setFullscreen(true) }
+		for ((id, step) in listOf(R.id.btnPrevEpisode to -1, R.id.btnNextEpisode to 1)) findViewById<Button>(id).apply {
+			visibility = if (seriesKey.isEmpty()) View.GONE else View.VISIBLE
+			setOnClickListener { switchEpisode(step) }
+		}
 		findViewById<Button>(R.id.btnClose).setOnClickListener { finish() }
 		// After layout: inside the scrolling button bar an early request is dropped and nothing has focus.
 		pause.post { pause.requestFocus() }
@@ -401,7 +428,10 @@ class PlayerActivity : AppCompatActivity() {
 				// the cushion grows only when a restart actually happens, like the desktop.
 				say(getString(R.string.buffering), 3)
 			}
-			if (state == M3Player.STATE_ENDED) say(getString(R.string.stream_ended), 1)
+			if (state == M3Player.STATE_ENDED) {
+				say(getString(R.string.stream_ended), 1)
+				if (hasPlayed && seriesKey.isNotEmpty() && app.prefs.autoNextEpisode) offerNextEpisode()
+			}
 		}
 
 		override fun onPlayerError(error: PlaybackException) {
@@ -423,11 +453,10 @@ class PlayerActivity : AppCompatActivity() {
 		}
 
 		override fun onCues(cueGroup: androidx.media3.common.text.CueGroup) {
+			if (subtitleFile != null) return
 			val text = cueGroup.cues.mapNotNull { it.text?.toString()?.trim() }.filter { it.isNotEmpty() }.joinToString("\n")
-			subtitles.accessibilityLiveRegion = if (app.prefs.speakSubtitles) View.ACCESSIBILITY_LIVE_REGION_POLITE else View.ACCESSIBILITY_LIVE_REGION_NONE
-			// An empty cue clears the line without a second announcement.
-			if (text.isNotEmpty()) subtitles.text = text
-			subtitles.visibility = if (text.isEmpty()) View.INVISIBLE else View.VISIBLE
+			// A stream's text arrives as it plays, so only a later timing can be applied to it.
+			if (subtitleDelay > 0) subtitles.postDelayed({ if (subtitleFile == null) showSubtitle(text) }, subtitleDelay) else showSubtitle(text)
 		}
 
 		override fun onTracksChanged(tracks: Tracks) {
@@ -485,6 +514,89 @@ class PlayerActivity : AppCompatActivity() {
 		nowPlaying.postDelayed(programmeTick, maxOf(1_000, change - System.currentTimeMillis() + 2_000))
 	}
 
+	private fun showSubtitle(text: String) {
+		subtitles.accessibilityLiveRegion = if (app.prefs.speakSubtitles) View.ACCESSIBILITY_LIVE_REGION_POLITE else View.ACCESSIBILITY_LIVE_REGION_NONE
+		// An empty cue clears the line without a second announcement.
+		if (text.isNotEmpty()) subtitles.text = text
+		subtitles.visibility = if (text.isEmpty()) View.INVISIBLE else View.VISIBLE
+	}
+
+	private fun loadSubtitleFile(uri: Uri) {
+		lifecycleScope.launch {
+			val file = withContext(Dispatchers.IO) {
+				runCatching { contentResolver.openInputStream(uri)!!.use { SubtitleFile.parse(it.readBytes().decodeToString()) } }.getOrNull()
+			}
+			if (file == null || file.cues.isEmpty()) return@launch say(getString(R.string.subtitle_file_failed), 1)
+			subtitleFile = file
+			// The stream's own text would talk over the file.
+			exo.trackSelectionParameters = exo.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
+			subtitles.removeCallbacks(subtitleTick)
+			subtitles.post(subtitleTick)
+			say(getString(R.string.subtitle_file_loaded, file.cues.size), 2)
+		}
+	}
+
+	/** Desktop Subtitle Timing: milliseconds, either way, up to ten minutes; Reset sets 0. */
+	private fun chooseSubtitleTiming() {
+		val field = android.widget.EditText(this).apply {
+			inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
+			setText(subtitleDelay.toString())
+			hint = getString(R.string.subtitle_timing_hint)
+			contentDescription = getString(R.string.subtitle_timing_hint)
+		}
+		fun apply(ms: Long) {
+			subtitleDelay = SubtitleFile.clampDelay(ms)
+			shownFileText = ""
+			say(getString(R.string.subtitle_timing_set, subtitleDelay), 2)
+		}
+		AlertDialog.Builder(this).setTitle(R.string.subtitle_timing).setView(field)
+			.setPositiveButton(android.R.string.ok) { _, _ -> field.text.toString().trim().toLongOrNull()?.let { apply(it) } ?: say(getString(R.string.subtitle_timing_invalid), 1) }
+			.setNeutralButton(R.string.reset_timing) { _, _ -> apply(0) }
+			.setNegativeButton(android.R.string.cancel, null).show()
+	}
+
+	/** Desktop Previous / Next Episode: the current episode keeps playing until the other one is found. */
+	private fun switchEpisode(step: Int) {
+		if (seriesKey.isEmpty()) return
+		episodeJob?.cancel()
+		episodeJob = lifecycleScope.launch {
+			val target = Episodes.neighbour(loadEpisodes(), channelKey, step)
+				?: return@launch say(getString(if (step > 0) R.string.no_next_episode else R.string.no_previous_episode), 1)
+			if (isFinishing || isDestroyed) return@launch
+			// The next episode needs the one provider stream: let this one go first.
+			if (exo.playbackState != M3Player.STATE_IDLE) saveResume(exo.currentPosition, exo.duration)
+			pausedByStop = true
+			cancelRetry()
+			player.stop()
+			releaseStream()
+			Player.play(this@PlayerActivity, target.url, target.name, target.key, series = seriesKey)
+			finish()
+		}
+	}
+
+	private suspend fun loadEpisodes(): List<Channel> {
+		episodes?.let { return it }
+		val show = app.findChannel(seriesKey, App.SERIES) ?: return emptyList()
+		return withContext(Dispatchers.IO) { runCatching { app.episodes(show) }.getOrDefault(emptyList()) }
+			.also { if (it.isNotEmpty()) episodes = it }
+	}
+
+	/** Desktop Automatically Play the Next Episode: a 10-second countdown with Play now and Cancel. */
+	private fun offerNextEpisode() {
+		episodeJob?.cancel()
+		episodeJob = lifecycleScope.launch {
+			val next = Episodes.neighbour(loadEpisodes(), channelKey, 1) ?: return@launch
+			if (isFinishing || isDestroyed || player.playbackState != M3Player.STATE_ENDED) return@launch
+			nextDialog = AlertDialog.Builder(this@PlayerActivity).setTitle(R.string.next_episode)
+				.setMessage(getString(R.string.next_episode_countdown, next.name, Episodes.COUNTDOWN_SECONDS))
+				.setPositiveButton(R.string.play_now) { _, _ -> retry.removeCallbacks(autoNext); switchEpisode(1) }
+				.setNegativeButton(android.R.string.cancel) { _, _ -> retry.removeCallbacks(autoNext) }
+				.setOnCancelListener { retry.removeCallbacks(autoNext) }
+				.show()
+			retry.postDelayed(autoNext, Episodes.COUNTDOWN_SECONDS * 1000L)
+		}
+	}
+
 	private class TextTrack(val group: Tracks.Group, val index: Int, val name: String)
 
 	private fun textTracks(): List<TextTrack> = exo.currentTracks.groups.filter { it.type == C.TRACK_TYPE_TEXT }.flatMap { g ->
@@ -499,12 +611,18 @@ class PlayerActivity : AppCompatActivity() {
 	/** Off, or one subtitle track; the chosen text is shown under the video and spoken. */
 	private fun chooseSubtitles() {
 		val tracks = textTracks()
-		if (tracks.isEmpty()) return say(getString(R.string.no_subtitles), 1)
-		val off = exo.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_TEXT)
-		val current = if (off) 0 else tracks.indexOfFirst { it.group.isTrackSelected(it.index) } + 1
-		val names = listOf(getString(R.string.subtitles_off)) + tracks.map { it.name }
+		val off = subtitleFile == null && exo.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_TEXT)
+		val current = if (off) 0 else if (subtitleFile != null) -1 else tracks.indexOfFirst { it.group.isTrackSelected(it.index) } + 1
+		val names = listOf(getString(R.string.subtitles_off)) + tracks.map { it.name } +
+			listOf(getString(R.string.subtitle_file), getString(R.string.subtitle_timing))
 		AlertDialog.Builder(this).setTitle(R.string.subtitles)
 			.setSingleChoiceItems(names.toTypedArray(), current) { d, which ->
+				d.dismiss()
+				if (which == tracks.size + 1) return@setSingleChoiceItems pickSubtitle.launch(arrayOf("*/*"))
+				if (which == tracks.size + 2) return@setSingleChoiceItems chooseSubtitleTiming()
+				// A track or Off replaces a loaded file.
+				subtitleFile = null
+				subtitles.removeCallbacks(subtitleTick)
 				val p = exo.trackSelectionParameters.buildUpon()
 				if (which == 0) {
 					p.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
@@ -515,7 +633,6 @@ class PlayerActivity : AppCompatActivity() {
 				}
 				exo.trackSelectionParameters = p.build()
 				say(getString(R.string.subtitles_set, names[which]), 2)
-				d.dismiss()
 			}.show()
 	}
 
@@ -702,6 +819,11 @@ class PlayerActivity : AppCompatActivity() {
 		KeyEvent.KEYCODE_A -> { chooseAudio(); true }
 		KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_CAPTIONS -> { chooseSubtitles(); true }
 		KeyEvent.KEYCODE_F -> { setFullscreen(!fullscreen); true }
+		KeyEvent.KEYCODE_MEDIA_NEXT -> { switchEpisode(1); true }
+		KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { switchEpisode(-1); true }
+		// Desktop Ctrl+PageUp / Ctrl+PageDown.
+		KeyEvent.KEYCODE_PAGE_DOWN -> if (event.isCtrlPressed) { switchEpisode(1); true } else super.onKeyUp(keyCode, event)
+		KeyEvent.KEYCODE_PAGE_UP -> if (event.isCtrlPressed) { switchEpisode(-1); true } else super.onKeyUp(keyCode, event)
 		else -> super.onKeyUp(keyCode, event)
 	}
 
@@ -766,6 +888,8 @@ class PlayerActivity : AppCompatActivity() {
 
 	override fun onDestroy() {
 		retry.removeCallbacksAndMessages(null)
+		nextDialog?.dismiss()
+		if (this::subtitles.isInitialized) subtitles.removeCallbacks(subtitleTick)
 		findViewById<View>(R.id.nowPlaying).removeCallbacks(programmeTick)
 		status.removeCallbacks(pace)
 		status.removeCallbacks(watchdog)

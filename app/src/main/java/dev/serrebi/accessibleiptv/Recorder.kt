@@ -138,7 +138,7 @@ object Recorder {
 	}
 
 	/** Android 13+: without this, a recording's notification, its Stop button and the "Saved" notice never show. */
-	private fun askNotifications(c: Context) {
+	internal fun askNotifications(c: Context) {
 		if (Build.VERSION.SDK_INT < 33 || c !is android.app.Activity) return
 		if (c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
 			c.requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
@@ -181,7 +181,7 @@ object Recorder {
 	/** Alarms do not survive a reboot; this puts them back. */
 	class BootReceiver : BroadcastReceiver() {
 		override fun onReceive(c: Context, intent: Intent) {
-			if (intent.action == Intent.ACTION_BOOT_COMPLETED) scheduled(c).forEach { arm(c, it) }
+			if (intent.action == Intent.ACTION_BOOT_COMPLETED) { scheduled(c).forEach { arm(c, it) }; Reminders.rearm(c) }
 		}
 	}
 

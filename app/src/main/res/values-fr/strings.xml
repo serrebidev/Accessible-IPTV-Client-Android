@@ -224,4 +224,27 @@
 	<string name="report_issue">Signaler un problème sur GitHub</string>
 	<string name="report_issue_summary">Titre</string>
 	<string name="report_issue_details">Description</string>
+	<string name="reminders">Rappels</string>
+	<string name="remind_me">Me rappeler</string>
+	<string name="cancel_reminder">Annuler le rappel</string>
+	<string name="reminder_set">Rappel défini : %1$s, %2$s</string>
+	<string name="reminder_failed">Impossible de créer un rappel pour %1$s</string>
+	<string name="reminder_cancelled">Rappel annulé : %1$s</string>
+	<string name="reminder_text">%1$s, commence à %2$s</string>
+	<string name="no_reminders">Aucun rappel</string>
+	<string name="previous_episode">Épisode précédent</string>
+	<string name="next_episode">Épisode suivant</string>
+	<string name="no_next_episode">Pas d\'épisode suivant</string>
+	<string name="no_previous_episode">Pas d\'épisode précédent</string>
+	<string name="next_episode_countdown">%1$s démarre dans %2$d secondes.</string>
+	<string name="play_now">Lire maintenant</string>
+	<string name="auto_next_episode">Lire automatiquement l\'épisode suivant</string>
+	<string name="subtitle_file">Fichier de sous-titres</string>
+	<string name="subtitle_file_loaded">Fichier de sous-titres chargé, %1$d lignes</string>
+	<string name="subtitle_file_failed">Aucun sous-titre dans ce fichier</string>
+	<string name="subtitle_timing">Synchronisation des sous-titres</string>
+	<string name="subtitle_timing_hint">Décalage en millisecondes</string>
+	<string name="subtitle_timing_set">Synchronisation des sous-titres %1$d ms</string>
+	<string name="subtitle_timing_invalid">Ce n\'est pas un nombre</string>
+	<string name="reset_timing">Réinitialiser</string>
 </resources>

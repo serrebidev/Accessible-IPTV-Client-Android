@@ -37,6 +37,13 @@
 			android:minHeight="48dp"
 			android:text="@string/speak_subtitles" />
 
+		<CheckBox
+			android:id="@+id/autoNext"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:minHeight="48dp"
+			android:text="@string/auto_next_episode" />
+
 		<!-- The label is read just before the choices; each choice is a real RadioButton. -->
 		<TextView android:id="@+id/announceLabel" style="@style/FieldLabel" android:text="@string/announcements" />
 		<RadioGroup

@@ -313,10 +313,12 @@ class FeatureTest {
 		assertEquals(View.ACCESSIBILITY_LIVE_REGION_POLITE, errors.findViewById<TextView>(R.id.playerStatus).accessibilityLiveRegion)
 	}
 
-	@Test fun subtitlesButtonSaysWhenThereAreNone() {
+	@Test fun subtitlesButtonOffersAFileAndTimingWhenTheStreamHasNone() {
 		val a = player()
 		a.findViewById<Button>(R.id.btnSubs).performClick()
-		assertEquals(a.getString(R.string.no_subtitles), a.findViewById<TextView>(R.id.playerStatus).text.toString())
+		val d = ShadowDialog.getLatestDialog() as AlertDialog
+		val names = (0 until d.listView.adapter.count).map { d.listView.adapter.getItem(it).toString() }
+		assertEquals(listOf(a.getString(R.string.subtitles_off), a.getString(R.string.subtitle_file), a.getString(R.string.subtitle_timing)), names)
 		assertTrue(a.findViewById<Button>(R.id.btnSubs).isFocusable)
 	}
 }

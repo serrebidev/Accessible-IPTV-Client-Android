@@ -26,6 +26,8 @@ Aktionsmenü: Favorit, Details, Programm, aufnehmen oder Aufnahme stoppen, herun
 
 Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergangene Sendungen mit Mediathek ab und plant kommende. Programmsuche findet kommende Sendungen.
 
+Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Minuten vor Beginn kommt eine Benachrichtigung. Mehr, Erinnerungen listet sie auf; wähle eine aus, um sie zu löschen.
+
 # Player
 
 Tasten: Pause, Ton, Untertitel, Aufnehmen, Streamen, Vollbild, Schließen. Tastatur: Wiedergabe/Pause, A für Ton, S für Untertitel, F für Vollbild.
@@ -41,6 +43,10 @@ Wechselt die Sendung, sagt der Player, was jetzt läuft. Einstellungen, Ansagen 
 Ein abgebrochener Live-Stream verbindet sich selbst neu.
 
 Ein Anbieterstream pro Gerät. Ansehen, Übertragen und Aufnehmen desselben TS-Livestreams teilen sich diesen; ein anderer Stream wird abgewiesen, bis der aktuelle gestoppt wird. Die Übergabe an externe Player ist nicht verfügbar, da sich die Verbindungen anderer Apps nicht begrenzen lassen.
+
+Eine Folge hat die Schaltflächen Vorherige Folge und Nächste Folge; die Medientasten Weiter und Zurück sowie Strg+Bild auf oder Bild ab tun dasselbe. Ist in den Einstellungen Nächste Folge automatisch abspielen an, startet die nächste Folge 10 Sekunden nach dem Ende; Jetzt abspielen startet sie sofort, Abbrechen hält sie an.
+
+Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing verschiebt Untertitel mit einer positiven Zahl von Millisekunden nach hinten, mit einer negativen nach vorn (nur geladene Dateien). Zurücksetzen setzt 0.
 
 # Aufnahmen
 

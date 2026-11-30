@@ -231,4 +231,27 @@
 	<string name="report_issue">Zgłoś problem na GitHubie</string>
 	<string name="report_issue_summary">Tytuł</string>
 	<string name="report_issue_details">Opis</string>
+	<string name="reminders">Przypomnienia</string>
+	<string name="remind_me">Przypomnij</string>
+	<string name="cancel_reminder">Anuluj przypomnienie</string>
+	<string name="reminder_set">Ustawiono przypomnienie: %1$s, %2$s</string>
+	<string name="reminder_failed">Nie można ustawić przypomnienia dla %1$s</string>
+	<string name="reminder_cancelled">Anulowano przypomnienie: %1$s</string>
+	<string name="reminder_text">%1$s, początek %2$s</string>
+	<string name="no_reminders">Brak przypomnień</string>
+	<string name="previous_episode">Poprzedni odcinek</string>
+	<string name="next_episode">Następny odcinek</string>
+	<string name="no_next_episode">Brak następnego odcinka</string>
+	<string name="no_previous_episode">Brak poprzedniego odcinka</string>
+	<string name="next_episode_countdown">%1$s za %2$d s.</string>
+	<string name="play_now">Odtwórz teraz</string>
+	<string name="auto_next_episode">Automatycznie odtwarzaj następny odcinek</string>
+	<string name="subtitle_file">Plik napisów</string>
+	<string name="subtitle_file_loaded">Wczytano plik napisów, wierszy: %1$d</string>
+	<string name="subtitle_file_failed">Brak napisów w tym pliku</string>
+	<string name="subtitle_timing">Synchronizacja napisów</string>
+	<string name="subtitle_timing_hint">Opóźnienie w milisekundach</string>
+	<string name="subtitle_timing_set">Synchronizacja napisów %1$d ms</string>
+	<string name="subtitle_timing_invalid">To nie jest liczba</string>
+	<string name="reset_timing">Resetuj</string>
 </resources>
