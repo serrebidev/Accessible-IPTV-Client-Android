@@ -303,4 +303,9 @@
 	<string name="favourites_only">المفضلة فقط</string>
 	<string name="show_programmes">عرض البرامج</string>
 	<string name="invalid_date_time">أدخل التاريخ بصيغة YYYY-MM-DD والوقت بصيغة HH:MM.</string>
+	<string name="record_daily">التسجيل يوميًا</string>
+	<string name="record_weekly">التسجيل أسبوعيًا</string>
+	<string name="record_series">تسجيل المسلسل</string>
+	<string name="recordings_scheduled_count">تمت جدولة %1$d تسجيلات.</string>
+	<string name="no_more_airings">لا مزيد من مواعيد عرض %1$s للجدولة.</string>
 </resources>

@@ -282,4 +282,9 @@
 	<string name="favourites_only">Somente favoritos</string>
 	<string name="show_programmes">Mostrar programas</string>
 	<string name="invalid_date_time">Digite a data como AAAA-MM-DD e a hora como HH:MM.</string>
+	<string name="record_daily">Gravar diariamente</string>
+	<string name="record_weekly">Gravar semanalmente</string>
+	<string name="record_series">Gravar a série</string>
+	<string name="recordings_scheduled_count">%1$d gravações agendadas.</string>
+	<string name="no_more_airings">Não há mais exibições de %1$s para agendar.</string>
 </resources>

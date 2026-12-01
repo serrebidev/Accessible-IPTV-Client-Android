@@ -275,4 +275,9 @@
 	<string name="favourites_only">Csak a kedvencek</string>
 	<string name="show_programmes">Műsorok megjelenítése</string>
 	<string name="invalid_date_time">A dátumot ÉÉÉÉ-HH-NN, az időpontot ÓÓ:PP formában adja meg.</string>
+	<string name="record_daily">Rögzítés naponta</string>
+	<string name="record_weekly">Rögzítés hetente</string>
+	<string name="record_series">Sorozat rögzítése</string>
+	<string name="recordings_scheduled_count">%1$d rögzítés ütemezve.</string>
+	<string name="no_more_airings">Nincs több ütemezhető adás: %1$s.</string>
 </resources>

@@ -268,4 +268,9 @@
 	<string name="favourites_only">仅收藏</string>
 	<string name="show_programmes">显示节目</string>
 	<string name="invalid_date_time">日期按 YYYY-MM-DD、时间按 HH:MM 输入。</string>
+	<string name="record_daily">每天录制</string>
+	<string name="record_weekly">每周录制</string>
+	<string name="record_series">录制剧集</string>
+	<string name="recordings_scheduled_count">已安排 %1$d 个录制。</string>
+	<string name="no_more_airings">没有更多可安排的 %1$s 播出。</string>
 </resources>

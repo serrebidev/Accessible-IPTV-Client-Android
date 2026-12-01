@@ -198,7 +198,12 @@ class ProgrammesActivity : ListScreen() {
 		val actions = ArrayList<RowAction>()
 		if (p.description.isNotBlank()) actions += RowAction(getString(R.string.programme_details)) { alert(p.title, detailsText(p)) }
 		actions += RowAction(getString(R.string.add_to_calendar)) { addToCalendar(p, ch) }
-		if (p.stop > now) actions += RowAction(getString(R.string.schedule_recording)) { schedule(p, ch) }
+		if (p.stop > now) {
+			actions += RowAction(getString(R.string.schedule_recording)) { schedule(p, ch) }
+			actions += RowAction(getString(R.string.record_daily)) { scheduleRecurring(p, ch, RecurringRules.Kind.DAILY) }
+			actions += RowAction(getString(R.string.record_weekly)) { scheduleRecurring(p, ch, RecurringRules.Kind.WEEKLY) }
+			actions += RowAction(getString(R.string.record_series)) { scheduleRecurring(p, ch, RecurringRules.Kind.SERIES) }
+		}
 		if (p.start > now) actions += if (Reminders.has(this, ch.key, p.start)) {
 			RowAction(getString(R.string.cancel_reminder)) {
 				Reminders.all(this).firstOrNull { it.channelKey == ch.key && it.start == p.start }?.let { Reminders.cancel(this, it) }
@@ -259,6 +264,35 @@ class ProgrammesActivity : ListScreen() {
 		lifecycleScope.launch {
 			val url = withContext(Dispatchers.IO) { runCatching { app.catchupUrl(ch, p.start, p.stop) }.getOrNull() }
 			if (url == null) status.status(getString(R.string.no_catchup)) else then(url)
+		}
+	}
+
+	/**
+	 * Record Daily / Weekly / Series: expand the rule over this channel's guide, drop airings
+	 * already scheduled, recording or recorded, and schedule the rest (limits still apply).
+	 */
+	private fun scheduleRecurring(p: Programme, ch: Channel, kind: RecurringRules.Kind) {
+		lifecycleScope.launch {
+			val now = System.currentTimeMillis()
+			val airings = withContext(Dispatchers.IO) {
+				val candidates = app.epg.schedule(ch, minOf(p.start, now), now + app.prefs.epgDaysAhead * 86_400_000L + 86_400_000L)
+				RecurringRules.unseen(
+					RecurringRules.expand(kind, p, candidates),
+					Recorder.scheduled(this@ProgrammesActivity),
+					Recorder.active.values.map { it.channelKey }.toSet(),
+					Recorder.recorded(this@ProgrammesActivity),
+					now,
+				)
+			}
+			var done = 0
+			for (a in airings) if (Recorder.schedule(this@ProgrammesActivity, ch, a.title, a.start, a.stop)) done++
+			status.status(
+				when {
+					done > 0 -> getString(R.string.recordings_scheduled_count, done)
+					airings.isNotEmpty() -> getString(R.string.recording_limit_reached)
+					else -> getString(R.string.no_more_airings, p.title)
+				},
+			)
 		}
 	}
 

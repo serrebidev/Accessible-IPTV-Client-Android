@@ -289,4 +289,9 @@
 	<string name="favourites_only">Только избранное</string>
 	<string name="show_programmes">Показать программы</string>
 	<string name="invalid_date_time">Введите дату как ГГГГ-ММ-ДД и время как ЧЧ:ММ.</string>
+	<string name="record_daily">Записывать ежедневно</string>
+	<string name="record_weekly">Записывать еженедельно</string>
+	<string name="record_series">Записывать сериал</string>
+	<string name="recordings_scheduled_count">Запланировано записей: %1$d.</string>
+	<string name="no_more_airings">Больше нет показов %1$s для планирования.</string>
 </resources>

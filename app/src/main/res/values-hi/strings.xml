@@ -275,4 +275,9 @@
 	<string name="favourites_only">केवल पसंदीदा</string>
 	<string name="show_programmes">कार्यक्रम दिखाएं</string>
 	<string name="invalid_date_time">तारीख YYYY-MM-DD और समय HH:MM के रूप में लिखें.</string>
+	<string name="record_daily">रोज़ रिकॉर्ड करें</string>
+	<string name="record_weekly">हर सप्ताह रिकॉर्ड करें</string>
+	<string name="record_series">शृंखला रिकॉर्ड करें</string>
+	<string name="recordings_scheduled_count">%1$d रिकॉर्डिंग शेड्यूल हुईं.</string>
+	<string name="no_more_airings">%1$s का कोई और प्रसारण शेड्यूल करने के लिए नहीं है.</string>
 </resources>

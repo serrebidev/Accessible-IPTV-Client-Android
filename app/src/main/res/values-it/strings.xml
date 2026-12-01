@@ -282,4 +282,9 @@
 	<string name="favourites_only">Solo preferiti</string>
 	<string name="show_programmes">Mostra programmi</string>
 	<string name="invalid_date_time">Inserisci la data come AAAA-MM-GG e l’ora come HH:MM.</string>
+	<string name="record_daily">Registra ogni giorno</string>
+	<string name="record_weekly">Registra ogni settimana</string>
+	<string name="record_series">Registra la serie</string>
+	<string name="recordings_scheduled_count">%1$d registrazioni programmate.</string>
+	<string name="no_more_airings">Nessun’altra replica di %1$s da programmare.</string>
 </resources>

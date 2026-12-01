@@ -268,4 +268,9 @@
 	<string name="favourites_only">お気に入りのみ</string>
 	<string name="show_programmes">番組を表示</string>
 	<string name="invalid_date_time">日付は YYYY-MM-DD、時刻は HH:MM で入力してください。</string>
+	<string name="record_daily">毎日録画</string>
+	<string name="record_weekly">毎週録画</string>
+	<string name="record_series">シリーズ録画</string>
+	<string name="recordings_scheduled_count">%1$d 件の録画を予約しました。</string>
+	<string name="no_more_airings">%1$s の今後の放送はありません。</string>
 </resources>

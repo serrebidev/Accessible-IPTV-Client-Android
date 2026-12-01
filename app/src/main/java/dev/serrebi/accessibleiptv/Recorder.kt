@@ -89,8 +89,20 @@ object Recorder {
 	/** Recordings of one account (source) running now, for the connection limit. */
 	fun runningFor(sourceId: String) = active.values.count { RecordingLimits.sourceOf(it.channelKey) == sourceId && it.channelKey.isNotEmpty() }
 
+	/** Finished recordings (newest last, capped), so series rules skip airings already recorded. */
+	fun recorded(c: Context): List<RecordedEntry> =
+		JSONArray(sp(c).getString("done", "[]")).let { a ->
+			List(a.length()) { val o = a.getJSONObject(it); RecordedEntry(o.getString("ch"), o.optString("t"), o.getLong("s"), o.getLong("e")) }
+		}
+
+	fun noteRecorded(c: Context, channelKey: String, title: String, start: Long, end: Long) {
+		if (channelKey.isEmpty() || end <= start) return
+		val all = recorded(c) + RecordedEntry(channelKey, title, start, end)
+		sp(c).edit { putString("done", JSONArray(all.takeLast(200).map { JSONObject().put("ch", it.channelKey).put("t", it.title).put("s", it.start).put("e", it.end) }).toString()) }
+	}
+
 	/** Starts recording now. [endMs] 0 = until stopped. False when refused for low space or the account's recording limit. */
-	fun start(c: Context, ch: Channel, title: String, endMs: Long = 0): Boolean {
+	fun start(c: Context, ch: Channel, title: String, endMs: Long = 0, progStart: Long = 0): Boolean {
 		if (lowSpace(c) != null) return false
 		// The limit is checked again at start time: schedules made before the limit was
 		// lowered, or several starting together, must not pass it. Recording the channel
@@ -99,7 +111,7 @@ object Recorder {
 		if (!isRecording(ch.key) && !RecordingLimits.allowedNow(limit, runningFor(ch.sourceId))) return false
 		val i = Intent(c, RecordService::class.java)
 			.putExtra("key", ch.key).putExtra("url", ch.url).putExtra("name", ch.name)
-			.putExtra("title", title).putExtra("end", endMs)
+			.putExtra("title", title).putExtra("end", endMs).putExtra("progStart", progStart)
 		askNotifications(c)
 		c.startForegroundService(i)
 		return true
@@ -285,7 +297,7 @@ object Recorder {
 					if (ch != null) {
 						// Only a recording that really started is done with; a failed one stays on
 						// the Recordings screen instead of vanishing without a trace.
-						if (start(c, ch, s.title, s.end)) save(c, scheduled(c).filter { it.id != s.id })
+						if (start(c, ch, s.title, s.end, progStart = s.start)) save(c, scheduled(c).filter { it.id != s.id })
 						else failed(c, s.name)
 					} else failed(c, s.name)
 				} catch (e: Exception) {
@@ -343,15 +355,16 @@ class RecordService : Service() {
 		val url = intent.getStringExtra("url").orEmpty()
 		val title = intent.getStringExtra("title").orEmpty()
 		val end = intent.getLongExtra("end", 0)
+		val progStart = intent.getLongExtra("progStart", 0)
 		val expect = intent.getLongExtra("expect", 0)
 		cancelled -= key
 		val label = listOf(name, title).filter { it.isNotBlank() }.joinToString(" - ")
 		Recorder.active[key] = Recorder.Active(key, label, if (key.startsWith("dl:")) "" else key, System.currentTimeMillis(), end)
-		jobs[key] = Thread { record(key, name, title, url, end, expect) }.also { it.start() }
+		jobs[key] = Thread { record(key, name, title, url, end, expect, progStart) }.also { it.start() }
 		return START_NOT_STICKY
 	}
 
-	private fun record(key: String, name: String, title: String, url: String, end: Long, expect: Long) {
+	private fun record(key: String, name: String, title: String, url: String, end: Long, expect: Long, progStart: Long = 0) {
 		val label = listOf(name, title).filter { it.isNotBlank() }.joinToString(" - ")
 		val real = if (!url.startsWith(Channel.STALKER_SCHEME)) url else runCatching {
 			val app = App.of(this)
@@ -438,6 +451,11 @@ class RecordService : Service() {
 			jobs.remove(key)
 			Recorder.active.remove(key)
 			cancelled -= key
+			// A saved recording is remembered, so a series rule never schedules this airing again.
+			if (!failed && ok && written > 0 && !download) {
+				val startedAt = if (progStart > 0) progStart else System.currentTimeMillis()
+				Recorder.noteRecorded(this, key, title, startedAt, if (end > startedAt) end else startedAt + 1)
+			}
 			val msg = when { failed || !ok -> R.string.recording_failed; early -> R.string.download_ended_early; else -> R.string.recording_saved }
 			runCatching { getSystemService(NotificationManager::class.java).notify(
 				key.hashCode(),

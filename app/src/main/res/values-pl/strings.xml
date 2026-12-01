@@ -289,4 +289,9 @@
 	<string name="favourites_only">Tylko ulubione</string>
 	<string name="show_programmes">Pokaż programy</string>
 	<string name="invalid_date_time">Wpisz datę jako RRRR-MM-DD i godzinę jako HH:MM.</string>
+	<string name="record_daily">Nagrywaj codziennie</string>
+	<string name="record_weekly">Nagrywaj co tydzień</string>
+	<string name="record_series">Nagrywaj serial</string>
+	<string name="recordings_scheduled_count">Zaplanowano %1$d nagrań.</string>
+	<string name="no_more_airings">Brak kolejnych emisji %1$s do zaplanowania.</string>
 </resources>

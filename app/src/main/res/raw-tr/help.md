@@ -60,6 +60,8 @@ Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı za
 
 # Kayıtlar
 
+Bir programın eylemleri Her gün kaydet, Her hafta kaydet ve Diziyi kaydet seçeneklerini de sunar. Her gün, aynı programı sonraki günlerde aynı saatte; her hafta aynı hafta gününde; dizi ise rehberde o kanalda aynı başlıklı her gelecek yayını kaydeder. Zaten zamanlanmış, şu anda kaydedilen veya daha önce kaydedilmiş bir yayın yeniden zamanlanmaz.
+
 Her çalma listesinin Çalma Listeleri içinde bir kayıt sınırı vardır: o hesabın aynı anda en fazla kaydı, 0 ile 64 arası. 0, sınır yok demektir. Uygulama sınırı kayıt zamanlarken ve kayıt başlarken yeniden kontrol eder.
 
 Movies/AccessibleIPTV klasörüne kaydedilir. Süren kayıtlar en üsttedir; durdurmak için birini etkinleştirin.

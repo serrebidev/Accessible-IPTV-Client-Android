@@ -60,6 +60,8 @@ Subtítulos, Archivo de subtítulos carga un archivo SRT o WebVTT. Sincronizaci�
 
 # Grabaciones
 
+Las acciones de un programa también ofrecen Grabar a diario, Grabar cada semana y Grabar la serie. A diario graba el mismo programa a la misma hora en días posteriores, cada semana el mismo día de la semana, y la serie cada emisión futura con el mismo título en ese canal de la guía. Una emisión ya programada, en grabación o grabada no se programa otra vez.
+
 Cada lista tiene un límite de grabación en Listas: el máximo de grabaciones de esa cuenta a la vez, de 0 a 64. 0 es sin límite. La app comprueba el límite al programar una grabación y otra vez cuando empieza.
 
 Se guardan en Movies/AccessibleIPTV. Las grabaciones en curso aparecen primero; activa una para detenerla.

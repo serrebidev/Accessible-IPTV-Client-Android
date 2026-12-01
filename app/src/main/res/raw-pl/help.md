@@ -60,6 +60,8 @@ Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opó
 
 # Nagrania
 
+Akcje programu oferują też Nagrywaj codziennie, Nagrywaj co tydzień i Nagrywaj serial. Codziennie nagrywa ten sam program o tej samej porze w kolejnych dniach, co tydzień w ten sam dzień tygodnia, a serial każdą przyszłą emisję o tym samym tytule na tym kanale w przewodniku. Emisja już zaplanowana, nagrywana lub nagrana nie jest planowana ponownie.
+
 Każda lista odtwarzania ma limit nagrywania w Listach: najwięcej jednoczesnych nagrań tego konta, od 0 do 64. 0 to brak limitu. Aplikacja sprawdza limit przy planowaniu nagrania i ponownie przy jego starcie.
 
 Zapisywane w Movies/AccessibleIPTV. Trwające nagrania są na początku; aktywuj jedno, aby je zatrzymać.

@@ -300,4 +300,9 @@
 	<string name="favourites_only">Favourites only</string>
 	<string name="show_programmes">Show programmes</string>
 	<string name="invalid_date_time">Enter a date as YYYY-MM-DD and a time as HH:MM.</string>
+	<string name="record_daily">Record daily</string>
+	<string name="record_weekly">Record weekly</string>
+	<string name="record_series">Record series</string>
+	<string name="recordings_scheduled_count">%1$d recordings scheduled.</string>
+	<string name="no_more_airings">No more airings of %1$s to schedule.</string>
 </resources>

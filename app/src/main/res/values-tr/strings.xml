@@ -275,4 +275,9 @@
 	<string name="favourites_only">Yalnızca favoriler</string>
 	<string name="show_programmes">Programları göster</string>
 	<string name="invalid_date_time">Tarihi YYYY-AA-GG ve saati SS:DD olarak girin.</string>
+	<string name="record_daily">Her gün kaydet</string>
+	<string name="record_weekly">Her hafta kaydet</string>
+	<string name="record_series">Diziyi kaydet</string>
+	<string name="recordings_scheduled_count">%1$d kayıt zamanlandı.</string>
+	<string name="no_more_airings">Zamanlanacak başka %1$s yayını yok.</string>
 </resources>

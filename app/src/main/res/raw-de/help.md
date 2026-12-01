@@ -60,6 +60,8 @@ Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing
 
 # Aufnahmen
 
+Die Aktionen eines Programms bieten auch Täglich aufnehmen, Wöchentlich aufnehmen und Serie aufnehmen. Täglich nimmt dieselbe Sendung zur selben Zeit an späteren Tagen auf, Wöchentlich am selben Wochentag, und Serie jede künftige Ausstrahlung desselben Titels auf diesem Kanal im Führer. Eine Ausstrahlung, die schon geplant ist, gerade läuft oder schon aufgenommen wurde, wird nicht erneut geplant.
+
 Jede Playlist hat unter Playlists ein Aufnahmelimit: die meisten gleichzeitigen Aufnahmen dieses Kontos, 0 bis 64. 0 ist kein Limit. Die App prüft das Limit beim Planen einer Aufnahme und noch einmal beim Start.
 
 Gespeichert in Movies/AccessibleIPTV. Laufende Aufnahmen stehen oben; aktivieren stoppt sie.

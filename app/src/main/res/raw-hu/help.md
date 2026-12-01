@@ -60,6 +60,8 @@ A „Némítás” kikapcsolja a hangot, és csatornaváltásokon és újracsatl
 
 # Rögzítések
 
+Egy műsor műveletei között szerepel a Rögzítés naponta, a Rögzítés hetente és a Sorozat rögzítése is. A naponta ugyanazt a műsort rögzíti ugyanabban az időpontban a következő napokon, a hetente ugyanazon a hétköznapon, a sorozat pedig minden jövőbeli adást ugyanazzal a címmel azon a csatornán a műsorújságban. A már ütemezett, éppen rögzítés alatt álló vagy korábban rögzített adás nem kerül újra ütemezésre.
+
 Minden lejátszási listához tartozik egy rögzítési korlát a Lejátszási listákban: az adott fiók egyszerre futó rögzítéseinek maximuma, 0 és 64 között. A 0 azt jelenti, nincs korlát. Az alkalmazás ütemezéskor és a rögzítés indulásakor is ellenőrzi a korlátot.
 
 Mentés helye: Movies/AccessibleIPTV. A folyamatban lévő rögzítések elöl vannak; aktiváljon egyet a leállításához.

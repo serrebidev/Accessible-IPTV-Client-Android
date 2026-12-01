@@ -60,6 +60,8 @@ Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisa
 
 # Enregistrements
 
+Les actions d’un programme offrent aussi Enregistrer chaque jour, Enregistrer chaque semaine et Enregistrer la série. Chaque jour enregistre le même programme à la même heure les jours suivants, chaque semaine le même jour de semaine, et la série chaque diffusion future du même titre sur cette chaîne dans le guide. Une diffusion déjà programmée, en cours d’enregistrement ou déjà enregistrée n’est pas programmée à nouveau.
+
 Chaque liste a une limite d’enregistrement dans Listes : le maximum d’enregistrements de ce compte à la fois, de 0 à 64. 0 = aucune limite. L’application vérifie la limite à la programmation et encore au démarrage de l’enregistrement.
 
 Enregistrés dans Movies/AccessibleIPTV. Les enregistrements en cours sont listés en premier ; activez-en un pour l’arrêter.

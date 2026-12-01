@@ -282,4 +282,9 @@
 	<string name="favourites_only">Favoris seulement</string>
 	<string name="show_programmes">Afficher les programmes</string>
 	<string name="invalid_date_time">Entrez la date au format AAAA-MM-JJ et l’heure au format HH:MM.</string>
+	<string name="record_daily">Enregistrer chaque jour</string>
+	<string name="record_weekly">Enregistrer chaque semaine</string>
+	<string name="record_series">Enregistrer la série</string>
+	<string name="recordings_scheduled_count">%1$d enregistrements programmés.</string>
+	<string name="no_more_airings">Plus aucune diffusion de %1$s à programmer.</string>
 </resources>

@@ -33,6 +33,53 @@ object RecordingLimits {
 	fun allowedNow(limit: Int, running: Int) = limit <= 0 || running < limit
 }
 
+/** One finished recording, kept so a series rule never schedules the same airing again. */
+data class RecordedEntry(val channelKey: String, val title: String, val start: Long, val end: Long)
+
+/**
+ * Record Daily / Weekly / Series expansion, ported from the desktop. A rule works from the
+ * guide the app already has: Daily takes the same title on the same channel at the same
+ * time of day on later days, Weekly the same weekday and time, Series every future airing
+ * of the same title on that channel. An airing already scheduled, currently recording, or
+ * already recorded is never scheduled again.
+ */
+object RecurringRules {
+	enum class Kind { DAILY, WEEKLY, SERIES }
+
+	private fun sameShow(p: Programme, seed: Programme) =
+		p.channelKey == seed.channelKey && p.title.trim().equals(seed.title.trim(), ignoreCase = true)
+
+	private fun timeOfDay(ms: Long): Pair<Int, Int> {
+		val cal = java.util.Calendar.getInstance().apply { timeInMillis = ms }
+		return cal.get(java.util.Calendar.HOUR_OF_DAY) to cal.get(java.util.Calendar.MINUTE)
+	}
+
+	private fun weekDay(ms: Long) = java.util.Calendar.getInstance().apply { timeInMillis = ms }.get(java.util.Calendar.DAY_OF_WEEK)
+
+	/** The airings a rule on [seed] covers, [seed] itself first, in time order. */
+	fun expand(kind: Kind, seed: Programme, candidates: List<Programme>): List<Programme> =
+		candidates.filter { p ->
+			sameShow(p, seed) && p.start >= seed.start && when (kind) {
+				Kind.SERIES -> true
+				Kind.DAILY -> timeOfDay(p.start) == timeOfDay(seed.start)
+				Kind.WEEKLY -> timeOfDay(p.start) == timeOfDay(seed.start) && weekDay(p.start) == weekDay(seed.start)
+			}
+		}.distinctBy { it.channelKey to it.start }.sortedBy { it.start }
+
+	/** [airings] minus anything already scheduled, currently recording, or already recorded. */
+	fun unseen(
+		airings: List<Programme>,
+		scheduled: List<Recorder.Scheduled>,
+		recordingChannels: Set<String>,
+		recorded: List<RecordedEntry>,
+		now: Long,
+	): List<Programme> = airings.filter { p ->
+		scheduled.none { it.channelKey == p.channelKey && it.start < p.stop && it.end > p.start } &&
+			!(p.channelKey in recordingChannels && p.start <= now && p.stop > now) &&
+			recorded.none { it.channelKey == p.channelKey && it.title.trim().equals(p.title.trim(), ignoreCase = true) && it.start < p.stop && it.end > p.start }
+	}
+}
+
 /** Programme Guide by Time input: a local date and time typed as YYYY-MM-DD and HH:MM. */
 object GuideByTime {
 	fun parse(date: String, time: String): Long? = runCatching {

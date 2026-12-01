@@ -60,6 +60,8 @@ Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização 
 
 # Gravações
 
+As ações de um programa também oferecem Gravar diariamente, Gravar semanalmente e Gravar a série. Diariamente grava o mesmo programa no mesmo horário nos dias seguintes, semanalmente no mesmo dia da semana, e a série grava cada exibição futura com o mesmo título naquele canal no guia. Uma exibição já agendada, em gravação ou já gravada não é agendada de novo.
+
 Cada playlist tem um limite de gravação em Playlists: o máximo de gravações daquela conta ao mesmo tempo, de 0 a 64. 0 é sem limite. O app verifica o limite ao agendar uma gravação e de novo quando ela começa.
 
 Salvas em Movies/AccessibleIPTV. As gravações em andamento aparecem primeiro; ative uma para pará-la.

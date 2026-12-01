@@ -60,6 +60,8 @@ Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione s
 
 # Registrazioni
 
+Le azioni di un programma offrono anche Registra ogni giorno, Registra ogni settimana e Registra la serie. Ogni giorno registra lo stesso programma alla stessa ora nei giorni successivi, ogni settimana lo stesso giorno della settimana, e la serie ogni replica futura con lo stesso titolo su quel canale nella guida. Una replica già programmata, in registrazione o già registrata non viene programmata di nuovo.
+
 Ogni playlist ha un limite di registrazione in Playlist: il massimo di registrazioni di quell’account contemporaneamente, da 0 a 64. 0 = nessun limite. L’app controlla il limite quando programmi una registrazione e di nuovo quando parte.
 
 Salvate in Movies/AccessibleIPTV. Le registrazioni in corso sono in cima; attivane una per fermarla.

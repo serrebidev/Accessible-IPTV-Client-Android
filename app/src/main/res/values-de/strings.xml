@@ -275,4 +275,9 @@
 	<string name="favourites_only">Nur Favoriten</string>
 	<string name="show_programmes">Programme anzeigen</string>
 	<string name="invalid_date_time">Datum als JJJJ-MM-TT und Uhrzeit als HH:MM eingeben.</string>
+	<string name="record_daily">Täglich aufnehmen</string>
+	<string name="record_weekly">Wöchentlich aufnehmen</string>
+	<string name="record_series">Serie aufnehmen</string>
+	<string name="recordings_scheduled_count">%1$d Aufnahmen geplant.</string>
+	<string name="no_more_airings">Keine weiteren Ausstrahlungen von %1$s zu planen.</string>
 </resources>

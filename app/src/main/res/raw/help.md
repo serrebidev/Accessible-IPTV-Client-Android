@@ -63,6 +63,8 @@ Mute turns the sound off and keeps it off across channels and reconnects until y
 
 # Recordings
 
+A programme’s actions also offer Record Daily, Record Weekly and Record Series. Daily records the same programme at the same time on later days, Weekly on the same weekday, and Series records every future airing of the same title on that channel found in the guide. An airing already scheduled, recording now, or recorded before is not scheduled again.
+
 Each playlist has a recording limit in Playlists: the most recordings of that account at once, from 0 to 64. 0 is no limit. The app checks the limit when you schedule a recording and again when a recording starts.
 
 Saved to Movies/AccessibleIPTV. Recordings in progress are listed first; activate one to stop it.
