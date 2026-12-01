@@ -181,7 +181,7 @@ object FavouriteLists {
 		val byName = live.groupBy { safeName(it.name).lowercase() }
 		return entries.map { e ->
 			val ch = byKey[e.key]
-				?: if (e.guide.isEmpty()) null else byGuide[e.guide]?.singleOrNull()
+				?: (if (e.guide.isEmpty()) null else byGuide[e.guide]?.singleOrNull())
 				?: byName[e.name.lowercase()]?.singleOrNull()
 			if (ch == null) e else Entry(GuideAssign.key(ch), safeName(ch.name), guideKey(ch))
 		}.distinctBy { it.key }
