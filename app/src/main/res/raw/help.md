@@ -61,6 +61,8 @@ Mute turns the sound off and keeps it off across channels and reconnects until y
 
 # Recordings
 
+Each playlist has a recording limit in Playlists: the most recordings of that account at once, from 0 to 64. 0 is no limit. The app checks the limit when you schedule a recording and again when a recording starts.
+
 Saved to Movies/AccessibleIPTV. Recordings in progress are listed first; activate one to stop it.
 
 Scheduled recordings run 2 minutes past the end and survive a restart. Change the minutes before and after in Settings.

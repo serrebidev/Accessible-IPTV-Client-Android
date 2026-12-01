@@ -277,4 +277,10 @@
 	<string name="guide_assigned">Телегид назначен: %1$s</string>
 	<string name="guide_auto">Автоматическое сопоставление восстановлено.</string>
 	<string name="assigned_guide_is">Телегид: %1$s</string>
+	<string name="recording_limit">Лимит записей</string>
+	<string name="recording_limit_for">Лимит записей для %1$s</string>
+	<string name="no_limit">Без лимита</string>
+	<string name="recording_limit_set">Лимит записей для %1$s: %2$s.</string>
+	<string name="recording_limit_reached">Достигнут лимит записей.</string>
+	<string name="limit_hint">От 0 до 64. 0 — без лимита.</string>
 </resources>

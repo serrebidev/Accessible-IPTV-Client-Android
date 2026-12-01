@@ -86,9 +86,17 @@ object Recorder {
 		)
 	}
 
-	/** Starts recording now. [endMs] 0 = until stopped. False when refused for low space. */
+	/** Recordings of one account (source) running now, for the connection limit. */
+	fun runningFor(sourceId: String) = active.values.count { RecordingLimits.sourceOf(it.channelKey) == sourceId && it.channelKey.isNotEmpty() }
+
+	/** Starts recording now. [endMs] 0 = until stopped. False when refused for low space or the account's recording limit. */
 	fun start(c: Context, ch: Channel, title: String, endMs: Long = 0): Boolean {
 		if (lowSpace(c) != null) return false
+		// The limit is checked again at start time: schedules made before the limit was
+		// lowered, or several starting together, must not pass it. Recording the channel
+		// already recording adds no connection.
+		val limit = App.of(c).prefs.recordingLimit(ch.sourceId)
+		if (!isRecording(ch.key) && !RecordingLimits.allowedNow(limit, runningFor(ch.sourceId))) return false
 		val i = Intent(c, RecordService::class.java)
 			.putExtra("key", ch.key).putExtra("url", ch.url).putExtra("name", ch.name)
 			.putExtra("title", title).putExtra("end", endMs)
@@ -184,18 +192,31 @@ object Recorder {
 
 	fun canScheduleExact(c: Context) = Build.VERSION.SDK_INT < 31 || c.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
-	/** Schedules [start, end] widened by the padding in Settings (desktop: 0 minutes before, 2 after). */
-	fun schedule(c: Context, ch: Channel, title: String, start: Long, end: Long) {
+	/**
+	 * Schedules [start, end] widened by the padding in Settings (desktop: 0 minutes before, 2 after).
+	 * False when the account's recording connection limit would be passed at any point of the
+	 * window, counting scheduled and running recordings of the same account. Scheduling the
+	 * same programme twice is a no-op and counts as success.
+	 */
+	fun schedule(c: Context, ch: Channel, title: String, start: Long, end: Long): Boolean {
 		val prefs = App.of(c).prefs
 		val s = Scheduled(
 			(System.currentTimeMillis() % Int.MAX_VALUE).toInt(), ch.key, ch.name, title,
 			start - prefs.prePadMinutes * 60_000L, end + prefs.postPadMinutes * 60_000L,
 		)
 		// The same programme scheduled twice must not be recorded twice.
-		if (scheduled(c).any { it.channelKey == s.channelKey && it.start == s.start && it.end == s.end }) return
+		if (scheduled(c).any { it.channelKey == s.channelKey && it.start == s.start && it.end == s.end }) return true
+		val limit = prefs.recordingLimit(ch.sourceId)
+		if (limit > 0) {
+			val windows = scheduled(c).filter { RecordingLimits.sourceOf(it.channelKey) == ch.sourceId }.map { it.start to it.end } +
+				active.values.filter { it.channelKey.isNotEmpty() && RecordingLimits.sourceOf(it.channelKey) == ch.sourceId }
+					.map { it.started to if (it.end > 0) it.end else Long.MAX_VALUE }
+			if (!RecordingLimits.allowed(limit, windows, s.start, s.end)) return false
+		}
 		save(c, scheduled(c) + s)
 		arm(c, s)
 		askNotifications(c)
+		return true
 	}
 
 	private fun arm(c: Context, s: Scheduled) {

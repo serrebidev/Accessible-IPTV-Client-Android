@@ -256,4 +256,10 @@
 	<string name="guide_assigned">指南已设：%1$s</string>
 	<string name="guide_auto">已恢复自动匹配。</string>
 	<string name="assigned_guide_is">指南：%1$s</string>
+	<string name="recording_limit">录制上限</string>
+	<string name="recording_limit_for">%1$s 的录制上限</string>
+	<string name="no_limit">无上限</string>
+	<string name="recording_limit_set">%1$s 的录制上限：%2$s。</string>
+	<string name="recording_limit_reached">已达到录制上限。</string>
+	<string name="limit_hint">0 到 64。0 表示无上限。</string>
 </resources>

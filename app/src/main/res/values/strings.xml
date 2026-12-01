@@ -288,4 +288,10 @@
 	<string name="guide_assigned">Guide set: %1$s</string>
 	<string name="guide_auto">Automatic matching restored.</string>
 	<string name="assigned_guide_is">Guide: %1$s</string>
+	<string name="recording_limit">Recording limit</string>
+	<string name="recording_limit_for">Recording limit for %1$s</string>
+	<string name="no_limit">No limit</string>
+	<string name="recording_limit_set">Recording limit for %1$s: %2$s.</string>
+	<string name="recording_limit_reached">Recording limit reached.</string>
+	<string name="limit_hint">0 to 64. 0 is no limit.</string>
 </resources>

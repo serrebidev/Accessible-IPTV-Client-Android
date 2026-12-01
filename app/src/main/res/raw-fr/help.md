@@ -58,6 +58,8 @@ Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisa
 
 # Enregistrements
 
+Chaque liste a une limite d’enregistrement dans Listes : le maximum d’enregistrements de ce compte à la fois, de 0 à 64. 0 = aucune limite. L’application vérifie la limite à la programmation et encore au démarrage de l’enregistrement.
+
 Enregistrés dans Movies/AccessibleIPTV. Les enregistrements en cours sont listés en premier ; activez-en un pour l’arrêter.
 
 Les enregistrements programmés continuent 2 minutes après la fin et survivent à un redémarrage. Changez les minutes avant et après dans Réglages.

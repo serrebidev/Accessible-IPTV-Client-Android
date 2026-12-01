@@ -58,6 +58,8 @@ Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opó
 
 # Nagrania
 
+Każda lista odtwarzania ma limit nagrywania w Listach: najwięcej jednoczesnych nagrań tego konta, od 0 do 64. 0 to brak limitu. Aplikacja sprawdza limit przy planowaniu nagrania i ponownie przy jego starcie.
+
 Zapisywane w Movies/AccessibleIPTV. Trwające nagrania są na początku; aktywuj jedno, aby je zatrzymać.
 
 Zaplanowane nagrania trwają 2 minuty po końcu i przetrwają ponowne uruchomienie. Minuty przed i po zmienisz w Ustawieniach.

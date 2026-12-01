@@ -270,4 +270,10 @@
 	<string name="guide_assigned">Guía asignada: %1$s</string>
 	<string name="guide_auto">Coincidencia automática restaurada.</string>
 	<string name="assigned_guide_is">Guía: %1$s</string>
+	<string name="recording_limit">Límite de grabación</string>
+	<string name="recording_limit_for">Límite de grabación de %1$s</string>
+	<string name="no_limit">Sin límite</string>
+	<string name="recording_limit_set">Límite de grabación de %1$s: %2$s.</string>
+	<string name="recording_limit_reached">Límite de grabación alcanzado.</string>
+	<string name="limit_hint">De 0 a 64. 0 es sin límite.</string>
 </resources>

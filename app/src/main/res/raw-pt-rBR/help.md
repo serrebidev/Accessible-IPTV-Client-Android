@@ -58,6 +58,8 @@ Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização 
 
 # Gravações
 
+Cada playlist tem um limite de gravação em Playlists: o máximo de gravações daquela conta ao mesmo tempo, de 0 a 64. 0 é sem limite. O app verifica o limite ao agendar uma gravação e de novo quando ela começa.
+
 Salvas em Movies/AccessibleIPTV. As gravações em andamento aparecem primeiro; ative uma para pará-la.
 
 Gravações agendadas continuam 2 minutos após o fim e sobrevivem a uma reinicialização. Mude os minutos antes e depois nas Configurações.

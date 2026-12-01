@@ -277,4 +277,10 @@
 	<string name="guide_assigned">Ustawiono przewodnik: %1$s</string>
 	<string name="guide_auto">Przywrócono automatyczne dopasowanie.</string>
 	<string name="assigned_guide_is">Przewodnik: %1$s</string>
+	<string name="recording_limit">Limit nagrywania</string>
+	<string name="recording_limit_for">Limit nagrywania dla %1$s</string>
+	<string name="no_limit">Bez limitu</string>
+	<string name="recording_limit_set">Limit nagrywania dla %1$s: %2$s.</string>
+	<string name="recording_limit_reached">Osiągnięto limit nagrywania.</string>
+	<string name="limit_hint">Od 0 do 64. 0 to brak limitu.</string>
 </resources>

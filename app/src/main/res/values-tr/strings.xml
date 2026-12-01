@@ -263,4 +263,10 @@
 	<string name="guide_assigned">Rehber ayarlandı: %1$s</string>
 	<string name="guide_auto">Otomatik eşleştirme geri yüklendi.</string>
 	<string name="assigned_guide_is">Rehber: %1$s</string>
+	<string name="recording_limit">Kayıt sınırı</string>
+	<string name="recording_limit_for">%1$s için kayıt sınırı</string>
+	<string name="no_limit">Sınır yok</string>
+	<string name="recording_limit_set">%1$s için kayıt sınırı: %2$s.</string>
+	<string name="recording_limit_reached">Kayıt sınırına ulaşıldı.</string>
+	<string name="limit_hint">0 ile 64 arası. 0, sınır yok demektir.</string>
 </resources>

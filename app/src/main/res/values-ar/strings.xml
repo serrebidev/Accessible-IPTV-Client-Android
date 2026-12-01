@@ -291,4 +291,10 @@
 	<string name="guide_assigned">تم تعيين الدليل: %1$s</string>
 	<string name="guide_auto">تمت استعادة المطابقة التلقائية.</string>
 	<string name="assigned_guide_is">الدليل: %1$s</string>
+	<string name="recording_limit">حد التسجيل</string>
+	<string name="recording_limit_for">حد التسجيل لـ %1$s</string>
+	<string name="no_limit">بلا حد</string>
+	<string name="recording_limit_set">حد التسجيل لـ %1$s: %2$s.</string>
+	<string name="recording_limit_reached">تم بلوغ حد التسجيل.</string>
+	<string name="limit_hint">من 0 إلى 64. 0 يعني بلا حد.</string>
 </resources>

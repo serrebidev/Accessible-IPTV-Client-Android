@@ -257,8 +257,11 @@ class ProgrammesActivity : ListScreen() {
 	}
 
 	private fun schedule(p: Programme, ch: Channel) {
+		if (!Recorder.schedule(this, ch, p.title, p.start, p.stop)) {
+			status.status(getString(R.string.recording_limit_reached))
+			return
+		}
 		val alarms = !Recorder.canScheduleExact(this)
-		Recorder.schedule(this, ch, p.title, p.start, p.stop)
 		// One status line: two writes in the same frame would leave only the last one announced,
 		// so the alarm warning was never heard. Exact alarms need the user's say-so on
 		// Android 12+; without it the start may drift.

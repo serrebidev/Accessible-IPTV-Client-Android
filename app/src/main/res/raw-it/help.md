@@ -58,6 +58,8 @@ Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione s
 
 # Registrazioni
 
+Ogni playlist ha un limite di registrazione in Playlist: il massimo di registrazioni di quell’account contemporaneamente, da 0 a 64. 0 = nessun limite. L’app controlla il limite quando programmi una registrazione e di nuovo quando parte.
+
 Salvate in Movies/AccessibleIPTV. Le registrazioni in corso sono in cima; attivane una per fermarla.
 
 Le registrazioni programmate durano 2 minuti oltre la fine e sopravvivono a un riavvio. Cambia i minuti prima e dopo nelle Impostazioni.

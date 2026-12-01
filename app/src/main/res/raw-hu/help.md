@@ -58,6 +58,8 @@ A „Némítás” kikapcsolja a hangot, és csatornaváltásokon és újracsatl
 
 # Rögzítések
 
+Minden lejátszási listához tartozik egy rögzítési korlát a Lejátszási listákban: az adott fiók egyszerre futó rögzítéseinek maximuma, 0 és 64 között. A 0 azt jelenti, nincs korlát. Az alkalmazás ütemezéskor és a rögzítés indulásakor is ellenőrzi a korlátot.
+
 Mentés helye: Movies/AccessibleIPTV. A folyamatban lévő rögzítések elöl vannak; aktiváljon egyet a leállításához.
 
 Az ütemezett rögzítések a vége után még 2 percig futnak, és túlélik az újraindítást. Az előtte és utána perceket a Beállításokban módosíthatja.

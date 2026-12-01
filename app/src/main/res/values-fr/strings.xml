@@ -270,4 +270,10 @@
 	<string name="guide_assigned">Guide défini : %1$s</string>
 	<string name="guide_auto">Correspondance automatique restaurée.</string>
 	<string name="assigned_guide_is">Guide : %1$s</string>
+	<string name="recording_limit">Limite d’enregistrement</string>
+	<string name="recording_limit_for">Limite d’enregistrement pour %1$s</string>
+	<string name="no_limit">Aucune limite</string>
+	<string name="recording_limit_set">Limite d’enregistrement pour %1$s : %2$s.</string>
+	<string name="recording_limit_reached">Limite d’enregistrement atteinte.</string>
+	<string name="limit_hint">De 0 à 64. 0 = aucune limite.</string>
 </resources>

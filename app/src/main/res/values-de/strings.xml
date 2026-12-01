@@ -263,4 +263,10 @@
 	<string name="guide_assigned">Programmführer gesetzt: %1$s</string>
 	<string name="guide_auto">Automatische Zuordnung wiederhergestellt.</string>
 	<string name="assigned_guide_is">Programmführer: %1$s</string>
+	<string name="recording_limit">Aufnahmelimit</string>
+	<string name="recording_limit_for">Aufnahmelimit für %1$s</string>
+	<string name="no_limit">Kein Limit</string>
+	<string name="recording_limit_set">Aufnahmelimit für %1$s: %2$s.</string>
+	<string name="recording_limit_reached">Aufnahmelimit erreicht.</string>
+	<string name="limit_hint">0 bis 64. 0 ist kein Limit.</string>
 </resources>

@@ -35,6 +35,7 @@ class SourcesActivity : ListScreen() {
 			}
 			bindRow(row, "${s.name}, ${l2.text}", { edit(s, s.type) }, listOf(
 				RowAction(getString(R.string.edit)) { edit(s, s.type) },
+				RowAction(getString(R.string.recording_limit)) { editLimit(s) },
 				RowAction(getString(R.string.delete)) { confirmDelete(s) },
 			))
 		}
@@ -142,10 +143,48 @@ class SourcesActivity : ListScreen() {
 		dialog.show()
 	}
 
+	/** Recording connection limit for this account: a number 0 to 64, 0 = no limit. */
+	private fun editLimit(s: Source) {
+		val input = EditText(this).apply {
+			id = View.generateViewId()
+			inputType = android.text.InputType.TYPE_CLASS_NUMBER
+			setText(app.prefs.recordingLimit(s.id).toString())
+			setSelection(text.length)
+		}
+		val label = TextView(this).apply { text = getString(R.string.limit_hint); labelFor = input.id }
+		val box = android.widget.LinearLayout(this).apply {
+			orientation = android.widget.LinearLayout.VERTICAL
+			setPadding(48, 24, 48, 0)
+			addView(label); addView(input)
+		}
+		val dialog = AlertDialog.Builder(this)
+			.setTitle(getString(R.string.recording_limit_for, s.name))
+			.setView(box)
+			.setPositiveButton(R.string.save, null)
+			.setNegativeButton(android.R.string.cancel, null)
+			.create()
+		dialog.setOnShowListener {
+			dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+				val v = input.text.toString().trim().toIntOrNull()
+				if (v == null || !RecordingLimits.valid(v)) {
+					input.error = getString(R.string.limit_hint)
+					input.requestFocus()
+					input.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+					return@setOnClickListener
+				}
+				app.prefs.setRecordingLimit(s.id, v)
+				status.status(getString(R.string.recording_limit_set, s.name, if (v == 0) getString(R.string.no_limit) else v.toString()))
+				dialog.dismiss()
+			}
+		}
+		dialog.show()
+	}
+
 	private fun confirmDelete(s: Source) {
 		AlertDialog.Builder(this).setTitle(R.string.delete).setMessage(getString(R.string.delete_source_q, s.name))
 			.setPositiveButton(R.string.delete) { _, _ ->
 				app.prefs.removeSource(s.id)
+				app.prefs.setRecordingLimit(s.id, 0)
 				app.forgetCache(s)
 				// A deleted playlist must not leave favourites, track choices or alarms behind.
 				app.prefs.dropChannelKeys("${s.id}:")

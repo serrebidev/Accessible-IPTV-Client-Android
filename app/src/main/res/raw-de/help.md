@@ -58,6 +58,8 @@ Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing
 
 # Aufnahmen
 
+Jede Playlist hat unter Playlists ein Aufnahmelimit: die meisten gleichzeitigen Aufnahmen dieses Kontos, 0 bis 64. 0 ist kein Limit. Die App prüft das Limit beim Planen einer Aufnahme und noch einmal beim Start.
+
 Gespeichert in Movies/AccessibleIPTV. Laufende Aufnahmen stehen oben; aktivieren stoppt sie.
 
 Geplante Aufnahmen laufen 2 Minuten über das Ende und überstehen einen Neustart. Die Minuten vorher und nachher stehen in den Einstellungen.

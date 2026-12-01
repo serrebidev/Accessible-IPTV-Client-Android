@@ -256,4 +256,10 @@
 	<string name="guide_assigned">ガイドを設定: %1$s</string>
 	<string name="guide_auto">自動一致に戻しました。</string>
 	<string name="assigned_guide_is">ガイド：%1$s</string>
+	<string name="recording_limit">録画の上限</string>
+	<string name="recording_limit_for">%1$s の録画の上限</string>
+	<string name="no_limit">上限なし</string>
+	<string name="recording_limit_set">%1$s の録画の上限: %2$s。</string>
+	<string name="recording_limit_reached">録画の上限に達しました。</string>
+	<string name="limit_hint">0 から 64。0 は上限なしです。</string>
 </resources>

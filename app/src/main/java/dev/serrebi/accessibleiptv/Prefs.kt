@@ -123,6 +123,22 @@ class Prefs(context: Context) {
 		epgOverrides = if (guideId.isBlank()) epgOverrides - k else epgOverrides + (k to guideId.trim())
 	}
 
+	/** Recording connection limit per source (account): source id -> 0 (no limit) to 64. */
+	var recordingLimits: Map<String, Int>
+		get() = runCatching {
+			val o = JSONObject(sp.getString("recordingLimits", "{}")!!)
+			o.keys().asSequence().associateWith { o.getInt(it) }.filterValues { RecordingLimits.valid(it) }
+		}.getOrDefault(emptyMap())
+		set(v) = sp.edit { putString("recordingLimits", JSONObject(v as Map<*, *>).toString()) }
+
+	/** The recording connection limit for one source; 0 (no limit) when unset. */
+	fun recordingLimit(sourceId: String) = recordingLimits[sourceId] ?: 0
+
+	@Synchronized fun setRecordingLimit(sourceId: String, limit: Int) {
+		require(RecordingLimits.valid(limit)) { "Recording limit out of range" }
+		recordingLimits = if (limit == 0) recordingLimits - sourceId else recordingLimits + (sourceId to limit)
+	}
+
 	/** When the last automatic playlist refresh finished; see [PlaylistRefresh]. */
 	var lastPlaylistRefresh: Long
 		get() = sp.getLong("lastPlaylistRefresh", 0)
@@ -192,7 +208,7 @@ class Prefs(context: Context) {
 		for (k in all.keys()) {
 			val v = all.getJSONObject(k)
 			val type = when (k) {
-				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions", "epgChannelOverrides" -> "s"
+				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions", "epgChannelOverrides", "recordingLimits" -> "s"
 				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode", "muted" -> "b"
 				"bufferSeconds", "maxBufferSeconds" -> "f"
 				"epgDaysAhead", "guideFingerprint", "prePad", "postPad", "announceLevel" -> "i"
@@ -206,6 +222,7 @@ class Prefs(context: Context) {
 				"recent" -> JSONArray(v.getString("s")).let { a -> repeat(a.length()) { a.getString(it) } }
 				"channelTracks" -> JSONObject(v.getString("s"))
 				"epgChannelOverrides" -> JSONObject(v.getString("s"))
+				"recordingLimits" -> JSONObject(v.getString("s")).let { o -> o.keys().forEach { require(RecordingLimits.valid(o.getInt(it))) { "Invalid recording limit" } } }
 				"bufferSeconds", "maxBufferSeconds" -> require(v.getDouble("f").isFinite() && v.getDouble("f") > 0 && v.getDouble("f") <= 300) { "Invalid buffer" }
 				"epgDaysAhead" -> require(v.getInt("i") in 1..14) { "Invalid guide window" }
 				"prePad", "postPad" -> require(v.getInt("i") in 0..180) { "Invalid recording padding" }

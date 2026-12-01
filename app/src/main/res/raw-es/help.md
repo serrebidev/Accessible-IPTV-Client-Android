@@ -58,6 +58,8 @@ Subtítulos, Archivo de subtítulos carga un archivo SRT o WebVTT. Sincronizaci�
 
 # Grabaciones
 
+Cada lista tiene un límite de grabación en Listas: el máximo de grabaciones de esa cuenta a la vez, de 0 a 64. 0 es sin límite. La app comprueba el límite al programar una grabación y otra vez cuando empieza.
+
 Se guardan en Movies/AccessibleIPTV. Las grabaciones en curso aparecen primero; activa una para detenerla.
 
 Las grabaciones programadas siguen 2 minutos tras el final y sobreviven a un reinicio. Cambia los minutos antes y después en Ajustes.

@@ -58,6 +58,8 @@ Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı za
 
 # Kayıtlar
 
+Her çalma listesinin Çalma Listeleri içinde bir kayıt sınırı vardır: o hesabın aynı anda en fazla kaydı, 0 ile 64 arası. 0, sınır yok demektir. Uygulama sınırı kayıt zamanlarken ve kayıt başlarken yeniden kontrol eder.
+
 Movies/AccessibleIPTV klasörüne kaydedilir. Süren kayıtlar en üsttedir; durdurmak için birini etkinleştirin.
 
 Planlı kayıtlar bitişten 2 dakika sonrasına kadar sürer ve yeniden başlatmadan etkilenmez. Önce ve sonra dakikalarını Ayarlar’dan değiştirin.
