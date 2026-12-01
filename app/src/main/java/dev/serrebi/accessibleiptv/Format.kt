@@ -15,6 +15,9 @@ object Format {
 		else "%d:%02d".format(java.util.Locale.US, s / 60, s % 60)
 	}
 
+	/** A file size for the recording library: "12.34 MB". */
+	fun size(bytes: Long): String = "%.2f MB".format(java.util.Locale.US, bytes / 1_048_576.0)
+
 	/** "Title, 18:00 to 18:30" — one phrase a screen reader reads cleanly. */
 	fun programme(p: Programme): String = "${p.title}, ${time(p.start)} to ${time(p.stop)}"
 
