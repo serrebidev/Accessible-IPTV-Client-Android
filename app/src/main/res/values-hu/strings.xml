@@ -269,4 +269,10 @@
 	<string name="recording_limit_set">Rögzítési korlát: %1$s: %2$s.</string>
 	<string name="recording_limit_reached">Elérte a rögzítési korlátot.</string>
 	<string name="limit_hint">0 és 64 között. A 0 azt jelenti, nincs korlát.</string>
+	<string name="guide_by_time">Műsorújság időpont szerint</string>
+	<string name="date_hint">Dátum (ÉÉÉÉ-HH-NN)</string>
+	<string name="time_hint">Időpont (ÓÓ:PP)</string>
+	<string name="favourites_only">Csak a kedvencek</string>
+	<string name="show_programmes">Műsorok megjelenítése</string>
+	<string name="invalid_date_time">A dátumot ÉÉÉÉ-HH-NN, az időpontot ÓÓ:PP formában adja meg.</string>
 </resources>

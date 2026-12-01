@@ -26,6 +26,8 @@ Menú de acciones: favorito, detalles, guía, grabar o detener la grabación, de
 
 # Guía
 
+Guía por hora, en la pantalla principal, lista lo que se emite en la fecha y hora que escribas, en todos los canales o solo en favoritos. Desde una fila puedes programar una grabación o un recordatorio, como en En emisión.
+
 Ahora muestra todo lo que se emite. La guía de un canal reproduce los programas pasados marcados como diferido y programa los futuros. Buscar en la guía encuentra los próximos programas.
 
 Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una notificación 5 minutos antes de que empiece. Más, Recordatorios los muestra; elige uno para cancelarlo.

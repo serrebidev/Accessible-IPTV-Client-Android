@@ -32,3 +32,11 @@ object RecordingLimits {
 	/** True when one more recording may start now: fewer than [limit] already running. */
 	fun allowedNow(limit: Int, running: Int) = limit <= 0 || running < limit
 }
+
+/** Programme Guide by Time input: a local date and time typed as YYYY-MM-DD and HH:MM. */
+object GuideByTime {
+	fun parse(date: String, time: String): Long? = runCatching {
+		val f = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).apply { isLenient = false }
+		f.parse("${date.trim()} ${time.trim()}")?.time
+	}.getOrNull()
+}

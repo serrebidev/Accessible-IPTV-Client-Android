@@ -297,4 +297,10 @@
 	<string name="recording_limit_set">حد التسجيل لـ %1$s: %2$s.</string>
 	<string name="recording_limit_reached">تم بلوغ حد التسجيل.</string>
 	<string name="limit_hint">من 0 إلى 64. 0 يعني بلا حد.</string>
+	<string name="guide_by_time">الدليل حسب الوقت</string>
+	<string name="date_hint">التاريخ (YYYY-MM-DD)</string>
+	<string name="time_hint">الوقت (HH:MM)</string>
+	<string name="favourites_only">المفضلة فقط</string>
+	<string name="show_programmes">عرض البرامج</string>
+	<string name="invalid_date_time">أدخل التاريخ بصيغة YYYY-MM-DD والوقت بصيغة HH:MM.</string>
 </resources>

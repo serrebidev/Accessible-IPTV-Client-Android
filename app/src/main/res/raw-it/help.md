@@ -26,6 +26,8 @@ Menu azioni: preferito, dettagli, guida, registra o ferma la registrazione, scar
 
 # Guida
 
+Guida per orario, nella schermata principale, elenca cosa va in onda alla data e ora che digiti, su tutti i canali o solo sui preferiti. Da una riga puoi programmare una registrazione o un promemoria, come in In onda ora.
+
 In onda elenca tutto ciò che va in onda. La guida di un canale riproduce i programmi passati segnati come replay e programma quelli futuri. Cerca nella guida trova i prossimi programmi.
 
 Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifica 5 minuti prima dell'inizio. Altro, Promemoria li elenca; scegline uno per annullarlo.

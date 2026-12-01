@@ -29,6 +29,8 @@ Actions menu: favourite, details, guide, record or stop recording, download. Wit
 
 # Guide
 
+Guide by time, on the main screen, lists what is on at a date and time you type, across all channels or favourites only. A programme row there can schedule a recording or set a reminder, like On now.
+
 On now lists everything airing. A channel's guide plays past programmes marked catch-up, and schedules future ones. Guide search finds upcoming programmes.
 
 A programme that has not started has Remind me in its actions: a notification comes 5 minutes before it starts. More, Reminders lists them; pick one to cancel it.

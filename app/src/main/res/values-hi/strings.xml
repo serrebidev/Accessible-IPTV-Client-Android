@@ -269,4 +269,10 @@
 	<string name="recording_limit_set">%1$s के लिए रिकॉर्डिंग सीमा: %2$s.</string>
 	<string name="recording_limit_reached">रिकॉर्डिंग सीमा पूरी हो गई.</string>
 	<string name="limit_hint">0 से 64. 0 का अर्थ है कोई सीमा नहीं.</string>
+	<string name="guide_by_time">समय के अनुसार गाइड</string>
+	<string name="date_hint">तारीख (YYYY-MM-DD)</string>
+	<string name="time_hint">समय (HH:MM)</string>
+	<string name="favourites_only">केवल पसंदीदा</string>
+	<string name="show_programmes">कार्यक्रम दिखाएं</string>
+	<string name="invalid_date_time">तारीख YYYY-MM-DD और समय HH:MM के रूप में लिखें.</string>
 </resources>

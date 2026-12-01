@@ -26,6 +26,8 @@ Eylemler menüsü: favori, ayrıntılar, rehber, kaydet veya kaydı durdur, indi
 
 # Rehber
 
+Ana ekrandaki Zamana göre rehber, yazdığınız tarih ve saatte neyin yayında olduğunu tüm kanallarda veya yalnızca favorilerde listeler. Bir program satırı, Şimdi yayında olduğu gibi kayıt zamanlayabilir veya hatırlatıcı ayarlayabilir.
+
 Şimdi yayında, yayındaki her şeyi listeler. Bir kanalın rehberi geri izleme işaretli geçmiş programları oynatır ve gelecektekileri planlar. Rehberde ara yaklaşan programları bulur.
 
 Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan 5 dakika önce bildirim gelir. Diğer, Hatırlatıcılar bunları listeler; iptal etmek için birini seçin.

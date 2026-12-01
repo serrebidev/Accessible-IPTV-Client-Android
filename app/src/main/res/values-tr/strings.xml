@@ -269,4 +269,10 @@
 	<string name="recording_limit_set">%1$s için kayıt sınırı: %2$s.</string>
 	<string name="recording_limit_reached">Kayıt sınırına ulaşıldı.</string>
 	<string name="limit_hint">0 ile 64 arası. 0, sınır yok demektir.</string>
+	<string name="guide_by_time">Zamana göre rehber</string>
+	<string name="date_hint">Tarih (YYYY-AA-GG)</string>
+	<string name="time_hint">Saat (SS:DD)</string>
+	<string name="favourites_only">Yalnızca favoriler</string>
+	<string name="show_programmes">Programları göster</string>
+	<string name="invalid_date_time">Tarihi YYYY-AA-GG ve saati SS:DD olarak girin.</string>
 </resources>

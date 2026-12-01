@@ -283,4 +283,10 @@
 	<string name="recording_limit_set">Лимит записей для %1$s: %2$s.</string>
 	<string name="recording_limit_reached">Достигнут лимит записей.</string>
 	<string name="limit_hint">От 0 до 64. 0 — без лимита.</string>
+	<string name="guide_by_time">Гид по времени</string>
+	<string name="date_hint">Дата (ГГГГ-ММ-ДД)</string>
+	<string name="time_hint">Время (ЧЧ:ММ)</string>
+	<string name="favourites_only">Только избранное</string>
+	<string name="show_programmes">Показать программы</string>
+	<string name="invalid_date_time">Введите дату как ГГГГ-ММ-ДД и время как ЧЧ:ММ.</string>
 </resources>

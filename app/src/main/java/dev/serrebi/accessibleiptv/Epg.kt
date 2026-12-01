@@ -86,11 +86,20 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 2) {
 	}
 
 	/** Everything airing now, paired with the first playlist channel that uses each guide. */
-	fun onNow(channels: List<Channel>, now: Long = System.currentTimeMillis()): List<Pair<Programme, Channel>> {
+	fun onNow(channels: List<Channel>, now: Long = System.currentTimeMillis()): List<Pair<Programme, Channel>> = atTime(channels, now)
+
+	/**
+	 * Programme Guide by Time: everything airing at [at], paired with the first playlist
+	 * channel that uses each guide. [favouritesOnly] keeps favourite channels only.
+	 */
+	fun atTime(channels: List<Channel>, at: Long, favouritesOnly: Boolean = false, favourites: Set<String> = emptySet()): List<Pair<Programme, Channel>> {
 		val chByGuide = HashMap<String, Channel>()
-		for (c in channels) guideId(c)?.let { chByGuide.putIfAbsent(it, c) }
+		for (c in channels) {
+			if (favouritesOnly && c.key !in favourites) continue
+			guideId(c)?.let { chByGuide.putIfAbsent(it, c) }
+		}
 		val out = ArrayList<Pair<Programme, Channel>>()
-		readableDatabase.rawQuery("SELECT ch, start, stop, title, descr FROM prog WHERE start<=? AND stop>?", arrayOf(now.toString(), now.toString())).use { c ->
+		readableDatabase.rawQuery("SELECT ch, start, stop, title, descr FROM prog WHERE start<=? AND stop>?", arrayOf(at.toString(), at.toString())).use { c ->
 			while (c.moveToNext()) {
 				val ch = chByGuide[c.getString(0)] ?: continue
 				out += Programme(ch.key, c.getLong(1), c.getLong(2), c.getString(3).orEmpty(), c.getString(4).orEmpty(), ch.name) to ch

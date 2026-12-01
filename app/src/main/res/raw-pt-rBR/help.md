@@ -26,6 +26,8 @@ Menu de ações: favorito, detalhes, guia, gravar ou parar gravação, baixar. S
 
 # Guia
 
+Guia por horário, na tela principal, lista o que está no ar na data e hora que você digitar, em todos os canais ou somente nos favoritos. Uma linha de programa pode agendar uma gravação ou definir um lembrete, como em No ar agora.
+
 No ar lista tudo o que está passando. O guia de um canal reproduz programas passados marcados como reprise e agenda os futuros. Pesquisar no guia encontra os próximos programas.
 
 Um programa que ainda não começou tem Lembrar-me nas ações: uma notificação chega 5 minutos antes do início. Mais, Lembretes lista os lembretes; escolha um para cancelá-lo.

@@ -104,6 +104,7 @@ class MainActivity : AppCompatActivity() {
 		findViewById<View>(R.id.btnSources).setOnClickListener { startActivity(Intent(this, SourcesActivity::class.java)) }
 		findViewById<View>(R.id.btnOnNow).setOnClickListener { startActivity(ProgrammesActivity.onNow(this)) }
 		findViewById<View>(R.id.btnGuideSearch).setOnClickListener { startActivity(ProgrammesActivity.search(this)) }
+		findViewById<View>(R.id.btnGuideByTime).setOnClickListener { askGuideByTime() }
 		findViewById<View>(R.id.btnChannelGuide).setOnClickListener { startActivity(Intent(this, ChannelGuideActivity::class.java)) }
 		findViewById<View>(R.id.btnRecordings).setOnClickListener { startActivity(Intent(this, RecordingsActivity::class.java)) }
 		findViewById<View>(R.id.btnMore).setOnClickListener { showMore(it) }
@@ -316,6 +317,46 @@ class MainActivity : AppCompatActivity() {
 				status.status(getString(R.string.guide_failed, e.message ?: e.javaClass.simpleName))
 			}
 		}
+	}
+
+	/** Guide by Time: type a local date and time, optionally favourites only, then Show programmes. */
+	private fun askGuideByTime() {
+		fun field(hint: String, value: String): Pair<TextView, EditText> {
+			val input = EditText(this).apply { id = View.generateViewId(); setText(value); setSelection(text.length) }
+			val label = TextView(this).apply { text = hint; labelFor = input.id }
+			return label to input
+		}
+		val now = java.util.Calendar.getInstance()
+		val dateText = "%04d-%02d-%02d".format(now.get(java.util.Calendar.YEAR), now.get(java.util.Calendar.MONTH) + 1, now.get(java.util.Calendar.DAY_OF_MONTH))
+		val timeText = "%02d:%02d".format(now.get(java.util.Calendar.HOUR_OF_DAY), now.get(java.util.Calendar.MINUTE))
+		val (dateLabel, dateInput) = field(getString(R.string.date_hint), dateText)
+		val (timeLabel, timeInput) = field(getString(R.string.time_hint), timeText)
+		val fav = android.widget.CheckBox(this).apply { text = getString(R.string.favourites_only) }
+		val box = android.widget.LinearLayout(this).apply {
+			orientation = android.widget.LinearLayout.VERTICAL
+			setPadding(48, 24, 48, 0)
+			addView(dateLabel); addView(dateInput); addView(timeLabel); addView(timeInput); addView(fav)
+		}
+		val dialog = AlertDialog.Builder(this)
+			.setTitle(R.string.guide_by_time)
+			.setView(box)
+			.setPositiveButton(R.string.show_programmes, null)
+			.setNegativeButton(android.R.string.cancel, null)
+			.create()
+		dialog.setOnShowListener {
+			dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+				val at = GuideByTime.parse(dateInput.text.toString(), timeInput.text.toString())
+				if (at == null) {
+					dateInput.error = getString(R.string.invalid_date_time)
+					dateInput.requestFocus()
+					dateInput.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+					return@setOnClickListener
+				}
+				dialog.dismiss()
+				startActivity(ProgrammesActivity.byTime(this, at, fav.isChecked))
+			}
+		}
+		dialog.show()
 	}
 
 	private fun showMore(anchor: View) {

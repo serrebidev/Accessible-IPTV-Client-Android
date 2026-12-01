@@ -262,4 +262,10 @@
 	<string name="recording_limit_set">%1$s 的录制上限：%2$s。</string>
 	<string name="recording_limit_reached">已达到录制上限。</string>
 	<string name="limit_hint">0 到 64。0 表示无上限。</string>
+	<string name="guide_by_time">按时间查看指南</string>
+	<string name="date_hint">日期 (YYYY-MM-DD)</string>
+	<string name="time_hint">时间 (HH:MM)</string>
+	<string name="favourites_only">仅收藏</string>
+	<string name="show_programmes">显示节目</string>
+	<string name="invalid_date_time">日期按 YYYY-MM-DD、时间按 HH:MM 输入。</string>
 </resources>

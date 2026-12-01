@@ -32,6 +32,8 @@ class ProgrammesActivity : ListScreen() {
 	private var key: String? = null
 	private var oneChannel = false
 	private var searchMode = false
+	private var byTimeAt = 0L
+	private var byTimeFavOnly = false
 	private var guideButton: Button? = null
 	private var searchJob: Job? = null
 
@@ -40,10 +42,13 @@ class ProgrammesActivity : ListScreen() {
 		val asked = intent.getStringExtra("key")
 		key = asked
 		searchMode = intent.getBooleanExtra("search", false)
+		byTimeAt = intent.getLongExtra("at", 0L)
+		byTimeFavOnly = intent.getBooleanExtra("favOnly", false)
 		oneChannel = asked != null
 		title = when {
 			asked != null -> app.channel(asked)?.let { getString(R.string.guide_for, it.name) }.orEmpty()
 			searchMode -> getString(R.string.search_guide)
+			byTimeAt > 0L -> getString(R.string.guide_by_time)
 			else -> getString(R.string.whats_on_now)
 		}
 		adapter = RowAdapter { item, row, l1, l2 ->
@@ -114,7 +119,8 @@ class ProgrammesActivity : ListScreen() {
 				val now = System.currentTimeMillis()
 				val back = if (ch.hasCatchup) maxOf(1, ch.catchupDays) else 0
 				app.epg.schedule(ch, now - back * 86_400_000L, now + app.prefs.epgDaysAhead * 86_400_000L).map { Row.Prog(it, ch) }
-			} else app.epg.onNow(app.channels).map { (p, c) -> Row.Prog(p, c) }
+			} else if (byTimeAt > 0L) app.epg.atTime(app.channels, byTimeAt, byTimeFavOnly, app.prefs.favorites).map { (p, c) -> Row.Prog(p, c) }
+			else app.epg.onNow(app.channels).map { (p, c) -> Row.Prog(p, c) }
 		}
 		show("")
 		status.status(if (all.isEmpty()) if (ch != null) getString(R.string.no_guide_for, ch.name) else getString(R.string.no_guide) else "")
@@ -276,6 +282,8 @@ class ProgrammesActivity : ListScreen() {
 
 	companion object {
 		fun onNow(c: Context) = Intent(c, ProgrammesActivity::class.java)
+		fun byTime(c: Context, at: Long, favouritesOnly: Boolean) = Intent(c, ProgrammesActivity::class.java)
+			.putExtra("at", at).putExtra("favOnly", favouritesOnly)
 		fun search(c: Context) = Intent(c, ProgrammesActivity::class.java).putExtra("search", true)
 		fun forChannel(c: Context, ch: Channel) = Intent(c, ProgrammesActivity::class.java).putExtra("key", ch.key)
 	}

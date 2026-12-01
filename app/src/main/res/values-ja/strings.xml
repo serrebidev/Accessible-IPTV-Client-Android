@@ -262,4 +262,10 @@
 	<string name="recording_limit_set">%1$s の録画の上限: %2$s。</string>
 	<string name="recording_limit_reached">録画の上限に達しました。</string>
 	<string name="limit_hint">0 から 64。0 は上限なしです。</string>
+	<string name="guide_by_time">時刻でガイド</string>
+	<string name="date_hint">日付 (YYYY-MM-DD)</string>
+	<string name="time_hint">時刻 (HH:MM)</string>
+	<string name="favourites_only">お気に入りのみ</string>
+	<string name="show_programmes">番組を表示</string>
+	<string name="invalid_date_time">日付は YYYY-MM-DD、時刻は HH:MM で入力してください。</string>
 </resources>

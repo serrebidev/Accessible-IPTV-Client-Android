@@ -26,6 +26,8 @@ Menu akcji: ulubione, szczegóły, program, nagraj lub zatrzymaj nagrywanie, pob
 
 # Program
 
+Przewodnik po czasie na ekranie głównym listuje, co jest emitowane w podanej dacie i godzinie, na wszystkich kanałach lub tylko ulubionych. Wiersz programu może tam zaplanować nagranie lub ustawić przypomnienie, jak w Teraz leci.
+
 Teraz pokazuje wszystko, co jest nadawane. Program kanału odtwarza minione audycje oznaczone jako archiwum i planuje przyszłe. Szukaj w programie znajduje nadchodzące audycje.
 
 Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomienie przychodzi 5 minut przed początkiem. Więcej, Przypomnienia pokazuje listę; wybierz jedno, aby je anulować.

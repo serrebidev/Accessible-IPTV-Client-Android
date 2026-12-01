@@ -26,6 +26,8 @@ Aktionsmenü: Favorit, Details, Programm, aufnehmen oder Aufnahme stoppen, herun
 
 # Programm
 
+Programmführer nach Zeit auf dem Hauptbildschirm listet, was zu einem eingegebenen Datum und einer Uhrzeit läuft, über alle Kanäle oder nur Favoriten. Eine Programmzeile kann dort wie bei „Jetzt läuft“ eine Aufnahme planen oder eine Erinnerung setzen.
+
 Jetzt listet alles, was gerade läuft. Das Programm eines Senders spielt vergangene Sendungen mit Mediathek ab und plant kommende. Programmsuche findet kommende Sendungen.
 
 Eine Sendung, die noch nicht begonnen hat, hat Erinnern in ihren Aktionen: 5 Minuten vor Beginn kommt eine Benachrichtigung. Mehr, Erinnerungen listet sie auf; wähle eine aus, um sie zu löschen.

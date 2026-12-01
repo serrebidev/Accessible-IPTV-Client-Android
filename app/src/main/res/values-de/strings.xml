@@ -269,4 +269,10 @@
 	<string name="recording_limit_set">Aufnahmelimit für %1$s: %2$s.</string>
 	<string name="recording_limit_reached">Aufnahmelimit erreicht.</string>
 	<string name="limit_hint">0 bis 64. 0 ist kein Limit.</string>
+	<string name="guide_by_time">Programmführer nach Zeit</string>
+	<string name="date_hint">Datum (JJJJ-MM-TT)</string>
+	<string name="time_hint">Uhrzeit (HH:MM)</string>
+	<string name="favourites_only">Nur Favoriten</string>
+	<string name="show_programmes">Programme anzeigen</string>
+	<string name="invalid_date_time">Datum als JJJJ-MM-TT und Uhrzeit als HH:MM eingeben.</string>
 </resources>

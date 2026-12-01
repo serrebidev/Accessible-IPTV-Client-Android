@@ -276,4 +276,10 @@
 	<string name="recording_limit_set">Limite de gravação de %1$s: %2$s.</string>
 	<string name="recording_limit_reached">Limite de gravação atingido.</string>
 	<string name="limit_hint">De 0 a 64. 0 é sem limite.</string>
+	<string name="guide_by_time">Guia por horário</string>
+	<string name="date_hint">Data (AAAA-MM-DD)</string>
+	<string name="time_hint">Hora (HH:MM)</string>
+	<string name="favourites_only">Somente favoritos</string>
+	<string name="show_programmes">Mostrar programas</string>
+	<string name="invalid_date_time">Digite a data como AAAA-MM-DD e a hora como HH:MM.</string>
 </resources>

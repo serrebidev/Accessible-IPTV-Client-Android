@@ -26,6 +26,8 @@ Műveletek menü: kedvenc, részletek, műsorújság, rögzítés vagy rögzít�
 
 # Műsorújság
 
+A Műsorújság időpont szerint a főképernyőn azt sorolja fel, mi megy az Ön által megadott dátumon és időpontban, minden csatornán vagy csak a kedvenceken. Egy műsorsor ott rögzítést ütemezhet vagy emlékeztetőt állíthat be, ahogy a Most megy listában.
+
 A Most műsoron mindent felsorol, ami éppen megy. Egy csatorna műsorújsága lejátssza a visszajátszással jelölt korábbi műsorokat, és ütemezi a jövőbelieket. A Keresés a műsorújságban a következő műsorokat találja meg.
 
 A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 perccel a kezdés előtt értesítés érkezik. A Továbbiak, Emlékeztetők felsorolja őket; válasszon egyet a törléséhez.

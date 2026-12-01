@@ -26,6 +26,8 @@ Menu d’actions : favori, détails, guide, enregistrer ou arrêter l’enregist
 
 # Guide
 
+Guide par heure, sur l’écran principal, liste ce qui passe à la date et à l’heure saisies, sur toutes les chaînes ou les favoris seulement. Une ligne peut y programmer un enregistrement ou un rappel, comme dans En cours.
+
 En ce moment liste tout ce qui est diffusé. Le guide d’une chaîne lit les programmes passés marqués replay et programme les suivants. Recherche dans le guide trouve les programmes à venir.
 
 Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une notification arrive 5 minutes avant le début. Plus, Rappels les liste ; choisissez-en un pour l'annuler.
