@@ -82,6 +82,8 @@ Em Gravações, as ações de uma gravação salva renomeiam seu título (o arqu
 
 Gravar e baixar exigem pelo menos 256 MB livres onde as gravações são salvas. Quando não há o suficiente, o app recusa e diz quanto está livre.
 
+Salvar fila salva a fila com um nome; até 30 filas podem ser salvas. Carregar fila salva substitui a fila atual por uma salva, e Excluir fila salva remove uma fila salva após perguntar.
+
 # Configurações
 
 Exportar configurações salva listas, acessos, favoritos e opções em um arquivo. Importar configurações carrega um, neste aparelho ou em outro.

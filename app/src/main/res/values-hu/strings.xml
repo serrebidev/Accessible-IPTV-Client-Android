@@ -365,4 +365,21 @@
 	<string name="cast_none_found">Nem található átküldési eszköz.</string>
 	<string name="cast_failed">%1$s elutasította a streamet.</string>
 	<string name="cast_roku_ts">%1$s nem tudja lejátszani ezt a streamet: a Rokunak HLS vagy MP4 kell, nem MPEG-TS.</string>
+	<string name="save_queue">Sor mentése</string>
+	<string name="load_saved_queue">Mentett sor betöltése</string>
+	<string name="delete_saved_queue">Mentett sor törlése</string>
+	<string name="saved_playback_queues">Mentett lejátszási sorok</string>
+	<string name="queue_name_hint">A sor neve</string>
+	<string name="no_saved_queues">Nincs mentett sor</string>
+	<string name="queue_saved">Sor mentve: %1$s</string>
+	<string name="queue_loaded">Sor betöltve: %1$s</string>
+	<string name="queue_deleted">Sor törölve: %1$s</string>
+	<string name="saved_queue_limit">30 sort menthet.</string>
+	<string name="queue_name_exists">Már van mentett sor ezzel a névvel.</string>
+	<string name="replace_saved_queue">Lecseréli az ezzel a névvel mentett sort?</string>
+	<string name="replace_current_queue">Lecseréli az aktuális lejátszási sort?</string>
+	<string name="delete_this_queue">Törli ezt a mentett sort: %1$s?</string>
+	<string name="queue_name_bad">Adjon meg 1–80 karakteres sornevet, és adjon hozzá egy rögzítést.</string>
+	<string name="choose_saved_queue">Válasszon mentett sort</string>
+	<string name="queue_playing_save">Előbb állítsa le a sort.</string>
 </resources>

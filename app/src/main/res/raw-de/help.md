@@ -82,6 +82,8 @@ Unter Aufnahmen benennen die Aktionen einer gespeicherten Aufnahme ihren Titel u
 
 Aufnehmen und Herunterladen brauchen mindestens 256 MB frei dort, wo Aufnahmen gespeichert werden. Reicht es nicht, verweigert die App und sagt, wie viel frei ist.
 
+„Warteschlange speichern“ speichert die Warteschlange unter einem Namen; bis zu 30 Warteschlangen sind möglich. „Gespeicherte Warteschlange laden“ ersetzt die aktuelle Warteschlange durch eine gespeicherte, und „Gespeicherte Warteschlange löschen“ entfernt eine gespeicherte Warteschlange nach Rückfrage.
+
 # Einstellungen
 
 Einstellungen exportieren speichert Listen, Zugänge, Favoriten und Optionen in eine Datei. Einstellungen importieren lädt eine, auf diesem oder einem anderen Gerät.

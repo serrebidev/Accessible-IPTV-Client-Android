@@ -379,4 +379,21 @@
 	<string name="cast_none_found">Nie znaleziono urządzeń do przesyłania.</string>
 	<string name="cast_failed">%1$s odrzucił strumień.</string>
 	<string name="cast_roku_ts">%1$s nie może odtworzyć tego strumienia: Roku wymaga HLS lub MP4, a nie MPEG-TS.</string>
+	<string name="save_queue">Zapisz kolejkę</string>
+	<string name="load_saved_queue">Wczytaj zapisaną kolejkę</string>
+	<string name="delete_saved_queue">Usuń zapisaną kolejkę</string>
+	<string name="saved_playback_queues">Zapisane kolejki odtwarzania</string>
+	<string name="queue_name_hint">Nazwa tej kolejki</string>
+	<string name="no_saved_queues">Brak zapisanych kolejek</string>
+	<string name="queue_saved">Zapisano kolejkę: %1$s</string>
+	<string name="queue_loaded">Wczytano kolejkę: %1$s</string>
+	<string name="queue_deleted">Usunięto kolejkę: %1$s</string>
+	<string name="saved_queue_limit">Możesz zapisać 30 kolejek.</string>
+	<string name="queue_name_exists">Zapisana kolejka o tej nazwie już istnieje.</string>
+	<string name="replace_saved_queue">Zastąpić zapisaną kolejkę o tej nazwie?</string>
+	<string name="replace_current_queue">Zastąpić bieżącą kolejkę odtwarzania?</string>
+	<string name="delete_this_queue">Usunąć tę zapisaną kolejkę: %1$s?</string>
+	<string name="queue_name_bad">Wpisz nazwę kolejki od 1 do 80 znaków i dodaj nagranie.</string>
+	<string name="choose_saved_queue">Wybierz zapisaną kolejkę</string>
+	<string name="queue_playing_save">Najpierw zatrzymaj kolejkę.</string>
 </resources>

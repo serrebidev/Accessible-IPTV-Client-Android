@@ -372,4 +372,21 @@
 	<string name="cast_none_found">No se encontraron dispositivos de emisión.</string>
 	<string name="cast_failed">%1$s rechazó la transmisión.</string>
 	<string name="cast_roku_ts">%1$s no puede reproducir esta transmisión: Roku necesita HLS o MP4, no MPEG-TS.</string>
+	<string name="save_queue">Guardar cola</string>
+	<string name="load_saved_queue">Cargar cola guardada</string>
+	<string name="delete_saved_queue">Eliminar cola guardada</string>
+	<string name="saved_playback_queues">Colas de reproducción guardadas</string>
+	<string name="queue_name_hint">Nombre para esta cola</string>
+	<string name="no_saved_queues">No hay colas guardadas</string>
+	<string name="queue_saved">Cola guardada: %1$s</string>
+	<string name="queue_loaded">Cola cargada: %1$s</string>
+	<string name="queue_deleted">Cola eliminada: %1$s</string>
+	<string name="saved_queue_limit">Puedes guardar 30 colas.</string>
+	<string name="queue_name_exists">Ya existe una cola guardada con este nombre.</string>
+	<string name="replace_saved_queue">¿Reemplazar la cola guardada con este nombre?</string>
+	<string name="replace_current_queue">¿Reemplazar la cola de reproducción actual?</string>
+	<string name="delete_this_queue">¿Eliminar esta cola guardada: %1$s?</string>
+	<string name="queue_name_bad">Escribe un nombre de cola de 1 a 80 caracteres e incluye una grabación.</string>
+	<string name="choose_saved_queue">Elige una cola guardada</string>
+	<string name="queue_playing_save">Detén primero la cola.</string>
 </resources>

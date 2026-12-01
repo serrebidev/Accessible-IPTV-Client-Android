@@ -82,6 +82,8 @@ W Nagraniach czynności zapisanego nagrania zmieniają jego tytuł (sam plik si�
 
 Nagrywanie i pobieranie wymagają co najmniej 256 MB wolnego miejsca tam, gdzie zapisują się nagrania. Gdy go brakuje, aplikacja odmawia i podaje, ile jest wolnego.
 
+Zapisz kolejkę zapisuje kolejkę pod nazwą; można zapisać do 30 kolejek. Wczytaj zapisaną kolejkę zastępuje bieżącą kolejkę zapisaną, a Usuń zapisaną kolejkę usuwa zapisaną kolejkę po zapytaniu.
+
 # Ustawienia
 
 Eksportuj ustawienia zapisuje listy, loginy, ulubione i opcje w pliku. Importuj ustawienia wczytuje taki plik, na tym lub innym urządzeniu.

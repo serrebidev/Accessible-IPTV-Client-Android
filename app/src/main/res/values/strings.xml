@@ -390,4 +390,21 @@
 	<string name="cast_none_found">No cast devices found.</string>
 	<string name="cast_failed">%1$s refused the stream.</string>
 	<string name="cast_roku_ts">%1$s cannot play this stream: Roku needs HLS or MP4, not MPEG-TS.</string>
+	<string name="save_queue">Save queue</string>
+	<string name="load_saved_queue">Load saved queue</string>
+	<string name="delete_saved_queue">Delete saved queue</string>
+	<string name="saved_playback_queues">Saved playback queues</string>
+	<string name="queue_name_hint">Name for this queue</string>
+	<string name="no_saved_queues">No saved queues</string>
+	<string name="queue_saved">Queue saved: %1$s</string>
+	<string name="queue_loaded">Queue loaded: %1$s</string>
+	<string name="queue_deleted">Queue deleted: %1$s</string>
+	<string name="saved_queue_limit">You can save 30 queues.</string>
+	<string name="queue_name_exists">A saved queue with this name already exists.</string>
+	<string name="replace_saved_queue">Replace the saved queue with this name?</string>
+	<string name="replace_current_queue">Replace the current playback queue?</string>
+	<string name="delete_this_queue">Delete this saved queue: %1$s?</string>
+	<string name="queue_name_bad">Enter a queue name of 1 to 80 characters and include a recording.</string>
+	<string name="choose_saved_queue">Choose a saved queue</string>
+	<string name="queue_playing_save">Stop the queue first.</string>
 </resources>

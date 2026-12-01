@@ -82,6 +82,8 @@ In Registrazioni, le azioni di una registrazione salvata ne rinominano il titolo
 
 Registrare e scaricare richiedono almeno 256 MB liberi dove vengono salvate le registrazioni. Quando non bastano, l’app rifiuta e dice quanto spazio è libero.
 
+Salva coda salva la coda con un nome; si possono salvare fino a 30 code. Carica coda salvata sostituisce la coda attuale con una salvata, ed Elimina coda salvata rimuove una coda salvata dopo aver chiesto conferma.
+
 # Impostazioni
 
 Esporta impostazioni salva liste, accessi, preferiti e opzioni in un file. Importa impostazioni ne carica uno, su questo dispositivo o su un altro.

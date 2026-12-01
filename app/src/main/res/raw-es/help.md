@@ -82,6 +82,8 @@ En Grabaciones, las acciones de una grabación guardada renombran su título (el
 
 Grabar y descargar necesitan al menos 256 MB libres donde se guardan las grabaciones. Cuando no hay suficiente, la aplicación se niega y dice cuánto hay libre.
 
+Guardar cola guarda la cola con un nombre; se pueden guardar hasta 30 colas. Cargar cola guardada reemplaza la cola actual por una guardada, y Eliminar cola guardada quita una cola guardada tras preguntar.
+
 # Ajustes
 
 Exportar ajustes guarda listas, accesos, favoritos y opciones en un archivo. Importar ajustes carga uno, en este dispositivo o en otro.

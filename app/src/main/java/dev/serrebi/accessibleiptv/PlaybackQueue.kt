@@ -17,6 +17,68 @@ object PlaybackQueue {
 	}
 
 	const val MAX_ENTRIES = 500
+	const val MAX_SAVED = 30
+
+	/** A named saved queue (desktop saved_recording_queues). Stored, like the desktop, as a
+	 * JSON object mapping each name to its entries in play order; the same shape on iOS. */
+	data class SavedQueue(val name: String, val entries: List<Entry>)
+
+	/** A queue name of 1 to 80 characters, trimmed, no control characters (desktop saved_queues). */
+	fun cleanSavedName(value: String): String? {
+		val t = value.trim()
+		return if (t.length in 1..80 && t.none { it.code < 32 || it.code == 127 }) t else null
+	}
+
+	/** Keeps valid saved queues only: bad names, case-duplicates and empty queues are dropped. */
+	fun normalizeSaved(list: List<SavedQueue>): List<SavedQueue> {
+		val names = HashSet<String>()
+		return list.mapNotNull { q ->
+			val name = cleanSavedName(q.name) ?: return@mapNotNull null
+			if (!names.add(name.lowercase())) return@mapNotNull null
+			val rows = q.entries.filter { it.id.isNotEmpty() }.take(MAX_ENTRIES)
+			if (rows.isEmpty()) null else SavedQueue(name, rows)
+		}.take(MAX_SAVED).sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+	}
+
+	fun parseSaved(json: String): List<SavedQueue> = runCatching {
+		val o = org.json.JSONObject(json)
+		normalizeSaved(o.keys().asSequence().map { name ->
+			val a = o.optJSONArray(name) ?: org.json.JSONArray()
+			SavedQueue(name, (0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { e -> Entry.fromJson(e) } })
+		}.toList())
+	}.getOrDefault(emptyList())
+
+	fun toJsonSaved(list: List<SavedQueue>): String {
+		val o = org.json.JSONObject()
+		for (q in normalizeSaved(list)) o.put(q.name, org.json.JSONArray(q.entries.map { it.toJson() }))
+		return o.toString()
+	}
+
+	/**
+	 * Saves [entries] under [name] (desktop save_named). Throws IllegalArgumentException with
+	 * "bad" (bad name, or no valid recording), "exists" (name taken and [replace] is false) or
+	 * "full" (a new name would pass [MAX_SAVED]; replacing an existing name is always allowed).
+	 */
+	fun saveNamed(saved: List<SavedQueue>, name: String, entries: List<Entry>, replace: Boolean = false): List<SavedQueue> {
+		val rows = entries.filter { it.id.isNotEmpty() }.take(MAX_ENTRIES)
+		val n = cleanSavedName(name)
+		require(n != null && rows.size == entries.size && rows.isNotEmpty()) { "bad" }
+		val queues = normalizeSaved(saved)
+		val existing = queues.firstOrNull { it.name.lowercase() == n!!.lowercase() }
+		if (existing != null) {
+			require(replace) { "exists" }
+			return normalizeSaved(queues.filter { it != existing } + SavedQueue(n, rows))
+		}
+		require(queues.size < MAX_SAVED) { "full" }
+		return normalizeSaved(queues + SavedQueue(n!!, rows))
+	}
+
+	/** The entries saved under [name], or null when there is no such queue. Loading replaces the live queue. */
+	fun loadNamed(saved: List<SavedQueue>, name: String): List<Entry>? =
+		normalizeSaved(saved).firstOrNull { it.name == name }?.entries
+
+	fun deleteNamed(saved: List<SavedQueue>, name: String): List<SavedQueue> =
+		normalizeSaved(saved).filter { it.name != name }
 
 	fun parse(json: String): List<Entry> = runCatching {
 		val a = org.json.JSONArray(json)

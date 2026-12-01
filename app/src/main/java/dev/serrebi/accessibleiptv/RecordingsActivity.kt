@@ -187,6 +187,9 @@ class PlaybackQueueActivity : ListScreen() {
 			PlaybackQueue.stopAfterCurrent = true
 			status.status(getString(R.string.stop_after_current_set))
 		}
+		addButton(getString(R.string.save_queue)) { askSave() }
+		addButton(getString(R.string.load_saved_queue)) { askLoad() }
+		addButton(getString(R.string.delete_saved_queue)) { askDelete() }
 		adapter = RowAdapter { e, row, l1, l2 ->
 			val index = app.prefs.playbackQueue.indexOf(e)
 			l1.text = e.name
@@ -202,6 +205,82 @@ class PlaybackQueueActivity : ListScreen() {
 	}
 
 	override fun onResume() { super.onResume(); refresh() }
+
+	/** Save the live queue under a name; a taken name asks before replacing (desktop Save Queue). */
+	private fun askSave() {
+		if (PlaybackQueue.playing) { status.status(getString(R.string.queue_playing_save)); return }
+		val q = app.prefs.playbackQueue
+		if (q.isEmpty()) { status.status(getString(R.string.queue_empty)); return }
+		val saved = app.prefs.savedPlaybackQueues
+		val input = EditText(this).apply { hint = getString(R.string.queue_name_hint) }
+		AlertDialog.Builder(this).setTitle(R.string.save_queue).setView(input)
+			.setPositiveButton(R.string.save_queue) { _, _ ->
+				val name = input.text.toString()
+				val existing = saved.firstOrNull { it.name.lowercase() == name.trim().lowercase() }
+				if (existing == null && saved.size >= PlaybackQueue.MAX_SAVED) { status.status(getString(R.string.saved_queue_limit)); return@setPositiveButton }
+				if (existing != null) {
+					AlertDialog.Builder(this).setTitle(R.string.saved_playback_queues).setMessage(R.string.replace_saved_queue)
+						.setPositiveButton(android.R.string.yes) { _, _ -> doSave(name, q, replace = true) }
+						.setNegativeButton(android.R.string.cancel, null).show()
+				} else doSave(name, q, replace = false)
+			}
+			.setNegativeButton(android.R.string.cancel, null).show()
+	}
+
+	private fun doSave(name: String, q: List<PlaybackQueue.Entry>, replace: Boolean) {
+		try {
+			app.prefs.savedPlaybackQueues = PlaybackQueue.saveNamed(app.prefs.savedPlaybackQueues, name, q, replace)
+			status.status(getString(R.string.queue_saved, PlaybackQueue.cleanSavedName(name) ?: name))
+		} catch (e: IllegalArgumentException) {
+			status.status(getString(when (e.message) {
+				"full" -> R.string.saved_queue_limit
+				"exists" -> R.string.queue_name_exists
+				else -> R.string.queue_name_bad
+			}))
+		}
+	}
+
+	/** Pick a saved queue and load it; loading replaces the live queue (desktop Load Saved Queue). */
+	private fun askLoad() {
+		if (PlaybackQueue.playing) { status.status(getString(R.string.queue_playing_save)); return }
+		val saved = app.prefs.savedPlaybackQueues
+		if (saved.isEmpty()) { status.status(getString(R.string.no_saved_queues)); return }
+		val names = saved.map { it.name }
+		AlertDialog.Builder(this).setTitle(R.string.choose_saved_queue)
+			.setItems(names.toTypedArray()) { _, which ->
+				val name = names[which]
+				val rows = PlaybackQueue.loadNamed(saved, name) ?: return@setItems
+				if (app.prefs.playbackQueue.isNotEmpty()) {
+					AlertDialog.Builder(this).setTitle(R.string.saved_playback_queues).setMessage(R.string.replace_current_queue)
+						.setPositiveButton(android.R.string.yes) { _, _ -> doLoad(name, rows) }
+						.setNegativeButton(android.R.string.cancel, null).show()
+				} else doLoad(name, rows)
+			}.show()
+	}
+
+	private fun doLoad(name: String, rows: List<PlaybackQueue.Entry>) {
+		app.prefs.playbackQueue = rows
+		refresh()
+		status.status(getString(R.string.queue_loaded, name))
+	}
+
+	/** Pick a saved queue and delete it, after confirmation (desktop Delete Saved Queue). */
+	private fun askDelete() {
+		if (PlaybackQueue.playing) { status.status(getString(R.string.queue_playing_save)); return }
+		val saved = app.prefs.savedPlaybackQueues
+		if (saved.isEmpty()) { status.status(getString(R.string.no_saved_queues)); return }
+		val names = saved.map { it.name }
+		AlertDialog.Builder(this).setTitle(R.string.choose_saved_queue)
+			.setItems(names.toTypedArray()) { _, which ->
+				val name = names[which]
+				AlertDialog.Builder(this).setTitle(R.string.delete_saved_queue).setMessage(getString(R.string.delete_this_queue, name))
+					.setPositiveButton(R.string.delete) { _, _ ->
+						app.prefs.savedPlaybackQueues = PlaybackQueue.deleteNamed(app.prefs.savedPlaybackQueues, name)
+						status.status(getString(R.string.queue_deleted, name))
+					}
+					.setNegativeButton(android.R.string.cancel, null).show()
+			}.show()
+	}
 
 	private fun edit(index: Int, delta: Int?) {
 		if (index < 0) return

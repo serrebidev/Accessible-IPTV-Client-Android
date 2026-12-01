@@ -82,6 +82,8 @@ A Rögzítések között egy mentett rögzítés műveletei átnevezik a címét
 
 A rögzítéshez és letöltéshez legalább 256 MB szabad hely kell ott, ahová a rögzítések mentődnek. Ha nincs elég, az alkalmazás elutasítja, és bemondja, mennyi a szabad hely.
 
+A Sor mentése névvel menti a sort; legfeljebb 30 sor menthető. A Mentett sor betöltése az aktuális sort egy mentettre cseréli, a Mentett sor törlése pedig rákérdezés után eltávolít egy mentett sort.
+
 # Beállítások
 
 A Beállítások exportálása fájlba menti a listákat, fiókokat, kedvenceket és beállításokat. A Beállítások importálása betölt egy ilyen fájlt ezen vagy egy másik eszközön.

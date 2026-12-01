@@ -82,6 +82,8 @@ Kayıtlarda, kayıtlı bir kaydın işlemleri başlığını yeniden adlandırı
 
 Kayıt ve indirme, kayıtların saklandığı yerde en az 256 MB boş alan ister. Yetersizse uygulama reddeder ve ne kadar boş alan olduğunu söyler.
 
+Kuyruğu kaydet, kuyruğu bir adla kaydeder; en fazla 30 kuyruk kaydedilebilir. Kayıtlı kuyruğu yükle, geçerli kuyruğu kayıtlı bir kuyrukla değiştirir ve Kayıtlı kuyruğu sil, sorduktan sonra kayıtlı bir kuyruğu kaldırır.
+
 # Ayarlar
 
 Ayarları dışa aktar listeleri, girişleri, favorileri ve seçenekleri bir dosyaya kaydeder. Ayarları içe aktar böyle bir dosyayı bu veya başka bir cihazda yükler.

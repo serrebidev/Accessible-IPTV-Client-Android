@@ -372,4 +372,21 @@
 	<string name="cast_none_found">Nenhum dispositivo de transmissão encontrado.</string>
 	<string name="cast_failed">%1$s recusou a transmissão.</string>
 	<string name="cast_roku_ts">%1$s não pode reproduzir esta transmissão: o Roku precisa de HLS ou MP4, não MPEG-TS.</string>
+	<string name="save_queue">Salvar fila</string>
+	<string name="load_saved_queue">Carregar fila salva</string>
+	<string name="delete_saved_queue">Excluir fila salva</string>
+	<string name="saved_playback_queues">Filas de reprodução salvas</string>
+	<string name="queue_name_hint">Nome para esta fila</string>
+	<string name="no_saved_queues">Nenhuma fila salva</string>
+	<string name="queue_saved">Fila salva: %1$s</string>
+	<string name="queue_loaded">Fila carregada: %1$s</string>
+	<string name="queue_deleted">Fila excluída: %1$s</string>
+	<string name="saved_queue_limit">Você pode salvar 30 filas.</string>
+	<string name="queue_name_exists">Já existe uma fila salva com este nome.</string>
+	<string name="replace_saved_queue">Substituir a fila salva com este nome?</string>
+	<string name="replace_current_queue">Substituir a fila de reprodução atual?</string>
+	<string name="delete_this_queue">Excluir esta fila salva: %1$s?</string>
+	<string name="queue_name_bad">Digite um nome de fila de 1 a 80 caracteres e inclua uma gravação.</string>
+	<string name="choose_saved_queue">Escolha uma fila salva</string>
+	<string name="queue_playing_save">Pare a fila primeiro.</string>
 </resources>

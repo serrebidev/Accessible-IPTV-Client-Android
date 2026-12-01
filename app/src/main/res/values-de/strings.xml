@@ -365,4 +365,21 @@
 	<string name="cast_none_found">Keine Cast-Geräte gefunden.</string>
 	<string name="cast_failed">%1$s hat den Stream abgelehnt.</string>
 	<string name="cast_roku_ts">%1$s kann diesen Stream nicht abspielen: Roku braucht HLS oder MP4, kein MPEG-TS.</string>
+	<string name="save_queue">Warteschlange speichern</string>
+	<string name="load_saved_queue">Gespeicherte Warteschlange laden</string>
+	<string name="delete_saved_queue">Gespeicherte Warteschlange löschen</string>
+	<string name="saved_playback_queues">Gespeicherte Wiedergabewarteschlangen</string>
+	<string name="queue_name_hint">Name für diese Warteschlange</string>
+	<string name="no_saved_queues">Keine gespeicherten Warteschlangen</string>
+	<string name="queue_saved">Warteschlange gespeichert: %1$s</string>
+	<string name="queue_loaded">Warteschlange geladen: %1$s</string>
+	<string name="queue_deleted">Warteschlange gelöscht: %1$s</string>
+	<string name="saved_queue_limit">Sie können 30 Warteschlangen speichern.</string>
+	<string name="queue_name_exists">Eine gespeicherte Warteschlange mit diesem Namen existiert bereits.</string>
+	<string name="replace_saved_queue">Die gespeicherte Warteschlange mit diesem Namen ersetzen?</string>
+	<string name="replace_current_queue">Die aktuelle Wiedergabewarteschlange ersetzen?</string>
+	<string name="delete_this_queue">Diese gespeicherte Warteschlange löschen: %1$s?</string>
+	<string name="queue_name_bad">Geben Sie einen Warteschlangennamen mit 1 bis 80 Zeichen ein und fügen Sie eine Aufnahme hinzu.</string>
+	<string name="choose_saved_queue">Gespeicherte Warteschlange wählen</string>
+	<string name="queue_playing_save">Stoppen Sie zuerst die Warteschlange.</string>
 </resources>

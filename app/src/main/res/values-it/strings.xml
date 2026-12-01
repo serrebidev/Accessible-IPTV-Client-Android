@@ -372,4 +372,21 @@
 	<string name="cast_none_found">Nessun dispositivo di trasmissione trovato.</string>
 	<string name="cast_failed">%1$s ha rifiutato lo stream.</string>
 	<string name="cast_roku_ts">%1$s non può riprodurre questo stream: Roku richiede HLS o MP4, non MPEG-TS.</string>
+	<string name="save_queue">Salva coda</string>
+	<string name="load_saved_queue">Carica coda salvata</string>
+	<string name="delete_saved_queue">Elimina coda salvata</string>
+	<string name="saved_playback_queues">Code di riproduzione salvate</string>
+	<string name="queue_name_hint">Nome per questa coda</string>
+	<string name="no_saved_queues">Nessuna coda salvata</string>
+	<string name="queue_saved">Coda salvata: %1$s</string>
+	<string name="queue_loaded">Coda caricata: %1$s</string>
+	<string name="queue_deleted">Coda eliminata: %1$s</string>
+	<string name="saved_queue_limit">Puoi salvare 30 code.</string>
+	<string name="queue_name_exists">Esiste già una coda salvata con questo nome.</string>
+	<string name="replace_saved_queue">Sostituire la coda salvata con questo nome?</string>
+	<string name="replace_current_queue">Sostituire la coda di riproduzione attuale?</string>
+	<string name="delete_this_queue">Eliminare questa coda salvata: %1$s?</string>
+	<string name="queue_name_bad">Inserisci un nome di coda da 1 a 80 caratteri e includi una registrazione.</string>
+	<string name="choose_saved_queue">Scegli una coda salvata</string>
+	<string name="queue_playing_save">Prima ferma la coda.</string>
 </resources>
