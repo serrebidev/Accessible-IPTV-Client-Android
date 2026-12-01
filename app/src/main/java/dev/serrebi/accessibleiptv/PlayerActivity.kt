@@ -122,6 +122,9 @@ class PlayerActivity : AppCompatActivity() {
 	private lateinit var cushion: Cushion
 	private var hasPlayed = false
 	private lateinit var castButton: Button
+	/** Network renderer (DLNA/Sonos/Roku/Kodi) currently playing this stream, if any. */
+	private var netCast: Casting.Device? = null
+	private var netCastPaused = false
 	private lateinit var video: PlayerView
 	private var localFile = false
 	private var fullscreen = false
@@ -350,6 +353,15 @@ class PlayerActivity : AppCompatActivity() {
 
 		pause.setOnClickListener {
 			if (restoringChannel) return@setOnClickListener
+			netCast?.let { device ->
+				netCastPaused = !netCastPaused
+				lifecycleScope.launch {
+					runCatching { withContext(Dispatchers.IO) { if (netCastPaused) Casting.pause(Casting.OkHttp, device) else Casting.resume(Casting.OkHttp, device) } }
+						.onFailure { say(getString(R.string.cast_failed, device.name), 1) }
+						.onSuccess { say(getString(if (netCastPaused) R.string.pause else R.string.playing), 2) }
+				}
+				return@setOnClickListener
+			}
 			if (player.isPlaying) player.pause()
 			else {
 				if (player.playbackState == M3Player.STATE_IDLE || player.playbackState == M3Player.STATE_ENDED) {
@@ -834,9 +846,69 @@ class PlayerActivity : AppCompatActivity() {
 
 	private fun cast() {
 		if (localFile) return say(getString(R.string.cast_local_file), 1)
-		val ctx = castContext ?: return say(getString(R.string.cast_unavailable), 1)
-		if (player.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE) ctx.sessionManager.endCurrentSession(true)
-		else MediaRouteChooserDialog(this).apply { routeSelector = ctx.mergedSelector ?: MediaRouteSelector.EMPTY }.show()
+		netCast?.let { stopNetCast(); return }
+		if (player.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE) {
+			castContext?.sessionManager?.endCurrentSession(true); return
+		}
+		// One list: Chromecast (when Play services exist) plus every network
+		// renderer found on this network (DLNA, Sonos, Roku, Kodi).
+		say(getString(R.string.cast_searching), 2)
+		lifecycleScope.launch {
+			val devices = runCatching { Casting.discover(this@PlayerActivity) }.getOrDefault(emptyList())
+			if (isFinishing || isDestroyed) return@launch
+			val labels = ArrayList<String>()
+			if (castContext != null) labels += getString(R.string.cast_chromecast)
+			labels += devices.map { getString(R.string.cast_device, it.name, getString(when (it.kind) {
+				Casting.Kind.DLNA -> R.string.cast_type_dlna
+				Casting.Kind.SONOS -> R.string.cast_type_sonos
+				Casting.Kind.ROKU -> R.string.cast_type_roku
+				Casting.Kind.KODI -> R.string.cast_type_kodi
+			})) }
+			if (labels.isEmpty()) { say(getString(R.string.cast_none_found), 1); return@launch }
+			AlertDialog.Builder(this@PlayerActivity).setTitle(R.string.cast)
+				.setItems(labels.toTypedArray()) { d, which ->
+					d.dismiss()
+					val offset = if (castContext != null) 1 else 0
+					if (offset == 1 && which == 0) {
+						val ctx = castContext!!
+						MediaRouteChooserDialog(this).apply { routeSelector = ctx.mergedSelector ?: MediaRouteSelector.EMPTY }.show()
+					} else startNetCast(devices[which - offset])
+				}
+				.setNegativeButton(R.string.cancel, null).show()
+		}
+	}
+
+	/** The renderer fetches the provider URL itself: stop local playback and
+	 * free the phone's stream first, like a Chromecast transfer does. */
+	private fun startNetCast(device: Casting.Device) {
+		lifecycleScope.launch {
+			val error = runCatching {
+				withContext(Dispatchers.IO) { Casting.play(Casting.OkHttp, device, plainUrl, channelName) }
+			}.exceptionOrNull()
+			if (isFinishing || isDestroyed) return@launch
+			if (error != null) {
+				say(getString(if (error.message == "roku_ts") R.string.cast_roku_ts else R.string.cast_failed, device.name), 1)
+				return@launch
+			}
+			player.stop()
+			releaseStream()
+			netCast = device
+			netCastPaused = false
+			castButton.setText(R.string.stop_casting)
+			say(getString(R.string.casting_to, device.name), 2)
+		}
+	}
+
+	/** Stop the renderer and take the stream back locally. */
+	private fun stopNetCast() {
+		val device = netCast ?: return
+		netCast = null
+		castButton.setText(R.string.cast)
+		lifecycleScope.launch { withContext(Dispatchers.IO) { Casting.stop(Casting.OkHttp, device) } }
+		say(getString(R.string.cast_stopped), 2)
+		if (!reclaimStream()) { say(getString(R.string.stream_busy), 1); return }
+		if (live) prepareLive() else player.prepare()
+		player.play()
 	}
 
 	private class AudioTrack(val group: Tracks.Group, val index: Int, val name: String, val describesVideo: Boolean, val selected: Boolean)
@@ -903,6 +975,7 @@ class PlayerActivity : AppCompatActivity() {
 		super.onPause()
 		// Refused before the player existed (another stream is in use): nothing is playing.
 		if (!this::player.isInitialized) return
+		if (netCast != null) return // the renderer holds the stream; local playback stays stopped
 		if (player.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE || pausedByStop) return
 		// Catch-up and files resume where they were; a live channel starts at the live edge again.
 		if (!live && exo.playbackState != M3Player.STATE_IDLE) { resumeAt = exo.currentPosition; saveResume(exo.currentPosition, exo.duration) }
@@ -929,6 +1002,7 @@ class PlayerActivity : AppCompatActivity() {
 		super.onStart()
 		// The recording may have been stopped from its notification while the app was away.
 		updateRecordButton()
+		if (netCast != null) return // casting to a network renderer; nothing local to resume
 		if (!pausedByStop || player.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_REMOTE) return
 		pausedByStop = false
 		applyMute()
