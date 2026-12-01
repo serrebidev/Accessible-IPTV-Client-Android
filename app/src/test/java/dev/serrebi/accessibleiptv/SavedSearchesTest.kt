@@ -5,8 +5,11 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
 /** Saved programme searches (parity batch 3, item 7): limits, matching, scope, seen tracking. */
+@RunWith(RobolectricTestRunner::class)
 class SavedSearchesTest {
 	private val now = 1_800_000_000_000L
 	private fun prog(key: String, title: String, start: Long, desc: String = "") =

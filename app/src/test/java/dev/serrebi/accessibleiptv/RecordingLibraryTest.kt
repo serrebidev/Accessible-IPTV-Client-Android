@@ -3,8 +3,11 @@ package dev.serrebi.accessibleiptv
 import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
 /** Recording library tools + playback queue (parity batch 3, item 5). */
+@RunWith(RobolectricTestRunner::class)
 class RecordingLibraryTest {
 	private fun item(id: String, name: String, added: Long, size: Long, trashed: Boolean = false) =
 		RecordingLibrary.Item(id, name, name, added, size, trashed)

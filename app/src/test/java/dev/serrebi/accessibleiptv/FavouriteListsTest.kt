@@ -5,8 +5,11 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
 /** Named favourite lists (parity batch 3, item 8): limits, order, missing channels, export/import. */
+@RunWith(RobolectricTestRunner::class)
 class FavouriteListsTest {
 	private fun ch(id: String, name: String, tvg: String = "") =
 		Channel("src1", id, name, "Group", "http://example.invalid/$id", tvg)

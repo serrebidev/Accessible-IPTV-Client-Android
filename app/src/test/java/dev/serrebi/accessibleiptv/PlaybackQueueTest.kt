@@ -2,8 +2,11 @@ package dev.serrebi.accessibleiptv
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
 /** Recording playback queue (parity batch 3, item 5, queue part). */
+@RunWith(RobolectricTestRunner::class)
 class PlaybackQueueTest {
 	@Test fun queueAddDedupesAndEditMovesAndRemoves() {
 		var q = PlaybackQueue.add(emptyList(), listOf(PlaybackQueue.Entry("u1", "A"), PlaybackQueue.Entry("u2", "B")))
