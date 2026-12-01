@@ -65,6 +65,8 @@ Subtitles, Subtitle file loads an SRT or WebVTT file. Subtitle timing moves subt
 
 Mute turns the sound off and keeps it off across channels and reconnects until you unmute. On movies, episodes, catch-up and recordings there are also Back and Forward buttons (10 seconds or 1 minute) and a Time button that says elapsed, total and remaining. Live has no seek buttons.
 
+Cast also finds DLNA and UPnP renderers, Sonos speakers, Roku players and Kodi on your network, listed after Chromecast with their type. Choose one and the device plays the stream itself, so the phone lets go of its connection. Pause works on the device; Cast again stops casting and playback returns to the phone. Roku plays HLS and MP4 only, not MPEG-TS. Kodi must allow remote control over HTTP. Your phone and the device must be on the same network.
+
 # Recordings
 
 A programme’s actions also offer Record Daily, Record Weekly and Record Series. Daily records the same programme at the same time on later days, Weekly on the same weekday, and Series records every future airing of the same title on that channel found in the guide. An airing already scheduled, recording now, or recorded before is not scheduled again.

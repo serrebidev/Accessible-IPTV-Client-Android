@@ -62,6 +62,8 @@ A Feliratok, Feliratfájl SRT vagy WebVTT fájlt tölt be. A Felirat időzítés
 
 A „Némítás” kikapcsolja a hangot, és csatornaváltásokon és újracsatlakozásokon át is kikapcsolva tartja, amíg ki nem kapcsolja a némítást. Filmeknél, epizódoknál, catch-upnál és rögzítéseknél Vissza és Előre gombok (10 másodperc vagy 1 perc) és egy „Idő” gomb is van, amely bemondja az eltelt, a teljes és a hátralévő időt. Élő adásnál nincsenek keresőgombok.
 
+Az átküldés a hálózaton DLNA- és UPnP-megjelenítőket, Sonos hangszórókat, Roku lejátszókat és Kodit is talál, a Chromecast után, típusukkal felsorolva. Válasszon egyet, és az eszköz maga játssza le a streamet, így a telefon elengedi a kapcsolatát. A szünet az eszközön működik; az átküldés újbóli választása leállítja a küldést, és a lejátszás visszatér a telefonra. A Roku csak HLS-t és MP4-et játszik, MPEG-TS-t nem. A Kodinak engedélyeznie kell a HTTP-n keresztüli távirányítást. A telefonnak és az eszköznek ugyanazon a hálózaton kell lennie.
+
 # Rögzítések
 
 Egy műsor műveletei között szerepel a Rögzítés naponta, a Rögzítés hetente és a Sorozat rögzítése is. A naponta ugyanazt a műsort rögzíti ugyanabban az időpontban a következő napokon, a hetente ugyanazon a hétköznapon, a sorozat pedig minden jövőbeli adást ugyanazzal a címmel azon a csatornán a műsorújságban. A már ütemezett, éppen rögzítés alatt álló vagy korábban rögzített adás nem kerül újra ütemezésre.

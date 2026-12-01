@@ -62,6 +62,8 @@ Untertitel, Untertiteldatei lädt eine SRT- oder WebVTT-Datei. Untertitel-Timing
 
 „Stumm“ schaltet den Ton aus und hält ihn über Senderwechsel und Wiederverbindungen hinweg aus, bis Sie ihn wieder einschalten. Bei Filmen, Episoden, Catch-up und Aufnahmen gibt es außerdem Zurück- und Vor-Tasten (10 Sekunden oder 1 Minute) und eine Zeit-Taste, die vergangene, gesamte und verbleibende Zeit ansagt. Live hat keine Suchtasten.
 
+Cast findet auch DLNA- und UPnP-Renderer, Sonos-Lautsprecher, Roku-Player und Kodi in deinem Netzwerk, aufgelistet nach Chromecast mit ihrem Typ. Wähle eines aus, und das Gerät spielt den Stream selbst, sodass das Telefon seine Verbindung loslässt. Pause wirkt auf dem Gerät; Cast erneut beendet die Übertragung, und die Wiedergabe kehrt aufs Telefon zurück. Roku spielt nur HLS und MP4, kein MPEG-TS. Kodi muss die Fernsteuerung über HTTP erlauben. Telefon und Gerät müssen im selben Netzwerk sein.
+
 # Aufnahmen
 
 Die Aktionen eines Programms bieten auch Täglich aufnehmen, Wöchentlich aufnehmen und Serie aufnehmen. Täglich nimmt dieselbe Sendung zur selben Zeit an späteren Tagen auf, Wöchentlich am selben Wochentag, und Serie jede künftige Ausstrahlung desselben Titels auf diesem Kanal im Führer. Eine Ausstrahlung, die schon geplant ist, gerade läuft oder schon aufgenommen wurde, wird nicht erneut geplant.

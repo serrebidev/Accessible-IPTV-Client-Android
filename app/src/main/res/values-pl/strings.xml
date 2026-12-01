@@ -369,4 +369,14 @@
 	<string name="restore_recording">Przywróć nagranie</string>
 	<string name="restored">Przywrócono: %1$s</string>
 	<string name="queue_position">%1$d z %2$d</string>
+	<string name="cast_searching">Wyszukiwanie urządzeń…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s, %2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">Nie znaleziono urządzeń do przesyłania.</string>
+	<string name="cast_failed">%1$s odrzucił strumień.</string>
+	<string name="cast_roku_ts">%1$s nie może odtworzyć tego strumienia: Roku wymaga HLS lub MP4, a nie MPEG-TS.</string>
 </resources>

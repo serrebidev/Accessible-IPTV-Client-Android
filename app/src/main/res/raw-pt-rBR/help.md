@@ -62,6 +62,8 @@ Legendas, Arquivo de legendas carrega um arquivo SRT ou WebVTT. Sincronização 
 
 «Silenciar» desliga o som e o mantém desligado entre canais e reconexões até você ativar o som. Em filmes, episódios, catch-up e gravações há também botões Voltar e Avançar (10 segundos ou 1 minuto) e um botão «Tempo» que diz o decorrido, o total e o restante. O ao vivo não tem botões de busca.
 
+Transmitir também encontra renderizadores DLNA e UPnP, caixas de som Sonos, reprodutores Roku e Kodi na sua rede, listados depois do Chromecast com seu tipo. Escolha um e o dispositivo reproduz a transmissão por conta própria, então o telefone solta sua conexão. A pausa funciona no dispositivo; Transmitir de novo para o envio e a reprodução volta ao telefone. O Roku reproduz apenas HLS e MP4, não MPEG-TS. O Kodi precisa permitir controle remoto por HTTP. O telefone e o dispositivo devem estar na mesma rede.
+
 # Gravações
 
 As ações de um programa também oferecem Gravar diariamente, Gravar semanalmente e Gravar a série. Diariamente grava o mesmo programa no mesmo horário nos dias seguintes, semanalmente no mesmo dia da semana, e a série grava cada exibição futura com o mesmo título naquele canal no guia. Uma exibição já agendada, em gravação ou já gravada não é agendada de novo.

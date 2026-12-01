@@ -383,4 +383,14 @@
 	<string name="restore_recording">استعادة التسجيل</string>
 	<string name="restored">تمت الاستعادة: %1$s</string>
 	<string name="queue_position">%1$d من %2$d</string>
+	<string name="cast_searching">جارٍ البحث عن الأجهزة…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s، %2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">لم يتم العثور على أجهزة بث.</string>
+	<string name="cast_failed">رفض %1$s البث.</string>
+	<string name="cast_roku_ts">لا يستطيع %1$s تشغيل هذا البث: يحتاج Roku إلى HLS أو MP4 وليس MPEG-TS.</string>
 </resources>

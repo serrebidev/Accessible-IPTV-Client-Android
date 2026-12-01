@@ -62,6 +62,8 @@ Subtítulos, Archivo de subtítulos carga un archivo SRT o WebVTT. Sincronizaci�
 
 «Silenciar» apaga el sonido y lo mantiene apagado entre canales y reconexiones hasta que lo actives. En películas, episodios, repeticiones y grabaciones también hay botones de retroceso y avance (10 segundos o 1 minuto) y un botón «Tiempo» que dice el transcurrido, el total y el restante. El directo no tiene botones de búsqueda.
 
+Transmitir también encuentra receptores DLNA y UPnP, altavoces Sonos, reproductores Roku y Kodi en tu red, enumerados después de Chromecast con su tipo. Elige uno y el dispositivo reproduce la transmisión por sí mismo, así el teléfono suelta su conexión. La pausa funciona en el dispositivo; Transmitir de nuevo detiene el envío y la reproducción vuelve al teléfono. Roku reproduce solo HLS y MP4, no MPEG-TS. Kodi debe permitir el control remoto por HTTP. El teléfono y el dispositivo deben estar en la misma red.
+
 # Grabaciones
 
 Las acciones de un programa también ofrecen Grabar a diario, Grabar cada semana y Grabar la serie. A diario graba el mismo programa a la misma hora en días posteriores, cada semana el mismo día de la semana, y la serie cada emisión futura con el mismo título en ese canal de la guía. Una emisión ya programada, en grabación o grabada no se programa otra vez.

@@ -62,6 +62,8 @@ Sous-titres, Fichier de sous-titres charge un fichier SRT ou WebVTT. Synchronisa
 
 « Couper le son » coupe le son et le garde coupé d’une chaîne à l’autre et après les reconnexions jusqu’à ce que vous le rétablissiez. Pour les films, les épisodes, le rattrapage et les enregistrements, il y a aussi des boutons Reculer et Avancer (10 secondes ou 1 minute) et un bouton « Temps » qui dit le temps écoulé, total et restant. Le direct n’a pas de boutons de recherche.
 
+Diffuser trouve aussi les lecteurs DLNA et UPnP, les enceintes Sonos, les lecteurs Roku et Kodi sur votre réseau, listés après Chromecast avec leur type. Choisissez-en un et l’appareil lit le flux lui-même, le téléphone lâche donc sa connexion. La pause agit sur l’appareil ; Diffuser à nouveau arrête l’envoi et la lecture revient sur le téléphone. Roku lit uniquement HLS et MP4, pas MPEG-TS. Kodi doit autoriser le contrôle à distance par HTTP. Le téléphone et l’appareil doivent être sur le même réseau.
+
 # Enregistrements
 
 Les actions d’un programme offrent aussi Enregistrer chaque jour, Enregistrer chaque semaine et Enregistrer la série. Chaque jour enregistre le même programme à la même heure les jours suivants, chaque semaine le même jour de semaine, et la série chaque diffusion future du même titre sur cette chaîne dans le guide. Une diffusion déjà programmée, en cours d’enregistrement ou déjà enregistrée n’est pas programmée à nouveau.

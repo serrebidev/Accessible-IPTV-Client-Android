@@ -355,4 +355,14 @@
 	<string name="restore_recording">Kaydı geri yükle</string>
 	<string name="restored">Geri yüklendi: %1$s</string>
 	<string name="queue_position">%2$d içinde %1$d</string>
+	<string name="cast_searching">Cihazlar aranıyor…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s, %2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">Yayın cihazı bulunamadı.</string>
+	<string name="cast_failed">%1$s akışı reddetti.</string>
+	<string name="cast_roku_ts">%1$s bu akışı oynatamaz: Roku, MPEG-TS yerine HLS veya MP4 ister.</string>
 </resources>

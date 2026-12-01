@@ -348,4 +348,14 @@
 	<string name="restore_recording">録画を復元</string>
 	<string name="restored">復元しました: %1$s</string>
 	<string name="queue_position">%2$d件中%1$d件目</string>
+	<string name="cast_searching">デバイスを検索しています…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s、%2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">キャストデバイスが見つかりません。</string>
+	<string name="cast_failed">%1$s がストリームを拒否しました。</string>
+	<string name="cast_roku_ts">%1$s はこのストリームを再生できません。Roku には MPEG-TS ではなく HLS または MP4 が必要です。</string>
 </resources>

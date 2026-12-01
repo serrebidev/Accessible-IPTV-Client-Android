@@ -355,4 +355,14 @@
 	<string name="restore_recording">रिकॉर्डिंग वापस लाएँ</string>
 	<string name="restored">वापस लाया: %1$s</string>
 	<string name="queue_position">%2$d में से %1$d</string>
+	<string name="cast_searching">डिवाइस खोजे जा रहे हैं…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s, %2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">कोई कास्ट डिवाइस नहीं मिला.</string>
+	<string name="cast_failed">%1$s ने स्ट्रीम अस्वीकार कर दी.</string>
+	<string name="cast_roku_ts">%1$s यह स्ट्रीम नहीं चला सकता: Roku को MPEG-TS नहीं, HLS या MP4 चाहिए.</string>
 </resources>

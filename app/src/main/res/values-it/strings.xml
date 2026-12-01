@@ -362,4 +362,14 @@
 	<string name="restore_recording">Ripristina registrazione</string>
 	<string name="restored">Ripristinata: %1$s</string>
 	<string name="queue_position">%1$d di %2$d</string>
+	<string name="cast_searching">Ricerca dei dispositivi…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s, %2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">Nessun dispositivo di trasmissione trovato.</string>
+	<string name="cast_failed">%1$s ha rifiutato lo stream.</string>
+	<string name="cast_roku_ts">%1$s non può riprodurre questo stream: Roku richiede HLS o MP4, non MPEG-TS.</string>
 </resources>

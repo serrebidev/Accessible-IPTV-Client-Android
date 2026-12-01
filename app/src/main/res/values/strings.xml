@@ -380,4 +380,14 @@
 	<string name="restore_recording">Restore recording</string>
 	<string name="restored">Restored: %1$s</string>
 	<string name="queue_position">%1$d of %2$d</string>
+	<string name="cast_searching">Searching for devices…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s, %2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">No cast devices found.</string>
+	<string name="cast_failed">%1$s refused the stream.</string>
+	<string name="cast_roku_ts">%1$s cannot play this stream: Roku needs HLS or MP4, not MPEG-TS.</string>
 </resources>

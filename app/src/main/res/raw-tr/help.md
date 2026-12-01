@@ -62,6 +62,8 @@ Altyazılar, Altyazı dosyası bir SRT veya WebVTT dosyası yükler. Altyazı za
 
 «Sessize al» sesi kapatır ve sesi açana kadar kanallar ve yeniden bağlantılar arasında kapalı tutar. Filmlerde, bölümlerde, catch-up ve kayıtlarda Geri ve İleri düğmeleri (10 saniye veya 1 dakika) ve geçen, toplam ve kalan süreyi söyleyen bir «Süre» düğmesi de vardır. Canlıda arama düğmesi yoktur.
 
+Yayınla, ağınızdaki DLNA ve UPnP işleyicileri, Sonos hoparlörleri, Roku oynatıcıları ve Kodi’yi de bulur; Chromecast’ten sonra türleriyle listelenir. Birini seçin; cihaz akışı kendisi oynatır, böylece telefon bağlantısını bırakır. Duraklatma cihazda çalışır; Yayınla’yı tekrar seçmek göndermeyi durdurur ve oynatma telefona döner. Roku yalnızca HLS ve MP4 oynatır, MPEG-TS oynatmaz. Kodi’nin HTTP üzerinden uzaktan denetime izin vermesi gerekir. Telefon ve cihaz aynı ağda olmalıdır.
+
 # Kayıtlar
 
 Bir programın eylemleri Her gün kaydet, Her hafta kaydet ve Diziyi kaydet seçeneklerini de sunar. Her gün, aynı programı sonraki günlerde aynı saatte; her hafta aynı hafta gününde; dizi ise rehberde o kanalda aynı başlıklı her gelecek yayını kaydeder. Zaten zamanlanmış, şu anda kaydedilen veya daha önce kaydedilmiş bir yayın yeniden zamanlanmaz.

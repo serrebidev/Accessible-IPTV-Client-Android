@@ -362,4 +362,14 @@
 	<string name="restore_recording">Restaurer l’enregistrement</string>
 	<string name="restored">Restauré : %1$s</string>
 	<string name="queue_position">%1$d sur %2$d</string>
+	<string name="cast_searching">Recherche d’appareils…</string>
+	<string name="cast_chromecast">Chromecast</string>
+	<string name="cast_device">%1$s, %2$s</string>
+	<string name="cast_type_dlna">DLNA</string>
+	<string name="cast_type_sonos">Sonos</string>
+	<string name="cast_type_roku">Roku</string>
+	<string name="cast_type_kodi">Kodi</string>
+	<string name="cast_none_found">Aucun appareil de diffusion trouvé.</string>
+	<string name="cast_failed">%1$s a refusé le flux.</string>
+	<string name="cast_roku_ts">%1$s ne peut pas lire ce flux : Roku exige HLS ou MP4, pas MPEG-TS.</string>
 </resources>

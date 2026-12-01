@@ -62,6 +62,8 @@ Napisy, Plik napisów wczytuje plik SRT lub WebVTT. Synchronizacja napisów opó
 
 «Wycisz» wyłącza dźwięk i utrzymuje go wyłączonym przy zmianie kanałów i ponownych połączeniach, aż wyłączysz wyciszenie. Przy filmach, odcinkach, catch-up i nagraniach są też przyciski Cofnij i Do przodu (10 sekund lub 1 minuta) oraz przycisk «Czas», który podaje czas miniony, całkowity i pozostały. Transmisja na żywo nie ma przycisków przewijania.
 
+Przesyłanie znajduje też renderery DLNA i UPnP, głośniki Sonos, odtwarzacze Roku i Kodi w twojej sieci, wymienione po Chromecast wraz z ich typem. Wybierz jedno, a urządzenie samo odtwarza strumień, więc telefon zwalnia swoje połączenie. Pauza działa na urządzeniu; ponowne wybranie Przesyłania zatrzymuje wysyłanie, a odtwarzanie wraca do telefonu. Roku odtwarza tylko HLS i MP4, nie MPEG-TS. Kodi musi pozwalać na zdalne sterowanie przez HTTP. Telefon i urządzenie muszą być w tej samej sieci.
+
 # Nagrania
 
 Akcje programu oferują też Nagrywaj codziennie, Nagrywaj co tydzień i Nagrywaj serial. Codziennie nagrywa ten sam program o tej samej porze w kolejnych dniach, co tydzień w ten sam dzień tygodnia, a serial każdą przyszłą emisję o tym samym tytule na tym kanale w przewodniku. Emisja już zaplanowana, nagrywana lub nagrana nie jest planowana ponownie.

@@ -62,6 +62,8 @@ Sottotitoli, File di sottotitoli carica un file SRT o WebVTT. Sincronizzazione s
 
 «Silenzia» spegne l’audio e lo tiene spento tra canali e riconnessioni finché non lo riattivi. Per film, episodi, catch-up e registrazioni ci sono anche i pulsanti Indietro e Avanti (10 secondi o 1 minuto) e un pulsante «Tempo» che dice trascorso, totale e restante. Il live non ha pulsanti di ricerca.
 
+Trasmetti trova anche renderer DLNA e UPnP, altoparlanti Sonos, lettori Roku e Kodi sulla tua rete, elencati dopo Chromecast con il loro tipo. Scegline uno e il dispositivo riproduce lo stream da sé, così il telefono lascia la sua connessione. La pausa agisce sul dispositivo; Trasmetti di nuovo interrompe l’invio e la riproduzione torna sul telefono. Roku riproduce solo HLS e MP4, non MPEG-TS. Kodi deve consentire il controllo remoto tramite HTTP. Telefono e dispositivo devono essere sulla stessa rete.
+
 # Registrazioni
 
 Le azioni di un programma offrono anche Registra ogni giorno, Registra ogni settimana e Registra la serie. Ogni giorno registra lo stesso programma alla stessa ora nei giorni successivi, ogni settimana lo stesso giorno della settimana, e la serie ogni replica futura con lo stesso titolo su quel canale nella guida. Una replica già programmata, in registrazione o già registrata non viene programmata di nuovo.
