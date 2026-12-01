@@ -18,6 +18,8 @@ A távirányító vagy billentyűzet számgombjai az adott csatornaszámra ugran
 
 Előző csatorna, Legutóbb nézett, Ugrás csatornaszámra, Listák frissítése, Műsorújság frissítése, Fiók, Beállítások, Frissítések keresése, Súgó. A Probléma bejelentése a GitHubon címet és leírást kér, majd megnyitja a GitHub új hibajegy oldalát mindkettővel és az alkalmazás verziójával kitöltve. Jelentkezzen be, és nyomja meg a „Create” gombot.
 
+A Továbbiak között a Kedvenc listák névvel ellátott csatornalisták, legfeljebb 50 lista, listánként 2000 csatornával, külön az egyszerű kedvencektől. Egy csatorna műveletei hozzáadják egy listához. A listában a csatornák feljebb vagy lejjebb mozgathatók, illetve eltávolíthatók. A lejátszási listájáról eltűnő csatorna a listában marad, nem elérhetőként jelölve, amíg vissza nem tér, vagy újra nem linkeli egy másik csatornához. A Lista exportálása streamcímek és belépési adatok nélkül írja fájlba a listát; a Lista importálása visszaolvassa, és név és műsorújság alapján párosítja a csatornáit az önéihez, a párosítatlanokat is megtartva.
+
 # Elemek
 
 Aktiválja a lejátszáshoz. A sorozat megnyitja az epizódjait.
@@ -35,6 +37,8 @@ A még el nem kezdődött műsor műveletei között van az Emlékeztessen: 5 pe
 Egy műsor műveletei közt ott a „Hozzáadás a naptárhoz”: megnyitja a naptáralkalmazást a címmel, a csatornával és az időkkel kitöltve.
 
 A Műsorújság hozzárendelése egy élő csatorna műveleteiben lehetővé teszi a csatorna műsorújság-csatornájának kiválasztását. Keressen név vagy műsorújság-azonosító alapján, és válasszon egyet, vagy válassza az Automatikus egyeztetés használata lehetőséget a választás eltávolításához. A választás az adott lejátszási listához mentődik, és a műsorcímkékre, a műsorújság nézeteire, a keresésekre és az ütemezett rögzítésekre vonatkozik. Ha a választott műsorújság frissítés után eltűnik, a csatornának nem lesz műsora, amíg másikat nem választ, vagy vissza nem állítja az automatikus egyeztetést.
+
+A Továbbiak között a Mentett műsorkeresések legfeljebb 30 cím- vagy leíráskeresést tárolnak minden csatornára, egy csatornára vagy egy kedvenc lista csatornáira. Minden műsorújság-importálás után újra lefutnak a következő 14 napra, az új találatokról értesítés érkezik; egy találat csak egyszer jelentkezik. Nyisson meg egy keresést a találataihoz, és állítson be emlékeztetőt vagy ütemezzen rögzítést egy találatból.
 
 # Lejátszó
 
@@ -71,6 +75,8 @@ Az ütemezett rögzítések a vége után még 2 percig futnak, és túlélik az
 Az idő előtt véget ért visszajátszás-letöltést újra letölti.
 
 A HLS-kérések egymás után futnak. A letöltések kizárólagosan használják az adatfolyamot.
+
+A Rögzítések között egy mentett rögzítés műveletei átnevezik a címét (maga a fájl nem változik), hozzáadják a lejátszási sorhoz, vagy a kukába helyezik. A Rögzítések keresése és a Rendezés dátum, cím vagy méret szerint rendezi a listát. A Töröltek mutatása a kukát listázza: állítson vissza onnan egy rögzítést, vagy törölje végleg, ami előbb rákérdez. A Lejátszási sor egymás után, az elejéről játssza a sorba tett rögzítéseket; a Leállítás az aktuális rögzítés után az aktuálisat végigengedi, és bármi más kézi lejátszása lezárja a sort.
 
 A rögzítéshez és letöltéshez legalább 256 MB szabad hely kell ott, ahová a rögzítések mentődnek. Ha nincs elég, az alkalmazás elutasítja, és bemondja, mennyi a szabad hely.
 

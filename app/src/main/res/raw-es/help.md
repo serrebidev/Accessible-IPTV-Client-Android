@@ -18,6 +18,8 @@ Las teclas numéricas de un mando o teclado saltan a ese número de canal.
 
 Canal anterior, Vistos recientemente, Ir al número de canal, Actualizar listas, Actualizar guía, Cuenta, Ajustes, Buscar actualizaciones, Ayuda. Informar de un problema en GitHub pide un título y una descripción y abre la página de nueva incidencia de GitHub con ambos rellenados y la versión de la app añadida. Inicia sesión y pulsa «Create».
 
+Las listas de favoritos, en Más, son listas de canales con nombre, hasta 50 listas de 2000 canales, aparte de los favoritos simples. Las acciones de un canal lo añaden a una lista. Dentro de una lista, sube o baja canales o quítalos. Un canal que desaparece de su lista de reproducción se queda en la lista, marcado como no disponible, hasta que vuelva o lo reenlaces a otro canal. Exportar lista escribe una lista en un archivo sin direcciones de emisión ni accesos; Importar lista la lee de vuelta y empareja sus canales con los tuyos por nombre y guía, conservando los que no emparejan.
+
 # Elementos
 
 Actívalo para reproducir. Una serie abre sus episodios.
@@ -35,6 +37,8 @@ Un programa que aún no ha empezado tiene Recordarme en sus acciones: llega una 
 Las acciones de un programa incluyen «Añadir al calendario»: abre tu aplicación de calendario con el título, el canal y los horarios rellenos.
 
 Asignar guía de programas, en las acciones de un canal en directo, te permite elegir el canal de la guía para ese canal. Busca por nombre o ID de la guía y elige uno, o elige Usar coincidencia automática para quitar la elección. La elección se guarda para esa lista y se aplica a las etiquetas de programas, las vistas de la guía, las búsquedas y las grabaciones programadas. Si la guía elegida desaparece tras una actualización, el canal no tendrá programas hasta que elijas otra o restaures la coincidencia automática.
+
+Las búsquedas de programas guardadas, en Más, guardan hasta 30 búsquedas por título o descripción en todos los canales, un canal o los canales de una lista de favoritos. Se ejecutan tras cada importación de la guía, sobre los próximos 14 días, y las coincidencias nuevas traen una notificación; cada coincidencia se anuncia una sola vez. Abre una búsqueda para ver sus coincidencias y poner un recordatorio o programar una grabación.
 
 # Reproductor
 
@@ -71,6 +75,8 @@ Las grabaciones programadas siguen 2 minutos tras el final y sobreviven a un rei
 Una descarga en diferido que termina antes de tiempo se vuelve a descargar.
 
 Las solicitudes HLS se realizan de una en una. Las descargas necesitan el uso exclusivo de la transmisión.
+
+En Grabaciones, las acciones de una grabación guardada renombran su título (el archivo no cambia), la añaden a la cola de reproducción o la mueven a la papelera. Buscar grabaciones y Ordenar por ordenan la lista por fecha, título o tamaño. Mostrar eliminadas lista la papelera: restaura una grabación desde ahí o elimínala para siempre, lo que pregunta antes. La cola de reproducción reproduce las grabaciones en cola una tras otra desde el principio; Detener tras la grabación actual deja terminar la actual, y reproducir otra cosa a mano termina la cola.
 
 Grabar y descargar necesitan al menos 256 MB libres donde se guardan las grabaciones. Cuando no hay suficiente, la aplicación se niega y dice cuánto hay libre.
 

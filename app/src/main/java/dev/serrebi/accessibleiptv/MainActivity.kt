@@ -174,6 +174,12 @@ class MainActivity : AppCompatActivity() {
 		}
 		out += RowAction(getString(R.string.programme_details)) { alert(ch.name, detailsText(ch)) }
 		if (ch.isLive) {
+			out += RowAction(getString(R.string.add_to_list)) { askAddToList(ch) }
+			out += RowAction(getString(R.string.search_this_channel)) {
+				startActivity(Intent(this, SavedSearchesActivity::class.java).putExtra("channelKey", ch.key))
+			}
+		}
+		if (ch.isLive) {
 			out += RowAction(getString(R.string.assign_guide)) { startActivity(AssignGuideActivity.forChannel(this, ch)) }
 			out += RowAction(getString(if (ch.hasCatchup) R.string.guide_and_catchup else R.string.channel_guide)) { startActivity(ProgrammesActivity.forChannel(this, ch)) }
 			out += if (Recorder.isRecording(ch.key)) RowAction(getString(R.string.stop_recording_channel)) {
@@ -201,6 +207,33 @@ class MainActivity : AppCompatActivity() {
 			}
 		}
 		return out
+	}
+
+	/** Adds a channel to a named favourite list, offering to create the first list inline. */
+	private fun askAddToList(ch: Channel) {
+		val lists = app.prefs.favouriteLists
+		if (lists.isEmpty()) {
+			val input = EditText(this).apply { hint = getString(R.string.list_name_hint) }
+			AlertDialog.Builder(this).setTitle(R.string.add_list).setView(input)
+				.setPositiveButton(android.R.string.ok) { _, _ ->
+					runCatching {
+						val created = FavouriteLists.create(app.prefs.favouriteLists, input.text.toString())
+						app.prefs.favouriteLists = FavouriteLists.add(created, created.last().id, ch)
+					}.onSuccess { status.status(getString(R.string.added_to_list, ch.name)) }
+						.onFailure { status.status(getString(R.string.list_name_invalid)) }
+				}
+				.setNegativeButton(android.R.string.cancel, null).show()
+			return
+		}
+		AlertDialog.Builder(this).setTitle(R.string.add_to_list)
+			.setItems(lists.map { it.name }.toTypedArray()) { _, which ->
+				runCatching { FavouriteLists.add(app.prefs.favouriteLists, lists[which].id, ch) }
+					.onSuccess { updated ->
+						if (updated == app.prefs.favouriteLists) status.status(getString(R.string.already_in_list))
+						else { app.prefs.favouriteLists = updated; status.status(getString(R.string.added_to_list, lists[which].name)) }
+					}
+					.onFailure { status.status(getString(R.string.list_full)) }
+			}.show()
 	}
 
 	private fun detailsText(ch: Channel): String {
@@ -311,6 +344,16 @@ class MainActivity : AppCompatActivity() {
 			try {
 				val count = app.importGuide { }
 				channelAdapter.notifyDataSetChanged()
+				// Saved programme searches re-run after every guide import; new matches notify.
+				if (count > 0 && app.prefs.savedSearches.isNotEmpty()) {
+					kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+						val programmes = ArrayList<Programme>()
+						for (ch in app.channels.filter { it.isLive }) {
+							programmes += app.epg.schedule(ch, System.currentTimeMillis(), System.currentTimeMillis() + SavedSearches.WINDOW_MS)
+						}
+						SavedSearches.runAfterImport(this@MainActivity, programmes)
+					}
+				}
 				// No guide URL yet, or nothing in it matches these channels: an import of nothing.
 				if (manual) status.status(getString(if (count > 0) R.string.guide_imported else R.string.no_guide))
 			} catch (e: Exception) {
@@ -365,6 +408,8 @@ class MainActivity : AppCompatActivity() {
 			getString(R.string.recently_watched) to { showRecent() },
 			getString(R.string.continue_watching) to { showContinue() },
 			getString(R.string.reminders) to { showReminders() },
+			getString(R.string.saved_searches) to { startActivity(Intent(this, SavedSearchesActivity::class.java)) },
+			getString(R.string.favourite_lists) to { startActivity(Intent(this, FavouriteListsActivity::class.java)) },
 			getString(R.string.go_to_number) to { askNumber() },
 			getString(R.string.refresh_playlists) to { load(force = true, all = true) },
 			getString(R.string.import_guide) to { importGuide(manual = true) },

@@ -139,6 +139,39 @@ class Prefs(context: Context) {
 		recordingLimits = if (limit == 0) recordingLimits - sourceId else recordingLimits + (sourceId to limit)
 	}
 
+	/** Saved programme searches (desktop key: saved programme searches); see [SavedSearches]. */
+	var savedSearches: List<SavedSearches.Search>
+		get() = SavedSearches.parse(sp.getString("savedSearches", "[]")!!)
+		set(v) = sp.edit { putString("savedSearches", SavedSearches.toJson(v)) }
+
+	/** Identities of programmes a saved search has already announced, with their end times. */
+	var savedSearchSeen: Map<String, Long>
+		get() = SavedSearches.parseSeen(sp.getString("savedSearchSeen", "{}")!!)
+		set(v) = sp.edit { putString("savedSearchSeen", SavedSearches.seenToJson(v)) }
+
+	/** Named favourite lists, separate from the plain favourites; see [FavouriteLists]. */
+	var favouriteLists: List<FavouriteLists.FavList>
+		get() = FavouriteLists.parse(sp.getString("favouriteLists", "[]")!!)
+		set(v) = sp.edit { putString("favouriteLists", FavouriteLists.toJson(v)) }
+
+	/** Recording display titles by media URI string; the files themselves are never renamed. */
+	var recordingTitles: Map<String, String>
+		get() = runCatching {
+			val o = JSONObject(sp.getString("recordingTitles", "{}")!!)
+			o.keys().asSequence().associateWith { o.getString(it) }
+		}.getOrDefault(emptyMap())
+		set(v) = sp.edit { putString("recordingTitles", JSONObject(v as Map<*, *>).toString()) }
+
+	/** Media URI strings of recordings moved to the recording trash. */
+	var recordingTrash: Set<String>
+		get() = sp.getStringSet("recordingTrash", emptySet())!!.toSet()
+		set(v) = sp.edit { putStringSet("recordingTrash", v) }
+
+	/** The saved recording playback queue, in play order; see [PlaybackQueue]. */
+	var playbackQueue: List<PlaybackQueue.Entry>
+		get() = PlaybackQueue.parse(sp.getString("playbackQueue", "[]")!!)
+		set(v) = sp.edit { putString("playbackQueue", PlaybackQueue.toJson(v)) }
+
 	/** When the last automatic playlist refresh finished; see [PlaylistRefresh]. */
 	var lastPlaylistRefresh: Long
 		get() = sp.getLong("lastPlaylistRefresh", 0)
@@ -208,12 +241,12 @@ class Prefs(context: Context) {
 		for (k in all.keys()) {
 			val v = all.getJSONObject(k)
 			val type = when (k) {
-				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions", "epgChannelOverrides", "recordingLimits" -> "s"
+				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions", "epgChannelOverrides", "recordingLimits", "savedSearches", "savedSearchSeen", "favouriteLists", "recordingTitles", "playbackQueue" -> "s"
 				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode", "muted" -> "b"
 				"bufferSeconds", "maxBufferSeconds" -> "f"
 				"epgDaysAhead", "guideFingerprint", "prePad", "postPad", "announceLevel" -> "i"
 				"lastUpdateCheck", "lastEpgImport", "lastPlaylistRefresh" -> "l"
-				"favorites" -> "set"
+				"favorites", "recordingTrash" -> "set"
 				else -> v.keys().asSequence().singleOrNull()
 			}
 			require(v.length() == 1 && type in setOf("s", "b", "f", "i", "l", "set") && v.has(type!!)) { "Invalid setting: $k" }
@@ -223,6 +256,11 @@ class Prefs(context: Context) {
 				"channelTracks" -> JSONObject(v.getString("s"))
 				"epgChannelOverrides" -> JSONObject(v.getString("s"))
 				"recordingLimits" -> JSONObject(v.getString("s")).let { o -> o.keys().forEach { require(RecordingLimits.valid(o.getInt(it))) { "Invalid recording limit" } } }
+				"savedSearches" -> SavedSearches.parse(v.getString("s"))
+				"savedSearchSeen" -> SavedSearches.parseSeen(v.getString("s"))
+				"favouriteLists" -> FavouriteLists.parse(v.getString("s"))
+				"recordingTitles" -> JSONObject(v.getString("s"))
+				"playbackQueue" -> PlaybackQueue.parse(v.getString("s"))
 				"bufferSeconds", "maxBufferSeconds" -> require(v.getDouble("f").isFinite() && v.getDouble("f") > 0 && v.getDouble("f") <= 300) { "Invalid buffer" }
 				"epgDaysAhead" -> require(v.getInt("i") in 1..14) { "Invalid guide window" }
 				"prePad", "postPad" -> require(v.getInt("i") in 0..180) { "Invalid recording padding" }

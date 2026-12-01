@@ -240,6 +240,10 @@ class PlayerActivity : AppCompatActivity() {
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
+		// Playing anything by hand ends the recording playback queue; the queue's own
+		// advance flags itself first (desktop: a manual stop cancels advancement).
+		if (PlaybackQueue.playing && !PlaybackQueue.expectingNext) PlaybackQueue.stop()
+		PlaybackQueue.expectingNext = false
 		setContentView(R.layout.activity_player)
 		window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 		val url = intent.getStringExtra("url").orEmpty()
@@ -451,6 +455,8 @@ class PlayerActivity : AppCompatActivity() {
 			}
 			if (state == M3Player.STATE_ENDED) {
 				say(getString(R.string.stream_ended), 1)
+				// The recording playback queue advances itself; a manual stop never reaches here.
+				if (hasPlayed && PlaybackQueue.advance(this@PlayerActivity, app.prefs)) return
 				if (hasPlayed && seriesKey.isNotEmpty() && app.prefs.autoNextEpisode) offerNextEpisode()
 			}
 		}

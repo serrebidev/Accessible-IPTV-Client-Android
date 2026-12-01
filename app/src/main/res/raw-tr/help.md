@@ -18,6 +18,8 @@ Kumanda veya klavyedeki rakam tuşları o kanal numarasına atlar.
 
 Önceki kanal, Son izlenenler, Kanal numarasına git, Listeleri yenile, Rehberi yenile, Hesap, Ayarlar, Güncellemeleri denetle, Yardım. GitHub'da sorun bildir bir başlık ve açıklama ister, ardından GitHub'ın yeni sorun sayfasını ikisi ve uygulama sürümü doldurulmuş olarak açar. Oturum açın ve “Create” düğmesine basın.
 
+Diğer bölümündeki favori listeleri, basit favorilerden ayrı, her biri 2000 kanallık 50’ye kadar adlandırılmış kanal listesidir. Bir kanalın işlemleri onu bir listeye ekler. Liste içinde kanalları yukarı veya aşağı taşıyın ya da kaldırın. Oynatma listesinden kaybolan bir kanal, geri dönene veya onu başka bir kanala yeniden bağlayana kadar listede kullanılamıyor olarak kalır. Listeyi dışa aktar, akış adresleri ve girişler olmadan bir listeyi dosyaya yazar; Listeyi içe aktar onu geri okur ve kanallarını ad ve rehbere göre sizinkilerle eşleştirir, eşleşmeyenleri de korur.
+
 # Öğeler
 
 Oynatmak için etkinleştirin. Bir dizi bölümlerini açar.
@@ -35,6 +37,8 @@ Henüz başlamamış bir programın işlemlerinde Hatırlat vardır: başlamadan
 Bir programın eylemleri arasında «Takvime ekle» vardır: takvim uygulamanızı başlık, kanal ve saatler dolu olarak açar.
 
 Bir canlı kanalın işlemlerindeki Program rehberini ata, o kanal için rehber kanalını seçmenizi sağlar. Ad veya rehber kimliğiyle arayıp birini seçin ya da seçimi kaldırmak için Otomatik eşleştirmeyi kullan’ı seçin. Seçim o liste için kaydedilir ve program etiketlerine, rehber görünümlerine, aramalara ve zamanlanmış kayıtlara uygulanır. Seçilen rehber yenilemeden sonra kaybolursa, başka birini seçene veya otomatik eşleştirmeyi geri yükleyene kadar kanalın programı olmaz.
+
+Diğer bölümündeki kayıtlı program aramaları, tüm kanallarda, bir kanalda veya bir favori listesinin kanallarında 30’a kadar başlık ya da açıklama araması saklar. Her rehber içe aktarımından sonra, sonraki 14 gün için yeniden çalışır ve yeni eşleşmeler bir bildirim getirir; bir eşleşme yalnızca bir kez duyurulur. Eşleşmelerini görmek için bir aramayı açın ve bir eşleşmeden hatırlatma kurun veya kayıt zamanlayın.
 
 # Oynatıcı
 
@@ -71,6 +75,8 @@ Planlı kayıtlar bitişten 2 dakika sonrasına kadar sürer ve yeniden başlatm
 Erken biten bir geri izleme indirmesi yeniden indirilir.
 
 HLS istekleri sırayla gerçekleştirilir. İndirmeler yayını tek başına kullanır.
+
+Kayıtlarda, kayıtlı bir kaydın işlemleri başlığını yeniden adlandırır (dosyanın kendisi değişmez), onu oynatma kuyruğuna ekler veya çöpe taşır. Kayıtları ara ve Sırala, listeyi tarihe, başlığa veya boyuta göre sıralar. Silinenleri göster çöpü listeler: oradan bir kaydı geri yükleyin veya önce sorarak kalıcı olarak silin. Oynatma kuyruğu, kuyruktaki kayıtları baştan başlayarak art arda oynatır; Geçerli kayıttan sonra durdur, geçerli kaydın bitmesine izin verir ve elle başka bir şey oynatmak kuyruğu bitirir.
 
 Kayıt ve indirme, kayıtların saklandığı yerde en az 256 MB boş alan ister. Yetersizse uygulama reddeder ve ne kadar boş alan olduğunu söyler.
 

@@ -1,9 +1,11 @@
 package dev.serrebi.accessibleiptv
 
 import android.content.ContentUris
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 
 /** Recordings in progress first (each with Stop), then scheduled ones, then saved files in Movies/AccessibleIPTV. */
@@ -11,9 +13,12 @@ class RecordingsActivity : ListScreen() {
 	private sealed interface Item
 	private data class Now(val a: Recorder.Active) : Item
 	private data class Sched(val s: Recorder.Scheduled) : Item
-	private data class Saved(val uri: Uri, val name: String, val added: Long) : Item
+	private data class Saved(val item: RecordingLibrary.Item) : Item
 
 	private lateinit var adapter: RowAdapter<Item>
+	private var showTrashed = false
+	private var query = ""
+	private var sort = RecordingLibrary.Sort.DATE
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -22,6 +27,10 @@ class RecordingsActivity : ListScreen() {
 			Recorder.stopAll(this)
 			status.status(getString(R.string.recordings_stopped))
 		}
+		addButton(getString(R.string.search_recordings)) { askSearch() }
+		addButton(getString(R.string.sort_by)) { askSort() }
+		addButton(getString(R.string.show_deleted)) { showTrashed = !showTrashed; refresh() }
+		addButton(getString(R.string.playback_queue)) { startActivity(Intent(this, PlaybackQueueActivity::class.java)) }
 		adapter = RowAdapter { item, row, l1, l2 ->
 			when (item) {
 				is Now -> {
@@ -35,15 +44,73 @@ class RecordingsActivity : ListScreen() {
 					l2.text = getString(R.string.scheduled_for, Format.dateTime(item.s.start), Format.time(item.s.end))
 					bindRow(row, "${l1.text}, ${l2.text}", { confirmCancel(item.s) }, listOf(RowAction(getString(R.string.cancel_recording)) { confirmCancel(item.s) }))
 				}
-				is Saved -> {
-					l1.text = item.name
-					l2.text = getString(R.string.saved_on, Format.dateTime(item.added))
-					bindRow(row, "${item.name}, ${l2.text}", { Player.play(this, item.uri.toString(), item.name, "", catchup = true) },
-						listOf(RowAction(getString(R.string.delete)) { confirmDelete(item) }))
-				}
+				is Saved -> bindSaved(item.item, row, l1, l2)
 			}
 		}
 		list.adapter = adapter
+	}
+
+	private fun bindSaved(item: RecordingLibrary.Item, row: android.view.View, l1: android.widget.TextView, l2: android.widget.TextView) {
+		val title = RecordingLibrary.displayTitle(item, app.prefs.recordingTitles)
+		l1.text = title
+		l2.text = getString(R.string.saved_on_size, Format.dateTime(item.added), Format.size(item.size))
+		val uri = Uri.parse(item.id)
+		if (item.trashed) {
+			bindRow(row, "$title, ${l2.text}", { restore(item) }, listOf(
+				RowAction(getString(R.string.restore_recording)) { restore(item) },
+				RowAction(getString(R.string.delete)) { confirmDelete(item) },
+			))
+		} else {
+			bindRow(row, "$title, ${l2.text}", { Player.play(this, item.id, title, "", catchup = true) }, listOf(
+				RowAction(getString(R.string.rename_title)) { askRename(item) },
+				RowAction(getString(R.string.add_to_queue)) {
+					app.prefs.playbackQueue = PlaybackQueue.add(app.prefs.playbackQueue, listOf(PlaybackQueue.Entry(item.id, title)))
+					status.status(getString(R.string.in_queue, app.prefs.playbackQueue.size))
+				},
+				RowAction(getString(R.string.move_to_trash)) {
+					app.prefs.recordingTrash = app.prefs.recordingTrash + item.id
+					status.status(getString(R.string.trashed, title))
+					refresh()
+				},
+				RowAction(getString(R.string.delete)) { confirmDelete(item) },
+			))
+		}
+	}
+
+	private fun restore(item: RecordingLibrary.Item) {
+		app.prefs.recordingTrash = app.prefs.recordingTrash - item.id
+		status.status(getString(R.string.restored, RecordingLibrary.displayTitle(item, app.prefs.recordingTitles)))
+		refresh()
+	}
+
+	private fun askRename(item: RecordingLibrary.Item) {
+		val input = EditText(this).apply { hint = getString(R.string.title_hint); setText(RecordingLibrary.displayTitle(item, app.prefs.recordingTitles)) }
+		AlertDialog.Builder(this).setTitle(R.string.rename_title).setView(input)
+			.setPositiveButton(android.R.string.ok) { _, _ ->
+				runCatching { RecordingLibrary.cleanTitle(input.text.toString()) }
+					.onSuccess { t ->
+						app.prefs.recordingTitles = app.prefs.recordingTitles + (item.id to t)
+						status.status(getString(R.string.recording_renamed, t))
+						refresh()
+					}
+					.onFailure { status.status(getString(R.string.title_invalid)) }
+			}
+			.setNegativeButton(android.R.string.cancel, null).show()
+	}
+
+	private fun askSearch() {
+		val input = EditText(this).apply { hint = getString(R.string.search_recordings); setText(query) }
+		AlertDialog.Builder(this).setTitle(R.string.search_recordings).setView(input)
+			.setPositiveButton(android.R.string.ok) { _, _ -> query = input.text.toString(); refresh() }
+			.setNegativeButton(android.R.string.cancel, null).show()
+	}
+
+	private fun askSort() {
+		val labels = arrayOf(getString(R.string.sort_date), getString(R.string.sort_title), getString(R.string.sort_size))
+		AlertDialog.Builder(this).setTitle(R.string.sort_by).setItems(labels) { _, which ->
+			sort = RecordingLibrary.Sort.entries[which]
+			refresh()
+		}.show()
 	}
 
 	override fun onResume() {
@@ -52,23 +119,33 @@ class RecordingsActivity : ListScreen() {
 	}
 
 	private fun refresh() {
+		if (showTrashed) {
+			val files = RecordingLibrary.visible(saved(), true).map { Saved(it) }
+			adapter.submit(files)
+			heading.text = getString(R.string.deleted_recordings_count, files.size)
+			return
+		}
 		val now = Recorder.active.values.sortedBy { it.started }.map { Now(it) }
 		val sched = Recorder.scheduled(this).map { Sched(it) }
-		val files = saved()
+		val files = RecordingLibrary.visible(saved(), false).map { Saved(it) }
 		adapter.submit(now + sched + files)
 		heading.text = getString(R.string.recordings_heading, now.size, sched.size, files.size)
 	}
 
-	private fun saved(): List<Saved> {
-		val out = ArrayList<Saved>()
+	private fun saved(): List<RecordingLibrary.Item> {
+		val out = ArrayList<RecordingLibrary.Item>()
 		val coll = MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
 		contentResolver.query(
-			coll, arrayOf(MediaStore.Video.Media._ID, MediaStore.Video.Media.DISPLAY_NAME, MediaStore.Video.Media.DATE_ADDED),
+			coll, arrayOf(MediaStore.Video.Media._ID, MediaStore.Video.Media.DISPLAY_NAME, MediaStore.Video.Media.DATE_ADDED, MediaStore.Video.Media.SIZE),
 			"${MediaStore.Video.Media.RELATIVE_PATH} LIKE ?", arrayOf("${Recorder.FOLDER}%"), "${MediaStore.Video.Media.DATE_ADDED} DESC",
 		)?.use { c ->
-			while (c.moveToNext()) out += Saved(ContentUris.withAppendedId(coll, c.getLong(0)), c.getString(1), c.getLong(2) * 1000)
+			while (c.moveToNext()) {
+				val uri = ContentUris.withAppendedId(coll, c.getLong(0)).toString()
+				out += RecordingLibrary.Item(uri, c.getString(1), c.getString(1), c.getLong(2) * 1000, c.getLong(3), uri in app.prefs.recordingTrash)
+			}
 		}
-		return out
+		val searched = RecordingLibrary.search(out, app.prefs.recordingTitles, query)
+		return RecordingLibrary.sort(searched, app.prefs.recordingTitles, sort)
 	}
 
 	private fun confirmCancel(s: Recorder.Scheduled) {
@@ -77,13 +154,65 @@ class RecordingsActivity : ListScreen() {
 			.setNegativeButton(R.string.keep, null).show()
 	}
 
-	private fun confirmDelete(s: Saved) {
-		AlertDialog.Builder(this).setTitle(R.string.delete).setMessage(getString(R.string.delete_recording_q, s.name))
+	private fun confirmDelete(s: Saved) = confirmDelete(s.item)
+
+	/** Permanent deletion always asks first (desktop rule). */
+	private fun confirmDelete(item: RecordingLibrary.Item) {
+		val title = RecordingLibrary.displayTitle(item, app.prefs.recordingTitles)
+		AlertDialog.Builder(this).setTitle(R.string.delete).setMessage(getString(R.string.delete_recording_q, title))
 			.setPositiveButton(R.string.delete) { _, _ ->
-				contentResolver.delete(s.uri, null, null)
+				contentResolver.delete(Uri.parse(item.id), null, null)
+				app.prefs.recordingTrash = app.prefs.recordingTrash - item.id
+				app.prefs.recordingTitles = app.prefs.recordingTitles - item.id
+				app.prefs.playbackQueue = app.prefs.playbackQueue.filter { it.id != item.id }
 				refresh()
-				status.status(getString(R.string.recording_deleted, s.name))
+				status.status(getString(R.string.recording_deleted, title))
 			}
 			.setNegativeButton(android.R.string.cancel, null).show()
+	}
+}
+
+/** The recording playback queue: reorder, remove, play, save under a name, load, delete. */
+class PlaybackQueueActivity : ListScreen() {
+	private lateinit var adapter: RowAdapter<PlaybackQueue.Entry>
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		title = getString(R.string.playback_queue)
+		addButton(getString(R.string.play_queue)) {
+			PlaybackQueue.start(this, app.prefs)
+			status.status(getString(R.string.in_queue, app.prefs.playbackQueue.size))
+		}
+		addButton(getString(R.string.stop_after_current)) {
+			PlaybackQueue.stopAfterCurrent = true
+			status.status(getString(R.string.stop_after_current_set))
+		}
+		adapter = RowAdapter { e, row, l1, l2 ->
+			val index = app.prefs.playbackQueue.indexOf(e)
+			l1.text = e.name
+			l2.text = getString(R.string.queue_position, index + 1, app.prefs.playbackQueue.size)
+			bindRow(row, "${l1.text}, ${l2.text}", { }, listOf(
+				RowAction(getString(R.string.move_up)) { edit(index, -1) },
+				RowAction(getString(R.string.move_down)) { edit(index, 1) },
+				RowAction(getString(R.string.remove_from_queue)) { edit(index, null) },
+			))
+		}
+		list.adapter = adapter
+		refresh()
+	}
+
+	override fun onResume() { super.onResume(); refresh() }
+
+	private fun edit(index: Int, delta: Int?) {
+		if (index < 0) return
+		app.prefs.playbackQueue = PlaybackQueue.edit(app.prefs.playbackQueue, index, delta)
+		refresh()
+	}
+
+	private fun refresh() {
+		val q = app.prefs.playbackQueue
+		adapter.submit(q)
+		heading.text = getString(R.string.in_queue, q.size)
+		if (q.isEmpty()) status.status(getString(R.string.queue_empty))
 	}
 }
