@@ -18,6 +18,8 @@ As teclas numéricas do controle ou do teclado vão para aquele número de canal
 
 Canal anterior, Vistos recentemente, Ir para número do canal, Atualizar listas, Atualizar guia, Conta, Configurações, Procurar atualizações, Ajuda. Relatar um problema no GitHub pede um título e uma descrição e abre a página de nova issue do GitHub com ambos preenchidos e a versão do app adicionada. Entre na sua conta e pressione “Create”.
 
+As listas de favoritos, em Mais, são listas de canais com nome, até 50 listas de 2000 canais cada, separadas dos favoritos simples. As ações de um canal o adicionam a uma lista. Dentro de uma lista, mova canais para cima ou para baixo ou remova-os. Um canal que some da sua playlist fica na lista, marcado como indisponível, até voltar ou você revinculá-lo a outro canal. Exportar lista grava uma lista em arquivo sem endereços de transmissão ou logins; Importar lista a lê de volta e combina seus canais com os seus por nome e guia, mantendo os que não combinam.
+
 # Itens
 
 Ative para reproduzir. Uma série abre seus episódios.
@@ -35,6 +37,8 @@ Um programa que ainda não começou tem Lembrar-me nas ações: uma notificaçã
 As ações de um programa incluem «Adicionar ao calendário»: abre seu app de calendário com título, canal e horários preenchidos.
 
 Atribuir guia de programas, nas ações de um canal ao vivo, permite escolher o canal do guia para esse canal. Pesquise por nome ou ID do guia e escolha um, ou escolha Usar correspondência automática para remover a escolha. A escolha é salva para aquela lista e se aplica aos rótulos dos programas, às visualizações do guia, às pesquisas e às gravações agendadas. Se o guia escolhido desaparecer após uma atualização, o canal ficará sem programas até você escolher outro ou restaurar a correspondência automática.
+
+As buscas de programas salvas, em Mais, guardam até 30 buscas por título ou descrição em todos os canais, um canal ou os canais de uma lista de favoritos. Elas rodam de novo após cada importação do guia, sobre os próximos 14 dias, e novos resultados trazem uma notificação; cada resultado é anunciado uma só vez. Abra uma busca para ver seus resultados e definir um lembrete ou agendar uma gravação.
 
 # Player
 
@@ -71,6 +75,8 @@ Gravações agendadas continuam 2 minutos após o fim e sobrevivem a uma reinici
 Um download de reprise que termina antes da hora é baixado de novo.
 
 As solicitações HLS são feitas uma de cada vez. Os downloads precisam de uso exclusivo da transmissão.
+
+Em Gravações, as ações de uma gravação salva renomeiam seu título (o arquivo em si não muda), a adicionam à fila de reprodução ou a movem para a lixeira. Buscar gravações e Ordenar por ordenam a lista por data, título ou tamanho. Mostrar excluídas lista a lixeira: restaure uma gravação de lá ou a exclua de vez, o que pergunta antes. A fila de reprodução toca as gravações enfileiradas uma após a outra desde o início; Parar após a gravação atual deixa a atual terminar, e tocar outra coisa manualmente encerra a fila.
 
 Gravar e baixar exigem pelo menos 256 MB livres onde as gravações são salvas. Quando não há o suficiente, o app recusa e diz quanto está livre.
 

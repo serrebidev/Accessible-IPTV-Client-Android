@@ -174,6 +174,11 @@ class MainActivity : AppCompatActivity() {
 		}
 		out += RowAction(getString(R.string.programme_details)) { alert(ch.name, detailsText(ch)) }
 		if (ch.isLive) {
+			out += RowAction(getString(R.string.search_this_channel)) {
+				startActivity(Intent(this, SavedSearchesActivity::class.java).putExtra("channelKey", ch.key))
+			}
+		}
+		if (ch.isLive) {
 			out += RowAction(getString(R.string.assign_guide)) { startActivity(AssignGuideActivity.forChannel(this, ch)) }
 			out += RowAction(getString(if (ch.hasCatchup) R.string.guide_and_catchup else R.string.channel_guide)) { startActivity(ProgrammesActivity.forChannel(this, ch)) }
 			out += if (Recorder.isRecording(ch.key)) RowAction(getString(R.string.stop_recording_channel)) {
@@ -311,6 +316,16 @@ class MainActivity : AppCompatActivity() {
 			try {
 				val count = app.importGuide { }
 				channelAdapter.notifyDataSetChanged()
+				// Saved programme searches re-run after every guide import; new matches notify.
+				if (count > 0 && app.prefs.savedSearches.isNotEmpty()) {
+					kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+						val programmes = ArrayList<Programme>()
+						for (ch in app.channels.filter { it.isLive }) {
+							programmes += app.epg.schedule(ch, System.currentTimeMillis(), System.currentTimeMillis() + SavedSearches.WINDOW_MS)
+						}
+						SavedSearches.runAfterImport(this@MainActivity, programmes)
+					}
+				}
 				// No guide URL yet, or nothing in it matches these channels: an import of nothing.
 				if (manual) status.status(getString(if (count > 0) R.string.guide_imported else R.string.no_guide))
 			} catch (e: Exception) {
@@ -365,6 +380,7 @@ class MainActivity : AppCompatActivity() {
 			getString(R.string.recently_watched) to { showRecent() },
 			getString(R.string.continue_watching) to { showContinue() },
 			getString(R.string.reminders) to { showReminders() },
+			getString(R.string.saved_searches) to { startActivity(Intent(this, SavedSearchesActivity::class.java)) },
 			getString(R.string.go_to_number) to { askNumber() },
 			getString(R.string.refresh_playlists) to { load(force = true, all = true) },
 			getString(R.string.import_guide) to { importGuide(manual = true) },

@@ -18,6 +18,8 @@ Les touches numériques d’une télécommande ou d’un clavier sautent à ce n
 
 Chaîne précédente, Vus récemment, Aller au numéro de chaîne, Actualiser les listes, Actualiser le guide, Compte, Réglages, Rechercher des mises à jour, Aide. Signaler un problème sur GitHub demande un titre et une description, puis ouvre la page de nouveau ticket GitHub avec les deux remplis et la version de l'application ajoutée. Connectez-vous et appuyez sur « Create ».
 
+Les listes de favoris, dans Plus, sont des listes de chaînes nommées, jusqu’à 50 listes de 2000 chaînes, à part des favoris simples. Les actions d’une chaîne l’ajoutent à une liste. Dans une liste, montez ou descendez les chaînes ou retirez-les. Une chaîne qui disparaît de sa liste de lecture reste dans la liste, marquée non disponible, jusqu’à son retour ou jusqu’à ce que vous la reliiez à une autre chaîne. Exporter la liste écrit une liste dans un fichier sans adresses de flux ni identifiants ; Importer la liste la relit et apparie ses chaînes aux vôtres par nom et guide, en gardant celles qui ne correspondent pas.
+
 # Éléments
 
 Activez pour lire. Une série ouvre ses épisodes.
@@ -35,6 +37,8 @@ Un programme qui n'a pas commencé propose Me rappeler dans ses actions : une no
 Les actions d’un programme comprennent « Ajouter au calendrier » : votre application de calendrier s’ouvre avec le titre, la chaîne et les horaires remplis.
 
 Attribuer le guide des programmes, dans les actions d’une chaîne en direct, vous permet de choisir la chaîne du guide pour cette chaîne. Recherchez par nom ou par ID du guide et choisissez-en une, ou choisissez Utiliser la correspondance automatique pour retirer le choix. Le choix est enregistré pour cette liste et s’applique aux libellés des programmes, aux vues du guide, aux recherches et aux enregistrements programmés. Si le guide choisi disparaît après une actualisation, la chaîne n’a aucun programme tant que vous n’en choisissez pas un autre ou ne restaurez pas la correspondance automatique.
+
+Les recherches de programmes enregistrées, dans Plus, gardent jusqu’à 30 recherches par titre ou description sur toutes les chaînes, une chaîne ou les chaînes d’une liste de favoris. Elles repartent après chaque import du guide, sur les 14 prochains jours, et les nouveaux résultats amènent une notification ; un résultat n’est annoncé qu’une fois. Ouvrez une recherche pour voir ses résultats, et mettez un rappel ou programmez un enregistrement depuis un résultat.
 
 # Lecteur
 
@@ -71,6 +75,8 @@ Les enregistrements programmés continuent 2 minutes après la fin et survivent 
 Un téléchargement de replay qui s’arrête trop tôt est relancé.
 
 Les requêtes HLS sont effectuées une à une. Les téléchargements nécessitent l’usage exclusif du flux.
+
+Dans Enregistrements, les actions d’un enregistrement enregistré renomment son titre (le fichier lui-même ne change pas), l’ajoutent à la file de lecture ou le mettent à la corbeille. Rechercher des enregistrements et Trier par rangent la liste par date, titre ou taille. Afficher les supprimés liste la corbeille : restaurez un enregistrement depuis là, ou supprimez-le pour de bon, ce qui demande d’abord. La file de lecture lit les enregistrements en file l’un après l’autre depuis le début ; Arrêter après l’enregistrement actuel laisse l’actuel finir, et lire autre chose à la main termine la file.
 
 L’enregistrement et le téléchargement demandent au moins 256 Mo libres là où les enregistrements sont sauvés. Quand il n’y en a pas assez, l’application refuse et dit combien il en reste.
 

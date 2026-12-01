@@ -49,6 +49,11 @@
 			android:name=".SourcesActivity"
 			android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale" />
 		<activity android:name=".RecordingsActivity" />
+		<activity android:name=".SavedSearchesActivity" android:windowSoftInputMode="stateHidden" />
+		<activity android:name=".SavedSearchResultsActivity" />
+		<activity android:name=".FavouriteListsActivity" android:windowSoftInputMode="stateHidden" />
+		<activity android:name=".PlaybackQueueActivity" />
+		<activity android:name=".FavListChannelsActivity" />
 		<activity android:name=".SettingsActivity" android:windowSoftInputMode="stateHidden" />
 		<activity android:name=".HelpActivity" />
 

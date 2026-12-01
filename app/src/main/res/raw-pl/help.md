@@ -18,6 +18,8 @@ Klawisze cyfr na pilocie lub klawiaturze przełączają na kanał o tym numerze.
 
 Poprzedni kanał, Ostatnio oglądane, Przejdź do numeru kanału, Odśwież listy, Odśwież program, Konto, Ustawienia, Sprawdź aktualizacje, Pomoc. Zgłoś problem na GitHubie pyta o tytuł i opis, a potem otwiera stronę nowego zgłoszenia na GitHubie z oboma polami i wersją aplikacji. Zaloguj się i naciśnij „Create”.
 
+Listy ulubionych w Więcej to nazwane listy kanałów, do 50 list po 2000 kanałów, niezależne od zwykłych ulubionych. Czynności kanału dodają go do listy. Na liście przesuwaj kanały w górę lub w dół albo je usuwaj. Kanał, który znika ze swojej playlisty, zostaje na liście oznaczony jako niedostępny, aż wróci albo połączysz go z innym kanałem. Eksportuj listę zapisuje listę do pliku bez adresów strumieni i loginów; Importuj listę wczytuje ją z powrotem i dopasowuje jej kanały do twoich po nazwie i programie, zachowując te bez dopasowania.
+
 # Pozycje
 
 Aktywuj, aby odtworzyć. Serial otwiera swoje odcinki.
@@ -35,6 +37,8 @@ Program, który jeszcze się nie zaczął, ma w akcjach Przypomnij: powiadomieni
 Akcje programu obejmują «Dodaj do kalendarza»: otwiera aplikację kalendarza z wpisanym tytułem, kanałem i godzinami.
 
 Przypisz przewodnik programowy w czynnościach kanału na żywo pozwala wybrać kanał przewodnika dla tego kanału. Szukaj po nazwie lub ID przewodnika i wybierz jeden, albo wybierz Użyj automatycznego dopasowania, aby usunąć wybór. Wybór jest zapisywany dla tej listy i dotyczy etykiet programów, widoków przewodnika, wyszukiwań i zaplanowanych nagrań. Jeśli wybrany przewodnik zniknie po odświeżeniu, kanał nie będzie miał programów, dopóki nie wybierzesz innego lub nie przywrócisz automatycznego dopasowania.
+
+Zapisane wyszukiwania programów w Więcej przechowują do 30 wyszukiwań po tytule lub opisie dla wszystkich kanałów, jednego kanału albo kanałów z listy ulubionych. Uruchamiają się po każdym imporcie programu, na kolejne 14 dni, a nowe wyniki przynoszą powiadomienie; wynik jest ogłaszany tylko raz. Otwórz wyszukiwanie, aby zobaczyć wyniki, i ustaw przypomnienie lub zaplanuj nagranie z wyniku.
 
 # Odtwarzacz
 
@@ -71,6 +75,8 @@ Zaplanowane nagrania trwają 2 minuty po końcu i przetrwają ponowne uruchomien
 Pobieranie z archiwum, które skończy się za wcześnie, jest ponawiane.
 
 Żądania HLS są wykonywane pojedynczo. Pobieranie wymaga wyłącznego dostępu do strumienia.
+
+W Nagraniach czynności zapisanego nagrania zmieniają jego tytuł (sam plik się nie zmienia), dodają je do kolejki odtwarzania albo przenoszą do kosza. Szukaj nagrań i Sortuj według porządkują listę według daty, tytułu lub rozmiaru. Pokaż usunięte pokazuje kosz: przywróć stamtąd nagranie albo usuń je na dobre, co najpierw pyta. Kolejka odtwarzania odtwarza nagrania z kolejki jedno po drugim od początku; Zatrzymaj po bieżącym nagraniu pozwala bieżącemu się skończyć, a odtworzenie czegoś innego ręcznie kończy kolejkę.
 
 Nagrywanie i pobieranie wymagają co najmniej 256 MB wolnego miejsca tam, gdzie zapisują się nagrania. Gdy go brakuje, aplikacja odmawia i podaje, ile jest wolnego.
 

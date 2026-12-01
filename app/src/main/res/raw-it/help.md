@@ -18,6 +18,8 @@ I tasti numerici del telecomando o della tastiera saltano a quel numero di canal
 
 Canale precedente, Visti di recente, Vai al numero di canale, Aggiorna liste, Aggiorna guida, Account, Impostazioni, Cerca aggiornamenti, Aiuto. Segnala un problema su GitHub chiede un titolo e una descrizione, poi apre la pagina di nuova segnalazione di GitHub con entrambi e la versione dell'app già inseriti. Accedi e premi «Create».
 
+Gli elenchi di preferiti, in Altro, sono elenchi di canali con nome, fino a 50 elenchi da 2000 canali, separati dai preferiti semplici. Le azioni di un canale lo aggiungono a un elenco. In un elenco, sposta i canali su o giù o rimuovili. Un canale che sparisce dalla sua playlist resta nell’elenco, segnato non disponibile, finché non torna o non lo ricolleghi a un altro canale. Esporta elenco scrive un elenco in un file senza indirizzi dei flussi né accessi; Importa elenco lo rilegge e abbina i suoi canali ai tuoi per nome e guida, conservando quelli senza abbinamento.
+
 # Elementi
 
 Attiva per riprodurre. Una serie apre i suoi episodi.
@@ -35,6 +37,8 @@ Un programma non ancora iniziato ha Ricordamelo tra le azioni: arriva una notifi
 Le azioni di un programma includono «Aggiungi al calendario»: apre l’app calendario con titolo, canale e orari già inseriti.
 
 Assegna guida ai programmi, nelle azioni di un canale in diretta, ti permette di scegliere il canale della guida per quel canale. Cerca per nome o ID della guida e scegline uno, oppure scegli Usa la corrispondenza automatica per rimuovere la scelta. La scelta viene salvata per quella playlist e si applica alle etichette dei programmi, alle viste della guida, alle ricerche e alle registrazioni programmate. Se la guida scelta scompare dopo un aggiornamento, il canale non avrà programmi finché non ne sceglierai un’altra o non ripristinerai la corrispondenza automatica.
+
+Le ricerche di programmi salvate, in Altro, conservano fino a 30 ricerche per titolo o descrizione su tutti i canali, un canale o i canali di un elenco di preferiti. Ripatono dopo ogni importazione della guida, sui prossimi 14 giorni, e le nuove corrispondenze portano una notifica; una corrispondenza viene annunciata una sola volta. Apri una ricerca per vedere le sue corrispondenze e impostare un promemoria o programmare una registrazione.
 
 # Lettore
 
@@ -71,6 +75,8 @@ Le registrazioni programmate durano 2 minuti oltre la fine e sopravvivono a un r
 Un download replay che finisce in anticipo viene riscaricato.
 
 Le richieste HLS vengono eseguite una alla volta. I download richiedono l’uso esclusivo del flusso.
+
+In Registrazioni, le azioni di una registrazione salvata ne rinominano il titolo (il file non cambia), la aggiungono alla coda di riproduzione o la spostano nel cestino. Cerca registrazioni e Ordina per ordinano l’elenco per data, titolo o dimensioni. Mostra eliminate elenca il cestino: ripristina una registrazione da lì o eliminala per sempre, chiedendo prima. La coda di riproduzione riproduce le registrazioni in coda una dopo l’altra dall’inizio; Ferma dopo la registrazione attuale lascia finire quella attuale, e riprodurre altro a mano chiude la coda.
 
 Registrare e scaricare richiedono almeno 256 MB liberi dove vengono salvate le registrazioni. Quando non bastano, l’app rifiuta e dice quanto spazio è libero.
 

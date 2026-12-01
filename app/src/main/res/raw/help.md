@@ -21,6 +21,8 @@ Number keys on a remote or keyboard jump to that channel number.
 
 Previous channel, Continue watching, Recently watched, Go to channel number, Refresh playlists, Refresh guide, Account, Settings, Check for updates, Help. Report an issue on GitHub asks for a title and a description, then opens the GitHub new issue page with both filled in and the app version added. Sign in and press Create.
 
+Favourite lists, in More, are named lists of channels, up to 50 lists of 2000 channels each, separate from the plain favourites. A channel’s actions add it to a list. Inside a list, move channels up or down or remove them. A channel that disappears from its playlist stays in the list, marked not available, until it returns or you relink it to another channel. Export list writes a list to a file without stream addresses or logins; Import list reads one back and matches its channels to yours by name and guide, keeping the ones it cannot match.
+
 # Items
 
 Activate to play. A series opens its episodes.
@@ -38,6 +40,8 @@ A programme that has not started has Remind me in its actions: a notification co
 A programme’s actions include Add to calendar: it opens your calendar app with the title, channel and times filled in.
 
 Assign Programme Guide, in a live channel’s actions, lets you choose the guide channel for that channel. Search by name or guide ID and pick one, or choose Use Automatic Matching to remove the choice. The choice is saved for that playlist and applies to programme labels, guide views, searches and scheduled recordings. If the chosen guide disappears after a refresh, the channel has no programmes until you pick another or restore automatic matching.
+
+Saved programme searches, in More, store up to 30 title or description searches over all channels, one channel, or the channels of a named favourite list. They run again after every guide import, over the next 14 days, and new matches bring a notification; a match is announced only once. Open a search to see its matches, and set a reminder or schedule a recording from a match.
 
 # Player
 
@@ -74,6 +78,8 @@ Scheduled recordings run 2 minutes past the end and survive a restart. Change th
 A catch-up download that ends early is fetched again.
 
 HLS requests run one at a time. Downloads need the stream to themselves.
+
+In Recordings, a saved recording’s actions rename its title (the file itself is not changed), add it to the playback queue, or move it to the trash. Search recordings and Sort by order the list by date, title or size. Show deleted lists the trash: restore a recording there, or delete it for good, which asks first. Playback queue plays queued recordings one after another from the start; Stop after current recording lets the current one finish, and playing anything else by hand ends the queue.
 
 Recording and downloading need at least 256 MB free where recordings are saved. When there is not enough, the app refuses and says how much is free.
 
