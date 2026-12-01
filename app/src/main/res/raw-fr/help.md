@@ -78,9 +78,11 @@ Un téléchargement de replay qui s’arrête trop tôt est relancé.
 
 Les requêtes HLS sont effectuées une à une. Les téléchargements nécessitent l’usage exclusif du flux.
 
-Dans Enregistrements, les actions d’un enregistrement enregistré renomment son titre (le fichier lui-même ne change pas), l’ajoutent à la file de lecture ou le mettent à la corbeille. Rechercher des enregistrements et Trier par rangent la liste par date, titre ou taille. Afficher les supprimés liste la corbeille : restaurez un enregistrement depuis là, ou supprimez-le pour de bon, ce qui demande d’abord. La file de lecture lit les enregistrements en file l’un après l’autre depuis le début ; Arrêter après l’enregistrement actuel laisse l’actuel finir, et lire autre chose à la main termine la file. Enregistrer la file conserve la file sous un nom ; jusqu’à 30 files peuvent être enregistrées. Charger la file enregistrée remplace la file actuelle par une file enregistrée, et Supprimer la file enregistrée retire une file enregistrée après confirmation.
+Dans Enregistrements, les actions d’un enregistrement enregistré renomment son titre (le fichier lui-même ne change pas), l’ajoutent à la file de lecture ou le mettent à la corbeille. Rechercher des enregistrements et Trier par rangent la liste par date, titre ou taille. Afficher les supprimés liste la corbeille : restaurez un enregistrement depuis là, ou supprimez-le pour de bon, ce qui demande d’abord. La file de lecture lit les enregistrements en file l’un après l’autre depuis le début ; Arrêter après l’enregistrement actuel laisse l’actuel finir, et lire autre chose à la main termine la file.
 
 L’enregistrement et le téléchargement demandent au moins 256 Mo libres là où les enregistrements sont sauvés. Quand il n’y en a pas assez, l’application refuse et dit combien il en reste.
+
+Enregistrer la file conserve la file sous un nom ; jusqu’à 30 files peuvent être enregistrées. Charger la file enregistrée remplace la file actuelle par une file enregistrée, et Supprimer la file enregistrée retire une file enregistrée après confirmation.
 
 # Réglages
 
