@@ -1,6 +1,7 @@
 package dev.serrebi.accessibleiptv
 
 import android.content.ContentUris
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -29,6 +30,7 @@ class RecordingsActivity : ListScreen() {
 		addButton(getString(R.string.search_recordings)) { askSearch() }
 		addButton(getString(R.string.sort_by)) { askSort() }
 		addButton(getString(R.string.show_deleted)) { showTrashed = !showTrashed; refresh() }
+		addButton(getString(R.string.playback_queue)) { startActivity(Intent(this, PlaybackQueueActivity::class.java)) }
 		adapter = RowAdapter { item, row, l1, l2 ->
 			when (item) {
 				is Now -> {
@@ -61,6 +63,10 @@ class RecordingsActivity : ListScreen() {
 		} else {
 			bindRow(row, "$title, ${l2.text}", { Player.play(this, item.id, title, "", catchup = true) }, listOf(
 				RowAction(getString(R.string.rename_title)) { askRename(item) },
+				RowAction(getString(R.string.add_to_queue)) {
+					app.prefs.playbackQueue = PlaybackQueue.add(app.prefs.playbackQueue, listOf(PlaybackQueue.Entry(item.id, title)))
+					status.status(getString(R.string.in_queue, app.prefs.playbackQueue.size))
+				},
 				RowAction(getString(R.string.move_to_trash)) {
 					app.prefs.recordingTrash = app.prefs.recordingTrash + item.id
 					status.status(getString(R.string.trashed, title))
@@ -166,3 +172,47 @@ class RecordingsActivity : ListScreen() {
 	}
 }
 
+/** The recording playback queue: reorder, remove, play, save under a name, load, delete. */
+class PlaybackQueueActivity : ListScreen() {
+	private lateinit var adapter: RowAdapter<PlaybackQueue.Entry>
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		title = getString(R.string.playback_queue)
+		addButton(getString(R.string.play_queue)) {
+			PlaybackQueue.start(this, app.prefs)
+			status.status(getString(R.string.in_queue, app.prefs.playbackQueue.size))
+		}
+		addButton(getString(R.string.stop_after_current)) {
+			PlaybackQueue.stopAfterCurrent = true
+			status.status(getString(R.string.stop_after_current_set))
+		}
+		adapter = RowAdapter { e, row, l1, l2 ->
+			val index = app.prefs.playbackQueue.indexOf(e)
+			l1.text = e.name
+			l2.text = getString(R.string.queue_position, index + 1, app.prefs.playbackQueue.size)
+			bindRow(row, "${l1.text}, ${l2.text}", { }, listOf(
+				RowAction(getString(R.string.move_up)) { edit(index, -1) },
+				RowAction(getString(R.string.move_down)) { edit(index, 1) },
+				RowAction(getString(R.string.remove_from_queue)) { edit(index, null) },
+			))
+		}
+		list.adapter = adapter
+		refresh()
+	}
+
+	override fun onResume() { super.onResume(); refresh() }
+
+	private fun edit(index: Int, delta: Int?) {
+		if (index < 0) return
+		app.prefs.playbackQueue = PlaybackQueue.edit(app.prefs.playbackQueue, index, delta)
+		refresh()
+	}
+
+	private fun refresh() {
+		val q = app.prefs.playbackQueue
+		adapter.submit(q)
+		heading.text = getString(R.string.in_queue, q.size)
+		if (q.isEmpty()) status.status(getString(R.string.queue_empty))
+	}
+}
