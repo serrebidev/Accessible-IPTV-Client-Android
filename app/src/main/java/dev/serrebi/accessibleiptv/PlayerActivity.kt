@@ -871,7 +871,7 @@ class PlayerActivity : AppCompatActivity() {
 					val offset = if (castContext != null) 1 else 0
 					if (offset == 1 && which == 0) {
 						val ctx = castContext!!
-						MediaRouteChooserDialog(this).apply { routeSelector = ctx.mergedSelector ?: MediaRouteSelector.EMPTY }.show()
+						MediaRouteChooserDialog(this@PlayerActivity).apply { routeSelector = ctx.mergedSelector ?: MediaRouteSelector.EMPTY }.show()
 					} else startNetCast(devices[which - offset])
 				}
 				.setNegativeButton(R.string.cancel, null).show()

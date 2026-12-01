@@ -275,7 +275,7 @@ object Casting {
 	private fun rpc(http: Http, device: Device, method: String, params: JSONObject): String =
 		http.post("${device.target.trimEnd('/')}/jsonrpc", kodiPayload(method, params), "application/json")
 
-	private fun activeKodi(http: Http, device: Device): List<Int> = kodiPlayerIds(rpc(http, device, "Player.GetActivePlayers"))
+	private fun activeKodi(http: Http, device: Device): List<Int> = kodiPlayerIds(rpc(http, device, "Player.GetActivePlayers", JSONObject()))
 
 	// ----------------------------------------------------------- discovery
 
