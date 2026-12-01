@@ -27,7 +27,7 @@ class SavedSearchesTest {
 		val s = SavedSearches.Search("a".repeat(32), "news", false, emptySet())
 		val progs = listOf(
 			prog("k1", "Evening News", now + 3_600_000L),
-			prog("k1", "Cooking", now + 3_600_000L, "with the newsreader"),
+			prog("k1", "Cooking", now + 5_400_000L, "with the newsreader"),
 			prog("k1", "Old News", now - 7_200_000L),
 			prog("k1", "Far News", now + 15L * 86_400_000L),
 		)
