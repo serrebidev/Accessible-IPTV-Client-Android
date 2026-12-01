@@ -290,12 +290,25 @@ class ScreenTest {
 		runBlocking { app.importGuide { } }
 	}
 
-	/** Today: one programme on now and one later. Tomorrow: one. Rows: Day, P1, P2, Day, P3. */
-	private val threeProgs = arrayOf(
-		Triple(nowMinute - 30 * 60_000L, nowMinute + 30 * 60_000L, "On Now"),
-		Triple(nowMinute + 30 * 60_000L, nowMinute + 60 * 60_000L, "Later"),
-		Triple(nowMinute + 24 * 3_600_000L, nowMinute + 25 * 3_600_000L, "Tomorrow Show"),
-	)
+	/**
+	 * Today: one programme on now and one later. Tomorrow: one. Rows: Day, P1, P2, Day, P3.
+	 * Day-boundary safe: near midnight the windows are clamped into today, so the "on now"
+	 * programme never falls on the previous day (which added a third day heading and a row).
+	 */
+	private val threeProgs: Array<Triple<Long, Long, String>> get() {
+		val cal = java.util.Calendar.getInstance().apply { timeInMillis = nowMinute }
+		cal.set(java.util.Calendar.HOUR_OF_DAY, 0); cal.set(java.util.Calendar.MINUTE, 0); cal.set(java.util.Calendar.SECOND, 0); cal.set(java.util.Calendar.MILLISECOND, 0)
+		val dayStart = cal.timeInMillis
+		val dayEnd = dayStart + 24 * 3_600_000L
+		val onStart = maxOf(dayStart, nowMinute - 30 * 60_000L)
+		val onStop = minOf(dayEnd, nowMinute + 30 * 60_000L)
+		val laterStart = minOf(onStop, dayEnd - 30 * 60_000L).coerceAtLeast(onStart)
+		return arrayOf(
+			Triple(onStart, onStop, "On Now"),
+			Triple(laterStart, minOf(dayEnd, laterStart + 30 * 60_000L), "Later"),
+			Triple(onStart + 24 * 3_600_000L, onStop + 24 * 3_600_000L, "Tomorrow Show"),
+		)
+	}
 
 	private fun channelGuideScreen(): Pair<ProgrammesActivity, RecyclerView> {
 		channelGuide(*threeProgs)
@@ -315,13 +328,13 @@ class ScreenTest {
 		val (a, rv) = channelGuideScreen()
 		rv.scrollToPosition(0)
 		waitUntil { rv.findViewHolderForAdapterPosition(0) != null }
-		val today = Format.date(nowMinute - 30 * 60_000L)
-		val tomorrow = Format.date(nowMinute + 24 * 3_600_000L)
+		val today = Format.date(threeProgs[0].first)
+		val tomorrow = Format.date(threeProgs[2].first)
 		// One day's run of programmes, then the next day's, each under its own date.
 		assertEquals(today, rv.findViewHolderForAdapterPosition(0)!!.itemView.contentDescription.toString())
 		assertTrue("the day is a heading", isHeading(rv.findViewHolderForAdapterPosition(0)!!.itemView))
 		assertEquals(
-			"${Format.programme(Programme("k", nowMinute - 30 * 60_000L, nowMinute + 30 * 60_000L, "On Now"))}, ${a.getString(R.string.on_now)}",
+			"${Format.programme(Programme("k", threeProgs[0].first, threeProgs[0].second, "On Now"))}, ${a.getString(R.string.on_now)}",
 			rv.findViewHolderForAdapterPosition(1)!!.itemView.contentDescription.toString(),
 		)
 		assertTrue("a programme is not a heading", !isHeading(rv.findViewHolderForAdapterPosition(1)!!.itemView))
