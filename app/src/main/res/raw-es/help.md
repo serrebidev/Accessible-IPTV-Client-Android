@@ -78,7 +78,7 @@ Una descarga en diferido que termina antes de tiempo se vuelve a descargar.
 
 Las solicitudes HLS se realizan de una en una. Las descargas necesitan el uso exclusivo de la transmisión.
 
-En Grabaciones, las acciones de una grabación guardada renombran su título (el archivo no cambia), la añaden a la cola de reproducción o la mueven a la papelera. Buscar grabaciones y Ordenar por ordenan la lista por fecha, título o tamaño. Mostrar eliminadas lista la papelera: restaura una grabación desde ahí o elimínala para siempre, lo que pregunta antes. La cola de reproducción reproduce las grabaciones en cola una tras otra desde el principio; Detener tras la grabación actual deja terminar la actual, y reproducir otra cosa a mano termina la cola.
+En Grabaciones, las acciones de una grabación guardada renombran su título (el archivo no cambia), la añaden a la cola de reproducción o la mueven a la papelera. Buscar grabaciones y Ordenar por ordenan la lista por fecha, título o tamaño. Mostrar eliminadas lista la papelera: restaura una grabación desde ahí o elimínala para siempre, lo que pregunta antes. La cola de reproducción reproduce las grabaciones en cola una tras otra desde el principio; Detener tras la grabación actual deja terminar la actual, y reproducir otra cosa a mano termina la cola. Guardar cola guarda la cola con un nombre; se pueden guardar hasta 30 colas. Cargar cola guardada reemplaza la cola actual por una guardada, y Eliminar cola guardada quita una cola guardada tras preguntar.
 
 Grabar y descargar necesitan al menos 256 MB libres donde se guardan las grabaciones. Cuando no hay suficiente, la aplicación se niega y dice cuánto hay libre.
 

@@ -172,6 +172,11 @@ class Prefs(context: Context) {
 		get() = PlaybackQueue.parse(sp.getString("playbackQueue", "[]")!!)
 		set(v) = sp.edit { putString("playbackQueue", PlaybackQueue.toJson(v)) }
 
+	/** Named saved playback queues, up to [PlaybackQueue.MAX_SAVED]; see [PlaybackQueue]. */
+	var savedPlaybackQueues: List<PlaybackQueue.SavedQueue>
+		get() = PlaybackQueue.parseSaved(sp.getString("savedPlaybackQueues", "{}")!!)
+		set(v) = sp.edit { putString("savedPlaybackQueues", PlaybackQueue.toJsonSaved(v)) }
+
 	/** When the last automatic playlist refresh finished; see [PlaylistRefresh]. */
 	var lastPlaylistRefresh: Long
 		get() = sp.getLong("lastPlaylistRefresh", 0)
@@ -241,7 +246,7 @@ class Prefs(context: Context) {
 		for (k in all.keys()) {
 			val v = all.getJSONObject(k)
 			val type = when (k) {
-				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions", "epgChannelOverrides", "recordingLimits", "savedSearches", "savedSearchSeen", "favouriteLists", "recordingTitles", "playbackQueue" -> "s"
+				"sources", "recent", "channelTracks", "audioKeywords", "lastGroup", "resumePositions", "epgChannelOverrides", "recordingLimits", "savedSearches", "savedSearchSeen", "favouriteLists", "recordingTitles", "playbackQueue", "savedPlaybackQueues" -> "s"
 				"preferAd", "externalPlayer", "showStreamUrl", "speakSubtitles", "autoNextEpisode", "muted" -> "b"
 				"bufferSeconds", "maxBufferSeconds" -> "f"
 				"epgDaysAhead", "guideFingerprint", "prePad", "postPad", "announceLevel" -> "i"
@@ -261,6 +266,7 @@ class Prefs(context: Context) {
 				"favouriteLists" -> FavouriteLists.parse(v.getString("s"))
 				"recordingTitles" -> JSONObject(v.getString("s"))
 				"playbackQueue" -> PlaybackQueue.parse(v.getString("s"))
+				"savedPlaybackQueues" -> PlaybackQueue.parseSaved(v.getString("s"))
 				"bufferSeconds", "maxBufferSeconds" -> require(v.getDouble("f").isFinite() && v.getDouble("f") > 0 && v.getDouble("f") <= 300) { "Invalid buffer" }
 				"epgDaysAhead" -> require(v.getInt("i") in 1..14) { "Invalid guide window" }
 				"prePad", "postPad" -> require(v.getInt("i") in 0..180) { "Invalid recording padding" }

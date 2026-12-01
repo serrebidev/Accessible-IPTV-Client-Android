@@ -365,4 +365,21 @@
 	<string name="cast_none_found">कोई कास्ट डिवाइस नहीं मिला.</string>
 	<string name="cast_failed">%1$s ने स्ट्रीम अस्वीकार कर दी.</string>
 	<string name="cast_roku_ts">%1$s यह स्ट्रीम नहीं चला सकता: Roku को MPEG-TS नहीं, HLS या MP4 चाहिए.</string>
+	<string name="save_queue">कतार सहेजें</string>
+	<string name="load_saved_queue">सहेजी कतार लोड करें</string>
+	<string name="delete_saved_queue">सहेजी कतार हटाएँ</string>
+	<string name="saved_playback_queues">सहेजी प्लेबैक कतारें</string>
+	<string name="queue_name_hint">इस कतार का नाम</string>
+	<string name="no_saved_queues">कोई सहेजी कतार नहीं</string>
+	<string name="queue_saved">कतार सहेजी गई: %1$s</string>
+	<string name="queue_loaded">कतार लोड हुई: %1$s</string>
+	<string name="queue_deleted">कतार हटाई गई: %1$s</string>
+	<string name="saved_queue_limit">आप 30 कतारें सहेज सकते हैं।</string>
+	<string name="queue_name_exists">इस नाम की सहेजी कतार पहले से है।</string>
+	<string name="replace_saved_queue">इस नाम वाली सहेजी कतार बदलें?</string>
+	<string name="replace_current_queue">मौजूदा प्लेबैक कतार बदलें?</string>
+	<string name="delete_this_queue">यह सहेजी कतार हटाएँ: %1$s?</string>
+	<string name="queue_name_bad">1 से 80 अक्षरों का कतार नाम लिखें और एक रिकॉर्डिंग शामिल करें।</string>
+	<string name="choose_saved_queue">सहेजी कतार चुनें</string>
+	<string name="queue_playing_save">पहले कतार रोकें।</string>
 </resources>

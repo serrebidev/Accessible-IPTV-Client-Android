@@ -81,7 +81,7 @@ A catch-up download that ends early is fetched again.
 
 HLS requests run one at a time. Downloads need the stream to themselves.
 
-In Recordings, a saved recording’s actions rename its title (the file itself is not changed), add it to the playback queue, or move it to the trash. Search recordings and Sort by order the list by date, title or size. Show deleted lists the trash: restore a recording there, or delete it for good, which asks first. Playback queue plays queued recordings one after another from the start; Stop after current recording lets the current one finish, and playing anything else by hand ends the queue.
+In Recordings, a saved recording’s actions rename its title (the file itself is not changed), add it to the playback queue, or move it to the trash. Search recordings and Sort by order the list by date, title or size. Show deleted lists the trash: restore a recording there, or delete it for good, which asks first. Playback queue plays queued recordings one after another from the start; Stop after current recording lets the current one finish, and playing anything else by hand ends the queue. Save queue stores the queue under a name; up to 30 queues can be saved. Load saved queue replaces the current queue with a saved one, and Delete saved queue removes a saved queue after asking.
 
 Recording and downloading need at least 256 MB free where recordings are saved. When there is not enough, the app refuses and says how much is free.
 

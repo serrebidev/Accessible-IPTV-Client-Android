@@ -358,4 +358,21 @@
 	<string name="cast_none_found">キャストデバイスが見つかりません。</string>
 	<string name="cast_failed">%1$s がストリームを拒否しました。</string>
 	<string name="cast_roku_ts">%1$s はこのストリームを再生できません。Roku には MPEG-TS ではなく HLS または MP4 が必要です。</string>
+	<string name="save_queue">キューを保存</string>
+	<string name="load_saved_queue">保存したキューを読み込む</string>
+	<string name="delete_saved_queue">保存したキューを削除</string>
+	<string name="saved_playback_queues">保存した再生キュー</string>
+	<string name="queue_name_hint">このキューの名前</string>
+	<string name="no_saved_queues">保存したキューはありません</string>
+	<string name="queue_saved">キューを保存しました: %1$s</string>
+	<string name="queue_loaded">キューを読み込みました: %1$s</string>
+	<string name="queue_deleted">キューを削除しました: %1$s</string>
+	<string name="saved_queue_limit">キューは30個まで保存できます。</string>
+	<string name="queue_name_exists">この名前の保存済みキューは既にあります。</string>
+	<string name="replace_saved_queue">この名前の保存済みキューを置き換えますか？</string>
+	<string name="replace_current_queue">現在の再生キューを置き換えますか？</string>
+	<string name="delete_this_queue">この保存済みキューを削除しますか: %1$s？</string>
+	<string name="queue_name_bad">1～80文字のキュー名を入力し、録画を含めてください。</string>
+	<string name="choose_saved_queue">保存したキューを選択</string>
+	<string name="queue_playing_save">まずキューを停止してください。</string>
 </resources>

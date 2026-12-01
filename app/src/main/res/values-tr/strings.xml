@@ -365,4 +365,21 @@
 	<string name="cast_none_found">Yayın cihazı bulunamadı.</string>
 	<string name="cast_failed">%1$s akışı reddetti.</string>
 	<string name="cast_roku_ts">%1$s bu akışı oynatamaz: Roku, MPEG-TS yerine HLS veya MP4 ister.</string>
+	<string name="save_queue">Kuyruğu kaydet</string>
+	<string name="load_saved_queue">Kayıtlı kuyruğu yükle</string>
+	<string name="delete_saved_queue">Kayıtlı kuyruğu sil</string>
+	<string name="saved_playback_queues">Kayıtlı oynatma kuyrukları</string>
+	<string name="queue_name_hint">Bu kuyruğun adı</string>
+	<string name="no_saved_queues">Kayıtlı kuyruk yok</string>
+	<string name="queue_saved">Kuyruk kaydedildi: %1$s</string>
+	<string name="queue_loaded">Kuyruk yüklendi: %1$s</string>
+	<string name="queue_deleted">Kuyruk silindi: %1$s</string>
+	<string name="saved_queue_limit">30 kuyruk kaydedebilirsiniz.</string>
+	<string name="queue_name_exists">Bu ada sahip kayıtlı bir kuyruk zaten var.</string>
+	<string name="replace_saved_queue">Bu ada sahip kayıtlı kuyruk değiştirilsin mi?</string>
+	<string name="replace_current_queue">Geçerli oynatma kuyruğu değiştirilsin mi?</string>
+	<string name="delete_this_queue">Bu kayıtlı kuyruk silinsin mi: %1$s?</string>
+	<string name="queue_name_bad">1 ile 80 karakter arasında bir kuyruk adı girin ve bir kayıt ekleyin.</string>
+	<string name="choose_saved_queue">Kayıtlı bir kuyruk seçin</string>
+	<string name="queue_playing_save">Önce kuyruğu durdurun.</string>
 </resources>

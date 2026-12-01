@@ -393,4 +393,21 @@
 	<string name="cast_none_found">لم يتم العثور على أجهزة بث.</string>
 	<string name="cast_failed">رفض %1$s البث.</string>
 	<string name="cast_roku_ts">لا يستطيع %1$s تشغيل هذا البث: يحتاج Roku إلى HLS أو MP4 وليس MPEG-TS.</string>
+	<string name="save_queue">حفظ قائمة التشغيل</string>
+	<string name="load_saved_queue">تحميل قائمة محفوظة</string>
+	<string name="delete_saved_queue">حذف قائمة محفوظة</string>
+	<string name="saved_playback_queues">قوائم التشغيل المحفوظة</string>
+	<string name="queue_name_hint">اسم هذه القائمة</string>
+	<string name="no_saved_queues">لا توجد قوائم محفوظة</string>
+	<string name="queue_saved">تم حفظ القائمة: %1$s</string>
+	<string name="queue_loaded">تم تحميل القائمة: %1$s</string>
+	<string name="queue_deleted">تم حذف القائمة: %1$s</string>
+	<string name="saved_queue_limit">يمكنك حفظ 30 قائمة.</string>
+	<string name="queue_name_exists">توجد قائمة محفوظة بهذا الاسم بالفعل.</string>
+	<string name="replace_saved_queue">استبدال القائمة المحفوظة بهذا الاسم؟</string>
+	<string name="replace_current_queue">استبدال قائمة التشغيل الحالية؟</string>
+	<string name="delete_this_queue">حذف هذه القائمة المحفوظة: %1$s؟</string>
+	<string name="queue_name_bad">أدخل اسم قائمة من 1 إلى 80 حرفًا وأضف تسجيلًا.</string>
+	<string name="choose_saved_queue">اختر قائمة محفوظة</string>
+	<string name="queue_playing_save">أوقف قائمة التشغيل أولًا.</string>
 </resources>

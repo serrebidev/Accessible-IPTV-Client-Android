@@ -78,7 +78,7 @@ Um download de reprise que termina antes da hora é baixado de novo.
 
 As solicitações HLS são feitas uma de cada vez. Os downloads precisam de uso exclusivo da transmissão.
 
-Em Gravações, as ações de uma gravação salva renomeiam seu título (o arquivo em si não muda), a adicionam à fila de reprodução ou a movem para a lixeira. Buscar gravações e Ordenar por ordenam a lista por data, título ou tamanho. Mostrar excluídas lista a lixeira: restaure uma gravação de lá ou a exclua de vez, o que pergunta antes. A fila de reprodução toca as gravações enfileiradas uma após a outra desde o início; Parar após a gravação atual deixa a atual terminar, e tocar outra coisa manualmente encerra a fila.
+Em Gravações, as ações de uma gravação salva renomeiam seu título (o arquivo em si não muda), a adicionam à fila de reprodução ou a movem para a lixeira. Buscar gravações e Ordenar por ordenam a lista por data, título ou tamanho. Mostrar excluídas lista a lixeira: restaure uma gravação de lá ou a exclua de vez, o que pergunta antes. A fila de reprodução toca as gravações enfileiradas uma após a outra desde o início; Parar após a gravação atual deixa a atual terminar, e tocar outra coisa manualmente encerra a fila. Salvar fila salva a fila com um nome; até 30 filas podem ser salvas. Carregar fila salva substitui a fila atual por uma salva, e Excluir fila salva remove uma fila salva após perguntar.
 
 Gravar e baixar exigem pelo menos 256 MB livres onde as gravações são salvas. Quando não há o suficiente, o app recusa e diz quanto está livre.
 

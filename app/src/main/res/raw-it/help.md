@@ -78,7 +78,7 @@ Un download replay che finisce in anticipo viene riscaricato.
 
 Le richieste HLS vengono eseguite una alla volta. I download richiedono l’uso esclusivo del flusso.
 
-In Registrazioni, le azioni di una registrazione salvata ne rinominano il titolo (il file non cambia), la aggiungono alla coda di riproduzione o la spostano nel cestino. Cerca registrazioni e Ordina per ordinano l’elenco per data, titolo o dimensioni. Mostra eliminate elenca il cestino: ripristina una registrazione da lì o eliminala per sempre, chiedendo prima. La coda di riproduzione riproduce le registrazioni in coda una dopo l’altra dall’inizio; Ferma dopo la registrazione attuale lascia finire quella attuale, e riprodurre altro a mano chiude la coda.
+In Registrazioni, le azioni di una registrazione salvata ne rinominano il titolo (il file non cambia), la aggiungono alla coda di riproduzione o la spostano nel cestino. Cerca registrazioni e Ordina per ordinano l’elenco per data, titolo o dimensioni. Mostra eliminate elenca il cestino: ripristina una registrazione da lì o eliminala per sempre, chiedendo prima. La coda di riproduzione riproduce le registrazioni in coda una dopo l’altra dall’inizio; Ferma dopo la registrazione attuale lascia finire quella attuale, e riprodurre altro a mano chiude la coda. Salva coda salva la coda con un nome; si possono salvare fino a 30 code. Carica coda salvata sostituisce la coda attuale con una salvata, ed Elimina coda salvata rimuove una coda salvata dopo aver chiesto conferma.
 
 Registrare e scaricare richiedono almeno 256 MB liberi dove vengono salvate le registrazioni. Quando non bastano, l’app rifiuta e dice quanto spazio è libero.
 

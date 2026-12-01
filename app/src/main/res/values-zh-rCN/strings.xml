@@ -358,4 +358,21 @@
 	<string name="cast_none_found">未找到投屏设备。</string>
 	<string name="cast_failed">%1$s 拒绝了该流。</string>
 	<string name="cast_roku_ts">%1$s 无法播放此流:Roku 需要 HLS 或 MP4,而不是 MPEG-TS。</string>
+	<string name="save_queue">保存队列</string>
+	<string name="load_saved_queue">加载已保存队列</string>
+	<string name="delete_saved_queue">删除已保存队列</string>
+	<string name="saved_playback_queues">已保存的播放队列</string>
+	<string name="queue_name_hint">此队列的名称</string>
+	<string name="no_saved_queues">没有已保存的队列</string>
+	<string name="queue_saved">队列已保存：%1$s</string>
+	<string name="queue_loaded">队列已加载：%1$s</string>
+	<string name="queue_deleted">队列已删除：%1$s</string>
+	<string name="saved_queue_limit">最多可保存 30 个队列。</string>
+	<string name="queue_name_exists">已存在同名的已保存队列。</string>
+	<string name="replace_saved_queue">替换同名的已保存队列吗？</string>
+	<string name="replace_current_queue">替换当前播放队列吗？</string>
+	<string name="delete_this_queue">删除此已保存队列：%1$s？</string>
+	<string name="queue_name_bad">请输入 1 到 80 个字符的队列名称，并包含一个录制。</string>
+	<string name="choose_saved_queue">选择已保存的队列</string>
+	<string name="queue_playing_save">请先停止队列。</string>
 </resources>

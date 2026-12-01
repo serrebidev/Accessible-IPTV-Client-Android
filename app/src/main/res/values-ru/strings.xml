@@ -379,4 +379,21 @@
 	<string name="cast_none_found">Устройства трансляции не найдены.</string>
 	<string name="cast_failed">%1$s отклонил поток.</string>
 	<string name="cast_roku_ts">%1$s не может воспроизвести этот поток: Roku нужен HLS или MP4, а не MPEG-TS.</string>
+	<string name="save_queue">Сохранить очередь</string>
+	<string name="load_saved_queue">Загрузить сохранённую очередь</string>
+	<string name="delete_saved_queue">Удалить сохранённую очередь</string>
+	<string name="saved_playback_queues">Сохранённые очереди воспроизведения</string>
+	<string name="queue_name_hint">Название этой очереди</string>
+	<string name="no_saved_queues">Нет сохранённых очередей</string>
+	<string name="queue_saved">Очередь сохранена: %1$s</string>
+	<string name="queue_loaded">Очередь загружена: %1$s</string>
+	<string name="queue_deleted">Очередь удалена: %1$s</string>
+	<string name="saved_queue_limit">Можно сохранить 30 очередей.</string>
+	<string name="queue_name_exists">Сохранённая очередь с этим названием уже существует.</string>
+	<string name="replace_saved_queue">Заменить сохранённую очередь с этим названием?</string>
+	<string name="replace_current_queue">Заменить текущую очередь воспроизведения?</string>
+	<string name="delete_this_queue">Удалить эту сохранённую очередь: %1$s?</string>
+	<string name="queue_name_bad">Введите название очереди от 1 до 80 символов и добавьте запись.</string>
+	<string name="choose_saved_queue">Выберите сохранённую очередь</string>
+	<string name="queue_playing_save">Сначала остановите очередь.</string>
 </resources>

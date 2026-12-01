@@ -78,7 +78,7 @@ Pobieranie z archiwum, które skończy się za wcześnie, jest ponawiane.
 
 Żądania HLS są wykonywane pojedynczo. Pobieranie wymaga wyłącznego dostępu do strumienia.
 
-W Nagraniach czynności zapisanego nagrania zmieniają jego tytuł (sam plik się nie zmienia), dodają je do kolejki odtwarzania albo przenoszą do kosza. Szukaj nagrań i Sortuj według porządkują listę według daty, tytułu lub rozmiaru. Pokaż usunięte pokazuje kosz: przywróć stamtąd nagranie albo usuń je na dobre, co najpierw pyta. Kolejka odtwarzania odtwarza nagrania z kolejki jedno po drugim od początku; Zatrzymaj po bieżącym nagraniu pozwala bieżącemu się skończyć, a odtworzenie czegoś innego ręcznie kończy kolejkę.
+W Nagraniach czynności zapisanego nagrania zmieniają jego tytuł (sam plik się nie zmienia), dodają je do kolejki odtwarzania albo przenoszą do kosza. Szukaj nagrań i Sortuj według porządkują listę według daty, tytułu lub rozmiaru. Pokaż usunięte pokazuje kosz: przywróć stamtąd nagranie albo usuń je na dobre, co najpierw pyta. Kolejka odtwarzania odtwarza nagrania z kolejki jedno po drugim od początku; Zatrzymaj po bieżącym nagraniu pozwala bieżącemu się skończyć, a odtworzenie czegoś innego ręcznie kończy kolejkę. Zapisz kolejkę zapisuje kolejkę pod nazwą; można zapisać do 30 kolejek. Wczytaj zapisaną kolejkę zastępuje bieżącą kolejkę zapisaną, a Usuń zapisaną kolejkę usuwa zapisaną kolejkę po zapytaniu.
 
 Nagrywanie i pobieranie wymagają co najmniej 256 MB wolnego miejsca tam, gdzie zapisują się nagrania. Gdy go brakuje, aplikacja odmawia i podaje, ile jest wolnego.
 

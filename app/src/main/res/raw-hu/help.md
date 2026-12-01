@@ -78,7 +78,7 @@ Az idő előtt véget ért visszajátszás-letöltést újra letölti.
 
 A HLS-kérések egymás után futnak. A letöltések kizárólagosan használják az adatfolyamot.
 
-A Rögzítések között egy mentett rögzítés műveletei átnevezik a címét (maga a fájl nem változik), hozzáadják a lejátszási sorhoz, vagy a kukába helyezik. A Rögzítések keresése és a Rendezés dátum, cím vagy méret szerint rendezi a listát. A Töröltek mutatása a kukát listázza: állítson vissza onnan egy rögzítést, vagy törölje végleg, ami előbb rákérdez. A Lejátszási sor egymás után, az elejéről játssza a sorba tett rögzítéseket; a Leállítás az aktuális rögzítés után az aktuálisat végigengedi, és bármi más kézi lejátszása lezárja a sort.
+A Rögzítések között egy mentett rögzítés műveletei átnevezik a címét (maga a fájl nem változik), hozzáadják a lejátszási sorhoz, vagy a kukába helyezik. A Rögzítések keresése és a Rendezés dátum, cím vagy méret szerint rendezi a listát. A Töröltek mutatása a kukát listázza: állítson vissza onnan egy rögzítést, vagy törölje végleg, ami előbb rákérdez. A Lejátszási sor egymás után, az elejéről játssza a sorba tett rögzítéseket; a Leállítás az aktuális rögzítés után az aktuálisat végigengedi, és bármi más kézi lejátszása lezárja a sort. A Sor mentése névvel menti a sort; legfeljebb 30 sor menthető. A Mentett sor betöltése az aktuális sort egy mentettre cseréli, a Mentett sor törlése pedig rákérdezés után eltávolít egy mentett sort.
 
 A rögzítéshez és letöltéshez legalább 256 MB szabad hely kell ott, ahová a rögzítések mentődnek. Ha nincs elég, az alkalmazás elutasítja, és bemondja, mennyi a szabad hely.
 

@@ -78,7 +78,7 @@ Erken biten bir geri izleme indirmesi yeniden indirilir.
 
 HLS istekleri sırayla gerçekleştirilir. İndirmeler yayını tek başına kullanır.
 
-Kayıtlarda, kayıtlı bir kaydın işlemleri başlığını yeniden adlandırır (dosyanın kendisi değişmez), onu oynatma kuyruğuna ekler veya çöpe taşır. Kayıtları ara ve Sırala, listeyi tarihe, başlığa veya boyuta göre sıralar. Silinenleri göster çöpü listeler: oradan bir kaydı geri yükleyin veya önce sorarak kalıcı olarak silin. Oynatma kuyruğu, kuyruktaki kayıtları baştan başlayarak art arda oynatır; Geçerli kayıttan sonra durdur, geçerli kaydın bitmesine izin verir ve elle başka bir şey oynatmak kuyruğu bitirir.
+Kayıtlarda, kayıtlı bir kaydın işlemleri başlığını yeniden adlandırır (dosyanın kendisi değişmez), onu oynatma kuyruğuna ekler veya çöpe taşır. Kayıtları ara ve Sırala, listeyi tarihe, başlığa veya boyuta göre sıralar. Silinenleri göster çöpü listeler: oradan bir kaydı geri yükleyin veya önce sorarak kalıcı olarak silin. Oynatma kuyruğu, kuyruktaki kayıtları baştan başlayarak art arda oynatır; Geçerli kayıttan sonra durdur, geçerli kaydın bitmesine izin verir ve elle başka bir şey oynatmak kuyruğu bitirir. Kuyruğu kaydet, kuyruğu bir adla kaydeder; en fazla 30 kuyruk kaydedilebilir. Kayıtlı kuyruğu yükle, geçerli kuyruğu kayıtlı bir kuyrukla değiştirir ve Kayıtlı kuyruğu sil, sorduktan sonra kayıtlı bir kuyruğu kaldırır.
 
 Kayıt ve indirme, kayıtların saklandığı yerde en az 256 MB boş alan ister. Yetersizse uygulama reddeder ve ne kadar boş alan olduğunu söyler.
 

@@ -372,4 +372,21 @@
 	<string name="cast_none_found">Aucun appareil de diffusion trouvé.</string>
 	<string name="cast_failed">%1$s a refusé le flux.</string>
 	<string name="cast_roku_ts">%1$s ne peut pas lire ce flux : Roku exige HLS ou MP4, pas MPEG-TS.</string>
+	<string name="save_queue">Enregistrer la file</string>
+	<string name="load_saved_queue">Charger la file enregistrée</string>
+	<string name="delete_saved_queue">Supprimer la file enregistrée</string>
+	<string name="saved_playback_queues">Files de lecture enregistrées</string>
+	<string name="queue_name_hint">Nom de cette file</string>
+	<string name="no_saved_queues">Aucune file enregistrée</string>
+	<string name="queue_saved">File enregistrée : %1$s</string>
+	<string name="queue_loaded">File chargée : %1$s</string>
+	<string name="queue_deleted">File supprimée : %1$s</string>
+	<string name="saved_queue_limit">Vous pouvez enregistrer 30 files.</string>
+	<string name="queue_name_exists">Une file enregistrée porte déjà ce nom.</string>
+	<string name="replace_saved_queue">Remplacer la file enregistrée portant ce nom ?</string>
+	<string name="replace_current_queue">Remplacer la file de lecture actuelle ?</string>
+	<string name="delete_this_queue">Supprimer cette file enregistrée : %1$s ?</string>
+	<string name="queue_name_bad">Saisissez un nom de file de 1 à 80 caractères et ajoutez un enregistrement.</string>
+	<string name="choose_saved_queue">Choisissez une file enregistrée</string>
+	<string name="queue_playing_save">Arrêtez d’abord la file.</string>
 </resources>
