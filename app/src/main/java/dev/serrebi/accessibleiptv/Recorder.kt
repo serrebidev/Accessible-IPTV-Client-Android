@@ -312,6 +312,7 @@ object Recorder {
 }
 
 class RecordService : Service() {
+	private val progStarts = ConcurrentHashMap<String, Long>()
 	private val jobs = ConcurrentHashMap<String, Thread>()
 	private val cancelled: MutableSet<String> = ConcurrentHashMap.newKeySet()
 	@Volatile private var stopping = false
@@ -360,11 +361,13 @@ class RecordService : Service() {
 		cancelled -= key
 		val label = listOf(name, title).filter { it.isNotBlank() }.joinToString(" - ")
 		Recorder.active[key] = Recorder.Active(key, label, if (key.startsWith("dl:")) "" else key, System.currentTimeMillis(), end)
-		jobs[key] = Thread { record(key, name, title, url, end, expect, progStart) }.also { it.start() }
+		progStarts[key] = progStart
+		jobs[key] = Thread { record(key, name, title, url, end, expect) }.also { it.start() }
 		return START_NOT_STICKY
 	}
 
-	private fun record(key: String, name: String, title: String, url: String, end: Long, expect: Long, progStart: Long = 0) {
+	private fun record(key: String, name: String, title: String, url: String, end: Long, expect: Long) {
+		val progStart = progStarts.remove(key) ?: 0L
 		val label = listOf(name, title).filter { it.isNotBlank() }.joinToString(" - ")
 		val real = if (!url.startsWith(Channel.STALKER_SCHEME)) url else runCatching {
 			val app = App.of(this)
