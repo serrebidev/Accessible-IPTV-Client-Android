@@ -175,11 +175,13 @@ object FavouriteLists {
 	fun matchImported(entries: List<Entry>, channels: List<Channel>): List<Entry> {
 		val live = channels.filter { it.isLive }
 		val byKey = live.associateBy { GuideAssign.key(it) }
-		val byGuide = live.groupBy { guideKey(it) }
+		// An empty guide means "no guide reference": it is never a match key, or every
+		// guide-less entry would collapse onto the one guide-less local channel.
+		val byGuide = live.filter { guideKey(it).isNotEmpty() }.groupBy { guideKey(it) }
 		val byName = live.groupBy { safeName(it.name).lowercase() }
 		return entries.map { e ->
 			val ch = byKey[e.key]
-				?: byGuide[e.guide]?.singleOrNull()
+				?: if (e.guide.isEmpty()) null else byGuide[e.guide]?.singleOrNull()
 				?: byName[e.name.lowercase()]?.singleOrNull()
 			if (ch == null) e else Entry(GuideAssign.key(ch), safeName(ch.name), guideKey(ch))
 		}.distinctBy { it.key }
