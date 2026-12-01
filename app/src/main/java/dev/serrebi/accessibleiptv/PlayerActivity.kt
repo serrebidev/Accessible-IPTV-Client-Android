@@ -874,7 +874,7 @@ class PlayerActivity : AppCompatActivity() {
 						MediaRouteChooserDialog(this@PlayerActivity).apply { routeSelector = ctx.mergedSelector ?: MediaRouteSelector.EMPTY }.show()
 					} else startNetCast(devices[which - offset])
 				}
-				.setNegativeButton(R.string.cancel, null).show()
+				.setNegativeButton(android.R.string.cancel, null).show()
 		}
 	}
 
