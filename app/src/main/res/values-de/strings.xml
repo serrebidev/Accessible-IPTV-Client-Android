@@ -299,7 +299,6 @@
 	<string name="scope">Bereich</string>
 	<string name="search_results">Suchergebnisse</string>
 	<string name="search_results_count">%1$d Treffer</string>
-	<string name="no_matches">Keine Treffer</string>
 	<string name="matches_truncated">Die ersten 500 Treffer werden gezeigt. Schränke die Suche ein.</string>
 	<string name="new_matches">%1$d neue Sendungen passen zu deinen Suchen</string>
 	<string name="programme_on">%1$s, %2$s</string>

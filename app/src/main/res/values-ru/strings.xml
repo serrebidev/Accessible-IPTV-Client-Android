@@ -313,7 +313,6 @@
 	<string name="scope">Область</string>
 	<string name="search_results">Результаты поиска</string>
 	<string name="search_results_count">%1$d совпадений</string>
-	<string name="no_matches">Нет совпадений</string>
 	<string name="matches_truncated">Показаны первые 500 совпадений. Сузьте поиск.</string>
 	<string name="new_matches">%1$d новых программ подходят под ваши поиски</string>
 	<string name="programme_on">%1$s, %2$s</string>

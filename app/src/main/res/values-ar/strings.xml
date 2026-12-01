@@ -327,7 +327,6 @@
 	<string name="scope">النطاق</string>
 	<string name="search_results">نتائج البحث</string>
 	<string name="search_results_count">%1$d نتيجة</string>
-	<string name="no_matches">لا نتائج</string>
 	<string name="matches_truncated">تظهر أول 500 نتيجة. ضيّق البحث.</string>
 	<string name="new_matches">%1$d برنامجًا جديدًا يطابق عمليات بحثك</string>
 	<string name="programme_on">%1$s، %2$s</string>

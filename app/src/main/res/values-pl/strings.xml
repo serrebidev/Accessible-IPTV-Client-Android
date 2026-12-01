@@ -313,7 +313,6 @@
 	<string name="scope">Zakres</string>
 	<string name="search_results">Wyniki wyszukiwania</string>
 	<string name="search_results_count">%1$d wyników</string>
-	<string name="no_matches">Brak wyników</string>
 	<string name="matches_truncated">Widać pierwsze 500 wyników. Zawęź wyszukiwanie.</string>
 	<string name="new_matches">%1$d nowych programów pasuje do twoich wyszukiwań</string>
 	<string name="programme_on">%1$s, %2$s</string>

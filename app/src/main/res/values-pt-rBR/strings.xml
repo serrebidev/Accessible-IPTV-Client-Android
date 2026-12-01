@@ -306,7 +306,6 @@
 	<string name="scope">Escopo</string>
 	<string name="search_results">Resultados da busca</string>
 	<string name="search_results_count">%1$d resultados</string>
-	<string name="no_matches">Nenhum resultado</string>
 	<string name="matches_truncated">Mostrando os primeiros 500 resultados. Refine a busca.</string>
 	<string name="new_matches">%1$d novos programas correspondem às suas buscas</string>
 	<string name="programme_on">%1$s, %2$s</string>

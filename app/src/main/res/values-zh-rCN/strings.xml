@@ -292,7 +292,6 @@
 	<string name="scope">范围</string>
 	<string name="search_results">搜索结果</string>
 	<string name="search_results_count">%1$d个匹配</string>
-	<string name="no_matches">没有匹配</string>
 	<string name="matches_truncated">仅显示前500个匹配。请缩小搜索范围。</string>
 	<string name="new_matches">%1$d个新节目与您的搜索匹配</string>
 	<string name="programme_on">%1$s，%2$s</string>

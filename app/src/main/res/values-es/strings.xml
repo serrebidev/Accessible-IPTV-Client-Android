@@ -306,7 +306,6 @@
 	<string name="scope">Ámbito</string>
 	<string name="search_results">Resultados de búsqueda</string>
 	<string name="search_results_count">%1$d coincidencias</string>
-	<string name="no_matches">Sin coincidencias</string>
 	<string name="matches_truncated">Se muestran las primeras 500 coincidencias. Limita la búsqueda.</string>
 	<string name="new_matches">%1$d programas nuevos coinciden con tus búsquedas</string>
 	<string name="programme_on">%1$s, %2$s</string>

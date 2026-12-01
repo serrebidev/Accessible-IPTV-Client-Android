@@ -299,7 +299,6 @@
 	<string name="scope">Hatókör</string>
 	<string name="search_results">Keresési találatok</string>
 	<string name="search_results_count">%1$d találat</string>
-	<string name="no_matches">Nincs találat</string>
 	<string name="matches_truncated">Az első 500 találat látszik. Szűkítse a keresést.</string>
 	<string name="new_matches">%1$d új műsor felel meg a kereséseinek</string>
 	<string name="programme_on">%1$s, %2$s</string>

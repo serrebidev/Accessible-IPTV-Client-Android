@@ -299,7 +299,6 @@
 	<string name="scope">दायरा</string>
 	<string name="search_results">खोज परिणाम</string>
 	<string name="search_results_count">%1$d मिलान</string>
-	<string name="no_matches">कोई मिलान नहीं</string>
 	<string name="matches_truncated">पहले 500 मिलान दिख रहे हैं। खोज सीमित करें।</string>
 	<string name="new_matches">%1$d नए कार्यक्रम आपकी खोजों से मेल खाते हैं</string>
 	<string name="programme_on">%1$s, %2$s</string>

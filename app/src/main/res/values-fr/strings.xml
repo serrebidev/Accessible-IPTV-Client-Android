@@ -306,7 +306,6 @@
 	<string name="scope">Portée</string>
 	<string name="search_results">Résultats de recherche</string>
 	<string name="search_results_count">%1$d résultats</string>
-	<string name="no_matches">Aucun résultat</string>
 	<string name="matches_truncated">Les 500 premiers résultats sont affichés. Précisez la recherche.</string>
 	<string name="new_matches">%1$d nouveaux programmes correspondent à vos recherches</string>
 	<string name="programme_on">%1$s, %2$s</string>

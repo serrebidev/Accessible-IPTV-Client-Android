@@ -306,7 +306,6 @@
 	<string name="scope">Ambito</string>
 	<string name="search_results">Risultati della ricerca</string>
 	<string name="search_results_count">%1$d corrispondenze</string>
-	<string name="no_matches">Nessuna corrispondenza</string>
 	<string name="matches_truncated">Vengono mostrate le prime 500 corrispondenze. Restringi la ricerca.</string>
 	<string name="new_matches">%1$d nuovi programmi corrispondono alle tue ricerche</string>
 	<string name="programme_on">%1$s, %2$s</string>

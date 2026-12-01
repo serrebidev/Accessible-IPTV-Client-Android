@@ -292,7 +292,6 @@
 	<string name="scope">範囲</string>
 	<string name="search_results">検索結果</string>
 	<string name="search_results_count">%1$d件一致</string>
-	<string name="no_matches">一致なし</string>
 	<string name="matches_truncated">最初の500件を表示しています。検索を絞ってください。</string>
 	<string name="new_matches">新しい番組%1$d件が検索に一致しました</string>
 	<string name="programme_on">%1$s、%2$s</string>

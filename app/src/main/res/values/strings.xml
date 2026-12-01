@@ -324,7 +324,6 @@
 	<string name="scope">Scope</string>
 	<string name="search_results">Search results</string>
 	<string name="search_results_count">%1$d matches</string>
-	<string name="no_matches">No matches</string>
 	<string name="matches_truncated">Showing the first 500 matches. Narrow the search.</string>
 	<string name="new_matches">%1$d new programmes match your searches</string>
 	<string name="programme_on">%1$s, %2$s</string>
