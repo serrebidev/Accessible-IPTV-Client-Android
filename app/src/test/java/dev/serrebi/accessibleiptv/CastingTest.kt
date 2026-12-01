@@ -69,7 +69,7 @@ class CastingTest {
 		assertEquals(2, http.posts.size)
 		assertEquals("\"urn:schemas-upnp-org:service:AVTransport:1#SetAVTransportURI\"", http.posts[0].headers["SOAPACTION"])
 		assertTrue(http.posts[0].body.contains("<CurrentURI>http://provider.example/live.m3u8</CurrentURI>"))
-		assertTrue(http.posts[0].body.contains("News &amp; Weather")) // DIDL title escaped, then whole DIDL escaped again
+		assertTrue(http.posts[0].body.contains("News &amp;amp; Weather")) // DIDL title escaped, then whole DIDL escaped again
 		assertTrue(http.posts[0].body.contains("application/vnd.apple.mpegurl"))
 		assertTrue(http.posts[1].body.contains("<u:Play"))
 		Casting.pause(http, tv); Casting.stop(http, tv)
@@ -105,7 +105,8 @@ class CastingTest {
 		assertEquals("http://192.168.1.8:8080", Casting.kodiBase("192.168.1.8.", 8080))
 		Casting.play(http, kodi, "http://provider.example/live.ts", "Live")
 		assertTrue(http.posts[0].body.contains("\"method\":\"Player.Open\""))
-		assertTrue(http.posts[0].body.contains("http://provider.example/live.ts"))
+		// org.json escapes "/" in string values under Robolectric; unescape before comparing.
+		assertTrue(http.posts[0].body.replace("\\/", "/").contains("http://provider.example/live.ts"))
 		Casting.stop(http, kodi)
 		assertTrue(http.posts.any { it.body.contains("Player.GetActivePlayers") })
 		assertTrue(http.posts.any { it.body.contains("\"method\":\"Player.Stop\"") && it.body.contains("\"playerid\":0") })
