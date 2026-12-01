@@ -20,7 +20,7 @@ object PlaybackQueue {
 
 	fun parse(json: String): List<Entry> = runCatching {
 		val a = org.json.JSONArray(json)
-		(0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { o -> fromJson(o) } }.take(MAX_ENTRIES)
+		(0 until a.length()).mapNotNull { a.optJSONObject(it)?.let { o -> Entry.fromJson(o) } }.take(MAX_ENTRIES)
 	}.getOrDefault(emptyList())
 
 	fun toJson(entries: List<Entry>): String = org.json.JSONArray(entries.map { it.toJson() }).toString()
