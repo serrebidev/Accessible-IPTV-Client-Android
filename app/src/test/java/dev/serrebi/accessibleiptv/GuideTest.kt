@@ -90,6 +90,30 @@ class GuideTest {
 		assertEquals(2, import("/g.xml.gz"))
 	}
 
+	@Test fun nestedMetadataIsNotAGuide() {
+		// Python PR #52: records count only as direct children of <tv>,
+		// so a guide whose only channel is nested in metadata imports
+		// nothing — the nested channel never reaches the guide table.
+		server.text("/g.xml", "<tv><metadata><channel id=\"bbc1.uk\"><display-name>Wrong</display-name></channel></metadata></tv>")
+		assertEquals(0, import("/g.xml"))
+		assertEquals(emptyList<Pair<String, String>>(), epg.guideChannels())
+	}
+
+	@Test fun nestedMetadataLeavesDirectRecordsIntact() {
+		val good = xml(standard, ab)
+		val nestedProg = "<programme start=\"${t(now - h)}\" stop=\"${t(now + h)}\" channel=\"bbc1.uk\"><title>Wrong</title></programme>"
+		val nestedCh = "<channel id=\"bbc1.uk\"><display-name>Wrong</display-name></channel>"
+		val mixed = good
+			.replace("<tv>", "<tv><metadata>$nestedCh</metadata>")
+			.replace("</tv>", "<metadata>$nestedProg</metadata></tv>")
+		server.text("/g.xml", mixed)
+		assertEquals(2, import("/g.xml"))
+		val nn = epg.nowNext(bbc, now)
+		assertEquals("A", nn.now?.title)
+		assertEquals("B", nn.next?.title)
+		assertEquals(listOf("bbc1.uk" to "BBC One"), epg.guideChannels())
+	}
+
 	@Test fun aFailedImportKeepsTheOldGuide() {
 		server.text("/g.xml", xml(standard, ab))
 		import("/g.xml")

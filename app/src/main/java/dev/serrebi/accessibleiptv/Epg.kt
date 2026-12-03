@@ -138,8 +138,8 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 2) {
 	 * [progress] gets a programme count now and then.
 	 */
 	/** Advances [p]; true at </[tag]>. A file cut off mid-element throws instead of spinning at the end. */
-	private fun endOf(p: XmlPullParser, tag: String): Boolean = when (p.next()) {
-		XmlPullParser.END_TAG -> p.name == tag
+	private fun endOf(p: XmlPullParser, tag: String, depth: Int = 2): Boolean = when (p.next()) {
+		XmlPullParser.END_TAG -> p.name == tag && p.depth == depth
 		XmlPullParser.END_DOCUMENT -> throw java.io.IOException("Guide ended early")
 		else -> false
 	}
@@ -177,13 +177,16 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 2) {
 					if (p.nextTag() != XmlPullParser.START_TAG || p.name != "tv") throw java.io.IOException("Not an XMLTV guide")
 					var ev = p.eventType
 					while (ev != XmlPullParser.END_DOCUMENT) {
-						if (ev == XmlPullParser.START_TAG) when (p.name) {
+						// Only direct children of <tv> are records (Python PR #52):
+						// nested extension metadata reusing the record element
+						// names must not rename channels or invent programmes.
+						if (ev == XmlPullParser.START_TAG && p.depth == 2) when (p.name) {
 							"channel" -> {
 								val id = p.getAttributeValue(null, "id").orEmpty()
 								val names = ArrayList<String>()
 								val displays = ArrayList<String>()
 								while (!endOf(p, "channel")) {
-									if (p.eventType == XmlPullParser.START_TAG && p.name == "display-name") { val d = p.nextText(); displays += d; names += Xmltv.nameKey(d) }
+									if (p.eventType == XmlPullParser.START_TAG && p.depth == 3 && p.name == "display-name") { val d = p.nextText(); displays += d; names += Xmltv.nameKey(d) }
 								}
 								val match = id.lowercase() in wantIds || names.any { it in wantNames }
 								if (id.isNotEmpty() && match && id !in taken) {
@@ -203,7 +206,7 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 2) {
 									var title = ""
 									var desc = ""
 									while (!endOf(p, "programme")) {
-										if (p.eventType == XmlPullParser.START_TAG) when (p.name) {
+										if (p.eventType == XmlPullParser.START_TAG && p.depth == 3) when (p.name) {
 											"title" -> if (title.isEmpty()) title = p.nextText()
 											"desc" -> if (desc.isEmpty()) desc = p.nextText()
 										}
