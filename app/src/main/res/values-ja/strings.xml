@@ -169,6 +169,7 @@
 	<plurals name="source_count">
 		<item quantity="other">%d プレイリスト</item>
 	</plurals>
+	<string name="download_no_usable_file">使用可能なダウンロードファイルが作成されませんでした。\n%1$s</string>
 	<string name="download_ended_early">途中で終了: %1$s</string>
 	<string name="recording_now">録画中</string>
 	<string name="recording_until">%1$s まで録画中</string>

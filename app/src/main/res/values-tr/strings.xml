@@ -176,6 +176,7 @@
 		<item quantity="one">%d liste</item>
 		<item quantity="other">%d liste</item>
 	</plurals>
+	<string name="download_no_usable_file">Kullanılabilir bir indirme dosyası oluşturulamadı.\n%1$s</string>
 	<string name="download_ended_early">Erken bitti: %1$s</string>
 	<string name="recording_now">Şu an kaydediliyor</string>
 	<string name="recording_until">%1$s saatine kadar kaydediliyor</string>

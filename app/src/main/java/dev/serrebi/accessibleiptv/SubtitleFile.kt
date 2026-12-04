@@ -1,5 +1,8 @@
 package dev.serrebi.accessibleiptv
 
+import java.nio.ByteBuffer
+import java.nio.charset.CodingErrorAction
+
 /**
  * A loaded SRT or WebVTT file, shown and spoken by the player itself so the desktop's
  * Subtitle Timing can move it either way. Times are milliseconds from the media start.
@@ -32,6 +35,25 @@ class SubtitleFile(val cues: List<Cue>) {
 			var total = 0L
 			for (p in parts.dropLast(1)) total = total * 60 + p.toLong()
 			return (total * 60 + sec[0].toLong()) * 1000 + ms
+		}
+
+		/**
+		 * Bytes to text (Python PR #53, same approximation as the Rust port): valid UTF-8
+		 * short-circuits; otherwise a Hungarian UI plus a double-acute byte (0xD5/0xDB/
+		 * 0xF5/0xFB) decodes as windows-1250, and anything else falls back to lossy UTF-8.
+		 * Java carries windows-1250 natively, so no table is needed. [language] is the
+		 * two-letter UI language, e.g. "hu".
+		 */
+		fun decode(bytes: ByteArray, language: String): String {
+			val strict = Charsets.UTF_8.newDecoder()
+				.onMalformedInput(CodingErrorAction.REPORT)
+				.onUnmappableCharacter(CodingErrorAction.REPORT)
+			runCatching { strict.decode(ByteBuffer.wrap(bytes)).toString() }.getOrNull()?.let { return it }
+			val doubleAcute = setOf(0xD5, 0xDB, 0xF5, 0xFB)
+			if (language == "hu" && bytes.any { (it.toInt() and 0xFF) in doubleAcute }) {
+				return String(bytes, charset("windows-1250"))
+			}
+			return String(bytes, Charsets.UTF_8)
 		}
 
 		/** Parses SRT or WebVTT text; blocks without a timing line (headers, notes) are skipped. */

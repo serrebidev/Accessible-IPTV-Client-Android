@@ -183,6 +183,7 @@
 		<item quantity="many">%d listas</item>
 		<item quantity="other">%d listas</item>
 	</plurals>
+	<string name="download_no_usable_file">A transferência não produziu um ficheiro utilizável.\n%1$s</string>
 	<string name="download_ended_early">Terminou antes da hora: %1$s</string>
 	<string name="recording_now">Gravando agora</string>
 	<string name="recording_until">Gravando até %1$s</string>

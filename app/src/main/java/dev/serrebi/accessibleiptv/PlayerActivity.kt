@@ -599,7 +599,7 @@ class PlayerActivity : AppCompatActivity() {
 	private fun loadSubtitleFile(uri: Uri) {
 		lifecycleScope.launch {
 			val file = withContext(Dispatchers.IO) {
-				runCatching { contentResolver.openInputStream(uri)!!.use { SubtitleFile.parse(it.readBytes().decodeToString()) } }.getOrNull()
+				runCatching { contentResolver.openInputStream(uri)!!.use { SubtitleFile.parse(SubtitleFile.decode(it.readBytes(), java.util.Locale.getDefault().language)) } }.getOrNull()
 			}
 			if (file == null || file.cues.isEmpty()) return@launch say(getString(R.string.subtitle_file_failed), 1)
 			subtitleFile = file

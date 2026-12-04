@@ -35,6 +35,15 @@ class ParityHardTest {
 		assertEquals(listOf(SubtitleFile.Cue(2_000, 4_500, "Line")), vtt.cues)
 	}
 
+	@Test fun hungarianLegacySubtitlesDecodeWindows1250() {
+		// Python PR #53, same approximation as the Rust port: a Hungarian UI plus a
+		// double-acute byte decodes as windows-1250; valid UTF-8 is untouched.
+		val bytes = "Ő is eljött.".toByteArray(charset("windows-1250"))
+		assertEquals("Ő is eljött.", SubtitleFile.decode(bytes, "hu"))
+		assertEquals("Ő is eljött.", SubtitleFile.decode("Ő is eljött.".toByteArray(Charsets.UTF_8), "hu"))
+		assertTrue(SubtitleFile.decode(bytes, "en").contains('\uFFFD'))
+	}
+
 	@Test fun subtitleTimingMovesTextEitherWayAndIsClamped() {
 		val f = SubtitleFile(listOf(SubtitleFile.Cue(10_000, 12_000, "A")))
 		assertEquals("A", f.at(11_000, 0))

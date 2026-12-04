@@ -190,6 +190,7 @@
 		<item quantity="many">%d плейлистов</item>
 		<item quantity="other">%d плейлиста</item>
 	</plurals>
+	<string name="download_no_usable_file">При загрузке не удалось создать пригодный для использования файл.\n%1$s</string>
 	<string name="download_ended_early">Оборвалось раньше времени: %1$s</string>
 	<string name="recording_now">Идёт запись</string>
 	<string name="recording_until">Запись до %1$s</string>

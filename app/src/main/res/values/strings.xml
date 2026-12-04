@@ -200,6 +200,7 @@
 	</plurals>
 
 	<!-- 0.2.6: ported from the desktop client. -->
+	<string name="download_no_usable_file">No usable download file was created.\n%1$s</string>
 	<string name="download_ended_early">Ended early: %1$s</string>
 	<string name="recording_now">Recording now</string>
 	<string name="recording_until">Recording until %1$s</string>

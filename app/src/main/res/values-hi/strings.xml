@@ -176,6 +176,7 @@
 		<item quantity="one">%d प्लेलिस्ट</item>
 		<item quantity="other">%d प्लेलिस्ट</item>
 	</plurals>
+	<string name="download_no_usable_file">डाउनलोड से कोई उपयोग योग्य फ़ाइल नहीं बनी।\n%1$s</string>
 	<string name="download_ended_early">समय से पहले रुका: %1$s</string>
 	<string name="recording_now">अभी रिकॉर्ड हो रहा है</string>
 	<string name="recording_until">%1$s तक रिकॉर्ड हो रहा है</string>

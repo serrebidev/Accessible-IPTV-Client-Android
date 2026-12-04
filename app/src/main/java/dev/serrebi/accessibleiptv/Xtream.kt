@@ -189,11 +189,15 @@ object Xtream {
 		val u = JSONObject(body).optJSONObject("user_info") ?: return emptyList()
 		val out = ArrayList<Pair<String, String>>()
 		out += "Status" to u.optString("status")
+		// Python PR #53: a missing field says nothing about expiry — only an
+		// explicitly present one (null, empty or zero included) reads as no expiry.
 		val exp = u.optString("exp_date").toLongOrNull()
-		if (exp != null) {
+		if (!u.has("exp_date")) out += "Expires" to "Not reported by the server"
+		else if (exp == null || exp == 0L) out += "Expires" to "Never"
+		else {
 			val days = Math.floorDiv(exp * 1000 - System.currentTimeMillis(), 86_400_000L)
 			out += "Expires" to if (days < 0) "${Format.date(exp * 1000)}, expired" else "${Format.date(exp * 1000)}, $days days left"
-		} else out += "Expires" to "Never"
+		}
 		out += "Trial" to if (u.optString("is_trial") == "1") "Yes" else "No"
 		out += "Connections in use" to "${u.optString("active_cons")} of ${u.optString("max_connections")}"
 		u.optString("created_at").toLongOrNull()?.let { out += "Created" to Format.date(it * 1000) }
