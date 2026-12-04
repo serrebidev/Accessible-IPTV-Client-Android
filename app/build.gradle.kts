@@ -14,8 +14,8 @@ android {
 		applicationId = "dev.serrebi.accessibleiptv"
 		minSdk = libs.versions.android.minSdk.get().toInt()
 		targetSdk = libs.versions.android.targetSdk.get().toInt()
-		versionCode = 37
-		versionName = "0.2.35"
+		versionCode = 38
+		versionName = "0.2.36"
 	}
 
 	buildFeatures {
