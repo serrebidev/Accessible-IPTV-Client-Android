@@ -432,6 +432,14 @@ class RecordService : Service() {
 				}
 				early = Recorder.endedEarly(clock.durationMs, expect)
 				if (!early || done()) break
+				// Python PR #55: a retry captures into a fresh entry — the playable part of
+				// this attempt is published and kept, not truncated away by the next attempt
+				// reopening the same entry with "wt".
+				if (uri != null && written > 0) {
+					runCatching { contentResolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null) }
+					uri = contentResolver.insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values)
+					written = 0
+				}
 				try { Thread.sleep(3_000) } catch (_: InterruptedException) { break }
 			}
 		} catch (e: Exception) {
