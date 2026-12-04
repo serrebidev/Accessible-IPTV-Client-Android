@@ -209,6 +209,20 @@ class ParsingTest {
 		assertTrue(Catchup.withinWindow(ch("http://h/1.ts", emptyMap()), 0, start))
 	}
 
+	@Test fun catchupWindowHandlesUnusableNumbers() {
+		// Python test_m3u_archive_window_handles_unusable_numbers (PR #54): a 3-day-old
+		// programme against each window; now is 3 days after the programme start.
+		val now = start + 3 * 86_400_000L
+		fun w(attrs: Map<String, String>) = Catchup.withinWindow(ch("http://h/1.ts", attrs), start, now)
+		assertTrue(w(mapOf("catchup-days" to "inf")))
+		assertFalse(w(mapOf("catchup-days" to "inf", "timeshift" to "2")))
+		assertTrue(w(mapOf("catchup-days" to "1000000000")))
+		assertTrue(w(mapOf("catchup-days" to "4")))
+		assertFalse(w(mapOf("catchup-days" to "0")))
+		assertTrue(w(mapOf("timeshift" to "inf")))
+		assertTrue(w(emptyMap()))
+	}
+
 	@Test fun catchupDaysFromTimeshiftAndDecimals() {
 		assertEquals(3, ch("u", mapOf("timeshift" to "3")).catchupDays)
 		assertEquals(7, ch("u", mapOf("catchup-days" to "7.0")).catchupDays)

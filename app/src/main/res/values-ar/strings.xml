@@ -204,6 +204,7 @@
 		<item quantity="many">%d قائمة</item>
 		<item quantity="other">%d قائمة</item>
 	</plurals>
+	<string name="download_no_usable_file">لم يُنشأ ملف تنزيل قابل للاستخدام.\n%1$s</string>
 	<string name="download_ended_early">انتهى مبكرًا: %1$s</string>
 	<string name="recording_now">قيد التسجيل الآن</string>
 	<string name="recording_until">قيد التسجيل حتى %1$s</string>

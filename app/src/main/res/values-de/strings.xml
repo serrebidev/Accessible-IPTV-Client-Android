@@ -176,6 +176,7 @@
 		<item quantity="one">%d Liste</item>
 		<item quantity="other">%d Listen</item>
 	</plurals>
+	<string name="download_no_usable_file">Es wurde keine nutzbare Downloaddatei erstellt.\n%1$s</string>
 	<string name="download_ended_early">Zu früh beendet: %1$s</string>
 	<string name="recording_now">Nimmt gerade auf</string>
 	<string name="recording_until">Nimmt auf bis %1$s</string>

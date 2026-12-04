@@ -176,6 +176,7 @@
 		<item quantity="one">%d lista</item>
 		<item quantity="other">%d lista</item>
 	</plurals>
+	<string name="download_no_usable_file">A letöltés során nem jött létre használható fájl.\n%1$s</string>
 	<string name="download_ended_early">Idő előtt véget ért: %1$s</string>
 	<string name="recording_now">Rögzítés folyamatban</string>
 	<string name="recording_until">Rögzítés eddig: %1$s</string>

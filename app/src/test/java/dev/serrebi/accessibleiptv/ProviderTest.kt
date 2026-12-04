@@ -203,6 +203,11 @@ class ProviderTest {
 		assertTrue(info["Expires"]!!.endsWith("expired"))
 		assertEquals("0 of 1", info["Connections in use"])
 		assertEquals("Never", Xtream.parseAccount("""{"user_info":{"exp_date":null}}""").toMap()["Expires"])
+		assertEquals("Never", Xtream.parseAccount("""{"user_info":{"exp_date":""}}""").toMap()["Expires"])
+		assertEquals("Never", Xtream.parseAccount("""{"user_info":{"exp_date":"0"}}""").toMap()["Expires"])
+		assertEquals("Never", Xtream.parseAccount("""{"user_info":{"exp_date":0}}""").toMap()["Expires"])
+		// Python PR #53: an omitted field says nothing about expiry.
+		assertEquals("Not reported by the server", Xtream.parseAccount("""{"user_info":{"status":"Active"}}""").toMap()["Expires"])
 		assertEquals(emptyList<Pair<String, String>>(), Xtream.parseAccount("""{"user_info":"bad"}"""))
 	}
 

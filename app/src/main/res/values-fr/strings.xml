@@ -183,6 +183,7 @@
 		<item quantity="many">%d listes</item>
 		<item quantity="other">%d listes</item>
 	</plurals>
+	<string name="download_no_usable_file">Le téléchargement n’a produit aucun fichier utilisable.\n%1$s</string>
 	<string name="download_ended_early">Terminé trop tôt : %1$s</string>
 	<string name="recording_now">Enregistrement en cours</string>
 	<string name="recording_until">Enregistrement jusqu’à %1$s</string>

@@ -190,6 +190,7 @@
 		<item quantity="many">%d list</item>
 		<item quantity="other">%d listy</item>
 	</plurals>
+	<string name="download_no_usable_file">W wyniku pobierania nie powstał plik nadający się do użycia.\n%1$s</string>
 	<string name="download_ended_early">Przerwane za wcześnie: %1$s</string>
 	<string name="recording_now">Trwa nagrywanie</string>
 	<string name="recording_until">Nagrywanie do %1$s</string>

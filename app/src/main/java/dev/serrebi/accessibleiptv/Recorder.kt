@@ -459,7 +459,9 @@ class RecordService : Service() {
 				val startedAt = if (progStart > 0) progStart else System.currentTimeMillis()
 				Recorder.noteRecorded(this, key, title, startedAt, if (end > startedAt) end else startedAt + 1)
 			}
-			val msg = when { failed || !ok -> R.string.recording_failed; early -> R.string.download_ended_early; else -> R.string.recording_saved }
+			// Python PR #54: a clean download that left no usable file is its own failure,
+			// not a save — the empty file was already deleted above.
+			val msg = when { failed || !ok -> R.string.recording_failed; early -> R.string.download_ended_early; download && written == 0L -> R.string.download_no_usable_file; else -> R.string.recording_saved }
 			runCatching { getSystemService(NotificationManager::class.java).notify(
 				key.hashCode(),
 				NotificationCompat.Builder(this, Recorder.NOTIF_CHANNEL).setSmallIcon(android.R.drawable.stat_sys_download_done)

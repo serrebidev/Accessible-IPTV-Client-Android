@@ -17,10 +17,29 @@ object Catchup {
 	private val xtreamLive = Regex("""^/(?:live/)?([^/]+)/([^/]+)/(\d+)(?:\.[A-Za-z0-9]+)?$""")
 	private val tokenFmt = DateTimeFormatter.ofPattern("yyyy-MM-dd:HH-mm")
 
-	/** True when [startMs] is inside the channel's archive window (no window = allowed). */
+	/** The largest archive window Python's `timedelta.max.days` allows. */
+	const val MAX_ARCHIVE_DAYS = 999_999_999L
+
+	/**
+	 * Port of `_archive_window_days` (Python PR #54): a plain number of days, or null when
+	 * the value is unusable — absent, non-numeric, non-finite (`inf`/`nan`), or too large
+	 * for the integer range. Negative counts clamp to 0 (outside for any past programme).
+	 */
+	fun archiveWindowDays(value: String?): Long? {
+		val parsed = value?.trim()?.toDoubleOrNull() ?: return null
+		if (!parsed.isFinite()) return null
+		if (parsed < -9_223_372_036_854_775_808.0 || parsed >= 9_223_372_036_854_775_808.0) return null
+		return parsed.toLong().coerceIn(0, MAX_ARCHIVE_DAYS)
+	}
+
+	/**
+	 * True when [startMs] is inside the channel's archive window (no window = allowed).
+	 * `catchup-days` wins over `timeshift`; either one present but unusable means no
+	 * limit, while a present "0" means no archive at all (Python PR #54).
+	 */
 	fun withinWindow(ch: Channel, startMs: Long, nowMs: Long = System.currentTimeMillis()): Boolean {
-		val days = ch.catchupDays
-		return days <= 0 || startMs >= nowMs - days * 86_400_000L
+		val days = archiveWindowDays(ch.attrs["catchup-days"]) ?: archiveWindowDays(ch.attrs["timeshift"]) ?: return true
+		return startMs >= nowMs - days * 86_400_000L
 	}
 
 	/** The archive URL for a past programme, or null when the channel cannot provide one. */
