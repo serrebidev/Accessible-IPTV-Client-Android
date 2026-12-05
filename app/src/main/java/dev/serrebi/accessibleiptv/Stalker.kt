@@ -57,15 +57,17 @@ class Stalker(private val src: Source) {
 		val out = ArrayList<Channel>()
 		for (i in 0 until data.length()) {
 			val r = data.getJSONObject(i)
-			val name = r.optString("name")
-			val cmd = r.optString("cmd")
+			// Python PR #56: the name is trimmed, and the play command must be a
+			// non-blank STRING — a numeric or object cmd names nothing playable.
+			val name = r.optString("name").trim().ifEmpty { r.optString("tv_genre_title").trim() }
+			val cmd = (r.opt("cmd") as? String)?.trim().orEmpty()
 			if (name.isEmpty() || cmd.isEmpty()) continue
 			val archive = r.optString("allow_timeshift") == "1" || r.optString("archive") == "1"
 			out += Channel(
 				sourceId = src.id,
 				id = r.optString("id").ifEmpty { out.size.toString() },
 				name = name,
-				group = genres[r.optString("tv_genre_id")] ?: r.optString("tv_genre_title").ifEmpty { "Stalker" },
+				group = genres[r.optString("tv_genre_id")] ?: r.optString("tv_genre_title").ifEmpty { r.optString("tv_genre_id") }.ifEmpty { "Stalker" },
 				url = Channel.STALKER_SCHEME + cmd,
 				tvgId = r.optString("xmltv_id").ifEmpty { r.optString("epg_id") },
 				logo = r.optString("logo"),

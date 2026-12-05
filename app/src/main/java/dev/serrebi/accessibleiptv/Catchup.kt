@@ -42,11 +42,25 @@ object Catchup {
 		return startMs >= nowMs - days * 86_400_000L
 	}
 
+	/**
+	 * The window shifted by the archive offset (Python PR #56): the offset applies to
+	 * BOTH endpoints or not at all — a non-finite offset, one whose millisecond shift
+	 * leaves the Long range, or a shift that would overflow either endpoint keeps the
+	 * entire original window instead of producing a wild URL.
+	 */
+	fun shiftedWindow(startMs: Long, endMs: Long, offsetHours: Double): Pair<Long, Long> {
+		if (!offsetHours.isFinite()) return startMs to endMs
+		val offsetDouble = offsetHours * 3_600_000.0
+		if (offsetDouble >= 9.223372036854776e18 || offsetDouble <= -9.223372036854776e18) return startMs to endMs
+		val offsetMs = offsetDouble.toLong()
+		val start = runCatching { Math.subtractExact(startMs, offsetMs) }.getOrNull() ?: return startMs to endMs
+		val end = runCatching { Math.subtractExact(endMs, offsetMs) }.getOrNull() ?: return startMs to endMs
+		return start to end
+	}
+
 	/** The archive URL for a past programme, or null when the channel cannot provide one. */
 	fun url(ch: Channel, startMs: Long, endMs: Long, zone: ZoneId = ZoneId.systemDefault(), nowMs: Long = System.currentTimeMillis()): String? {
-		val offsetMs = ((ch.attrs["catchup-offset"]?.toDoubleOrNull() ?: 0.0) * 3_600_000).toLong()
-		val start = startMs - offsetMs
-		val end = endMs - offsetMs
+		val (start, end) = shiftedWindow(startMs, endMs, ch.attrs["catchup-offset"]?.toDoubleOrNull() ?: 0.0)
 		val durationMin = maxOf(1L, (endMs - startMs) / 60_000)
 		val source = ch.attrs["catchup-source"].orEmpty().trim()
 		val (base, headerTail) = ch.url.indexOf('|').let { if (it < 0) ch.url to "" else ch.url.substring(0, it) to ch.url.substring(it) }
