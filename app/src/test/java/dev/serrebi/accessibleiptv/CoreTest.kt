@@ -58,6 +58,21 @@ class CoreTest {
 
 	@Test fun noCatchupGivesNull() = assertNull(Catchup.url(ch("http://h/1.ts", emptyMap()), 0, 60_000))
 
+	@Test fun invalidArchiveOffsetPreservesTheUnadjustedWindow() {
+		// Python PR #56 (test_invalid_archive_offset_preserves_the_unadjusted_window):
+		// a usable offset shifts both endpoints; an unusable one shifts neither.
+		val start = 1_760_000_400_000L
+		val end = start + 30 * 60_000
+		assertEquals(start - 3_600_000L to end - 3_600_000L, Catchup.shiftedWindow(start, end, 1.0))
+		assertEquals(start to end, Catchup.shiftedWindow(start, end, Double.POSITIVE_INFINITY))
+		assertEquals(start to end, Catchup.shiftedWindow(start, end, Double.NaN))
+		assertEquals(start to end, Catchup.shiftedWindow(start, end, 1e15))
+		assertEquals(start to end, Catchup.shiftedWindow(start, end, -1e15))
+		// And the URL built with a wild offset is the unshifted one.
+		val url = Catchup.url(ch("http://h:80/live/u/p/42.ts", mapOf("catchup" to "xc", "catchup-offset" to "1e15")), start, end, ZoneOffset.UTC)
+		assertEquals("http://h:80/timeshift/u/p/30/2025-10-09:09-00/42.ts", url)
+	}
+
 	@Test fun audioDescriptionMatching() {
 		assertTrue(AudioTracks.matches("eng AD", "ad"))
 		assertFalse(AudioTracks.matches("Radio", "ad"))
