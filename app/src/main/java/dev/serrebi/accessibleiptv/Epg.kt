@@ -168,9 +168,11 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 2) {
 		try {
 			val insProg = db.compileStatement("INSERT INTO prog_new (ch, start, stop, title, descr) VALUES (?,?,?,?,?)")
 			val insCh = db.compileStatement("INSERT OR IGNORE INTO gch_new (id, namekey, display) VALUES (?,?,?)")
+			var failures = 0
 			for (url in urls) {
 				val kept = HashSet<String>()
-				Net.open(url).use { input ->
+				val before = android.database.DatabaseUtils.longForQuery(db, "SELECT IFNULL(MAX(rowid), 0) FROM gch_new", null)
+				try { Net.open(url).use { input ->
 					val p = Xml.newPullParser()
 					p.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
 					p.setInput(input, null)
@@ -225,8 +227,20 @@ class Epg(context: Context) : SQLiteOpenHelper(context, "epg.db", null, 2) {
 						}
 						ev = p.next()
 					}
+				} } catch (e: Exception) {
+					// One dead address must not keep the other guides out. Only when all fail does the import.
+					if (++failures == urls.size) throw e
+					android.util.Log.w("AiptvEpg", "A guide could not be read: ${e.javaClass.simpleName}")
+					db.execSQL("DELETE FROM prog_new WHERE ch IN (SELECT id FROM gch_new WHERE rowid > $before)")
+					db.execSQL("DELETE FROM gch_new WHERE rowid > $before")
+					continue
 				}
 				taken += kept
+			}
+			// The guide that failed keeps what it had until it can be read again.
+			if (failures > 0) {
+				db.execSQL("INSERT INTO prog_new SELECT ch, start, stop, title, descr FROM prog WHERE stop > $fromMs AND ch NOT IN (SELECT id FROM gch_new)")
+				db.execSQL("INSERT OR IGNORE INTO gch_new SELECT id, namekey, display FROM gch")
 			}
 			db.setTransactionSuccessful()
 		} catch (e: Exception) {

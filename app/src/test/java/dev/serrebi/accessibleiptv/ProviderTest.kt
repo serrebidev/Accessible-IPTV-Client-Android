@@ -254,6 +254,23 @@ class ProviderTest {
 		assertTrue(server.headers.all { "mac=00:1A:79:00:00:01" in it["cookie"].orEmpty() })
 	}
 
+	@Test fun stalkerTokenRefusedByThePortalIsAskedForAgain() {
+		var handshakes = 0
+		var refuse = true
+		server.on("/portal.php") { ex ->
+			when {
+				"action=handshake" in ex.requestURI.query -> { handshakes++; ex.reply(200, """{"js":{"token":"T$handshakes"}}""") }
+				refuse -> ex.reply(401, "expired")
+				else -> ex.reply(200, """{"js":{"cmd":"ffmpeg http://s/1"}}""")
+			}
+		}
+		val s = Stalker(stalker())
+		try { s.link("x"); fail() } catch (e: IOException) { assertEquals("Portal answered 401", e.message) }
+		refuse = false
+		assertEquals("http://s/1", s.link("x"))
+		assertEquals(2, handshakes)
+	}
+
 	@Test fun stalkerHandshakeWithoutTokenFails() {
 		server.text("/portal.php", """{"js":{}}""")
 		try { Stalker(stalker()).channels(); fail() } catch (e: IOException) { assertEquals("Portal handshake failed", e.message) }

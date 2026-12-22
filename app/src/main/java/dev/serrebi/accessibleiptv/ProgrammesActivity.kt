@@ -282,6 +282,8 @@ class ProgrammesActivity : ListScreen() {
 					Recorder.active.values.map { it.channelKey }.toSet(),
 					Recorder.recorded(this@ProgrammesActivity),
 					now,
+					app.prefs.prePadMinutes * 60_000L,
+					app.prefs.postPadMinutes * 60_000L,
 				)
 			}
 			var done = 0

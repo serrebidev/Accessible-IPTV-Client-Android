@@ -73,8 +73,11 @@ object RecurringRules {
 		recordingChannels: Set<String>,
 		recorded: List<RecordedEntry>,
 		now: Long,
+		prePadMs: Long = 0,
+		postPadMs: Long = 0,
 	): List<Programme> = airings.filter { p ->
-		scheduled.none { it.channelKey == p.channelKey && it.start < p.stop && it.end > p.start } &&
+		// Without its padding: a schedule's extra minutes must not hide the episode right after it.
+		scheduled.none { it.channelKey == p.channelKey && it.start + prePadMs < p.stop && it.end - postPadMs > p.start } &&
 			!(p.channelKey in recordingChannels && p.start <= now && p.stop > now) &&
 			recorded.none { it.channelKey == p.channelKey && it.title.trim().equals(p.title.trim(), ignoreCase = true) && it.start < p.stop && it.end > p.start }
 	}

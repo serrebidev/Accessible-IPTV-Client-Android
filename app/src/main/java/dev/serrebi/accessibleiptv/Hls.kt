@@ -10,6 +10,9 @@ import java.io.OutputStream
  * ponytail: no EXT-X-BYTERANGE support; IPTV providers serve whole segments.
  */
 object Hls {
+	/** Failed requests in a row before a download gives up; the live copy loop allows as many. */
+	private const val MAX_MISSES = 10
+
 	/** Copies [url] into [out]: the playlist, then every segment in order, each fetched once. */
 	fun download(
 		open: (String) -> InputStream,
@@ -23,8 +26,19 @@ object Hls {
 		var variant = false
 		var next = 0L
 		var init = false
+		var misses = 0
+		// A dropped request is asked again: one network blip must not end an evening's recording.
+		fun fetch(uri: String): ByteArray? = try {
+			open(uri).use { it.readBytes() }
+		} catch (e: java.io.IOException) {
+			if (!done()) {
+				if (++misses >= MAX_MISSES) throw e
+				sleep(2_000)
+			}
+			null
+		}
 		while (!done()) {
-			val body = text(open(media))
+			val body = fetch(media)?.toString(Charsets.UTF_8) ?: continue
 			if (!variant && isMaster(body)) {
 				// A master playlist names its renditions; the first one carries the segments.
 				media = firstVariant(body, media) ?: return wrote
@@ -33,19 +47,29 @@ object Hls {
 			}
 			if (!init) {
 				// A fragmented MP4 stream needs its initialisation segment before its media.
-				mapUri(body, media)?.let { wrote = copy(open(it), out) > 0 || wrote }
+				val map = mapUri(body, media)
+				if (map != null) {
+					val bytes = fetch(map) ?: continue
+					out.write(bytes)
+					wrote = wrote || bytes.isNotEmpty()
+				}
 				init = true
 			}
 			val segments = segments(body, media)
 			val sequence = mediaSequence(body)
+			// The server restarted its numbering: everything it lists now is new.
+			if (next - (sequence + segments.size) > segments.size) next = sequence
 			var added = false
 			for (i in (next - sequence).coerceAtLeast(0).toInt() until segments.size) {
 				if (done()) break
-				wrote = copy(open(segments[i]), out) > 0 || wrote
+				val bytes = fetch(segments[i]) ?: break
+				out.write(bytes)
+				wrote = wrote || bytes.isNotEmpty()
 				next = sequence + i + 1
+				misses = 0 // only a segment is progress: a playlist can answer while its media is gone
 				added = true
 			}
-			if (hasEndList(body)) break
+			if (hasEndList(body) && next >= sequence + segments.size) break
 			// A live playlist: wait for it to have something new before asking again.
 			if (!added) sleep(reloadMs(body))
 		}
@@ -94,8 +118,4 @@ object Hls {
 	private fun resolve(base: String, uri: String) =
 		if (uri.startsWith("http://", true) || uri.startsWith("https://", true)) uri
 		else runCatching { java.net.URI(base).resolve(uri).toString() }.getOrDefault(uri)
-
-	private fun text(input: InputStream) = input.use { it.readBytes().toString(Charsets.UTF_8) }
-
-	private fun copy(input: InputStream, out: OutputStream): Long = input.use { it.copyTo(out) }
 }

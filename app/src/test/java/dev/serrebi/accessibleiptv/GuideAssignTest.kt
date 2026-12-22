@@ -80,4 +80,12 @@ class GuideAssignTest {
 		epg.import(listOf(server.url + "/g.xml"), listOf(bbc), now - 24 * h, now + 48 * h) {}
 		assertNull(epg.nowNext(bbc, now).now)
 	}
+
+	@Test fun oneDeadGuideAddressDoesNotKeepTheOthersOut() {
+		val good = listOf(server.url + "/g.xml")
+		val channels = listOf(bbc, ch("ITV", "itv.uk"))
+		val alone = epg.import(good, channels, now - 24 * h, now + 48 * h) {}
+		assertEquals(alone, epg.import(listOf(server.url + "/missing.php") + good, channels, now - 24 * h, now + 48 * h) {})
+		org.junit.Assert.assertThrows(java.io.IOException::class.java) { epg.import(listOf(server.url + "/missing.php"), channels, now - 24 * h, now + 48 * h) {} }
+	}
 }

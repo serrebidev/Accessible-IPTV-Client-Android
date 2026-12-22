@@ -212,8 +212,10 @@ object Recorder {
 	 */
 	fun schedule(c: Context, ch: Channel, title: String, start: Long, end: Long): Boolean {
 		val prefs = App.of(c).prefs
+		// A series schedules several in one millisecond: a shared id would overwrite the first one's alarm.
+		val used = scheduled(c).mapTo(HashSet()) { it.id }
 		val s = Scheduled(
-			(System.currentTimeMillis() % Int.MAX_VALUE).toInt(), ch.key, ch.name, title,
+			generateSequence((System.currentTimeMillis() % Int.MAX_VALUE).toInt()) { it + 1 }.first { it !in used }, ch.key, ch.name, title,
 			start - prefs.prePadMinutes * 60_000L, end + prefs.postPadMinutes * 60_000L,
 		)
 		// The same programme scheduled twice must not be recorded twice.
@@ -229,6 +231,17 @@ object Recorder {
 		arm(c, s)
 		askNotifications(c)
 		return true
+	}
+
+	/**
+	 * When a running scheduled recording gives way to the next one: only its padding may be cut,
+	 * never the programme itself. Null when the two programmes really overlap, or the running
+	 * one has no end time.
+	 */
+	fun handoverAt(runningEnd: Long, nextStart: Long, prePadMs: Long, postPadMs: Long): Long? {
+		if (runningEnd == 0L) return null
+		val programmeEnd = runningEnd - postPadMs
+		return if (programmeEnd > nextStart + prePadMs) null else maxOf(programmeEnd, nextStart)
 	}
 
 	private fun arm(c: Context, s: Scheduled) {
@@ -287,11 +300,13 @@ object Recorder {
 			val s = scheduled(c).firstOrNull { it.id == intent.getIntExtra("id", -1) } ?: return
 			val app = App.of(c)
 			// A cold process has to read the channel cache first; that is too slow for onReceive.
+			// Whatever its age: downloading playlists here outlasts the few seconds in which
+			// Android lets an alarm start a recording.
 			val pending = goAsync()
 			Thread {
 				try {
 					val ch = app.channel(s.channelKey) ?: run {
-						kotlinx.coroutines.runBlocking { app.load(App.LIVE, false) }
+						kotlinx.coroutines.runBlocking { app.load(App.LIVE, false, maxAgeMs = Long.MAX_VALUE) }
 						app.channel(s.channelKey)
 					}
 					if (ch != null) {
@@ -314,6 +329,10 @@ object Recorder {
 class RecordService : Service() {
 	private val progStarts = ConcurrentHashMap<String, Long>()
 	private val jobs = ConcurrentHashMap<String, Thread>()
+	/** When each running recording ends; the next programme's start can bring it forward. */
+	private val ends = ConcurrentHashMap<String, Long>()
+	/** Scheduled recordings waiting for the one before them to hand the stream over. */
+	private val waiting = ArrayDeque<Intent>()
 	private val cancelled: MutableSet<String> = ConcurrentHashMap.newKeySet()
 	@Volatile private var stopping = false
 	private var wake: android.os.PowerManager.WakeLock? = null
@@ -329,6 +348,7 @@ class RecordService : Service() {
 	override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 		if (intent?.action == ACTION_STOP) {
 			stopping = true
+			synchronized(waiting) { waiting.clear() }
 			jobs.values.forEach { it.interrupt() }
 			stopSelf()
 			return START_NOT_STICKY
@@ -345,7 +365,45 @@ class RecordService : Service() {
 			// specialUse, not dataSync: Android 15 stops dataSync after 6 hours a day, which ends an evening of recordings.
 			if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0,
 		)
-		if (jobs.containsKey(key)) return START_NOT_STICKY
+		if (!waits(key, intent)) begin(key, intent)
+		return START_NOT_STICKY
+	}
+
+	/**
+	 * True when [intent] must not start now: its channel is already recording, or the scheduled
+	 * recording before it still holds the one stream for its padding and hands over first.
+	 */
+	private fun waits(key: String, intent: Intent): Boolean = synchronized(waiting) {
+		val start = intent.getLongExtra("progStart", 0)
+		val end = intent.getLongExtra("end", 0)
+		val running = if (jobs.containsKey(key)) key else jobs.keys.firstOrNull { !it.startsWith("dl:") } ?: return false
+		val prefs = App.of(this).prefs
+		val cut = if (start == 0L) null else Recorder.handoverAt(ends[running] ?: 0L, start, prefs.prePadMinutes * 60_000L, prefs.postPadMinutes * 60_000L)
+		if (cut != null) {
+			endAt(running, cut)
+			waiting += intent
+			return true
+		}
+		if (running != key) return false
+		// The programmes overlap on one channel: the recording already running covers both.
+		val runningEnd = ends[key] ?: 0L
+		if (runningEnd != 0L && end > runningEnd) endAt(key, end)
+		true
+	}
+
+	private fun endAt(key: String, end: Long) {
+		ends[key] = end
+		Recorder.active.computeIfPresent(key) { _, a -> a.copy(end = end) }
+	}
+
+	/** A recording is over: starts the one waiting for the stream, or ends the service. */
+	private fun next() {
+		val intent = synchronized(waiting) { waiting.removeFirstOrNull() }
+		if (intent != null && !stopping) begin(intent.getStringExtra("key").orEmpty(), intent) else if (jobs.isEmpty()) stopSelf()
+	}
+
+	private fun begin(key: String, intent: Intent) {
+		val name = intent.getStringExtra("name").orEmpty()
 		// A foreground service keeps the process alive, not the CPU: without a wake lock the
 		// copy loop starves once the screen is off. 12 h cap; onDestroy always releases.
 		if (wake == null) {
@@ -362,8 +420,8 @@ class RecordService : Service() {
 		val label = listOf(name, title).filter { it.isNotBlank() }.joinToString(" - ")
 		Recorder.active[key] = Recorder.Active(key, label, if (key.startsWith("dl:")) "" else key, System.currentTimeMillis(), end)
 		progStarts[key] = progStart
+		ends[key] = end
 		jobs[key] = Thread { record(key, name, title, url, end, expect) }.also { it.start() }
-		return START_NOT_STICKY
 	}
 
 	private fun record(key: String, name: String, title: String, url: String, end: Long, expect: Long) {
@@ -378,7 +436,7 @@ class RecordService : Service() {
 			Recorder.failed(this, label)
 			jobs.remove(key)
 			Recorder.active.remove(key)
-			if (jobs.isEmpty()) stopSelf()
+			next()
 			return
 		}
 		val (plain, headers) = M3uParser.splitHeaders(real)
@@ -393,7 +451,7 @@ class RecordService : Service() {
 			Recorder.failed(this, label)
 			jobs.remove(key)
 			Recorder.active.remove(key)
-			if (jobs.isEmpty()) stopSelf()
+			next()
 			return
 		}
 		val fileName = "${label.replace(Regex("[\\\\/:*?\"<>|]"), "_")} ${Format.dateTime(System.currentTimeMillis()).replace(Regex("[\\\\/:]"), "-")}.ts"
@@ -408,7 +466,7 @@ class RecordService : Service() {
 		var early = false
 		var failed = false
 		var written = 0L
-		val done = { stopping || key in cancelled || Thread.currentThread().isInterrupted || (end != 0L && System.currentTimeMillis() >= end) }
+		val done = { stopping || key in cancelled || Thread.currentThread().isInterrupted || (ends[key] ?: end).let { it != 0L && System.currentTimeMillis() >= it } }
 		try {
 			uri = contentResolver.insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values)
 			// A catch-up download that ends early is fetched again from the start, up to three times.
@@ -442,8 +500,11 @@ class RecordService : Service() {
 				}
 				try { Thread.sleep(3_000) } catch (_: InterruptedException) { break }
 			}
+		} catch (_: InterruptedException) {
+			// Stop pressed while waiting for the next piece: a finished recording, not a failed one.
+			ok = written > 0
 		} catch (e: Exception) {
-			// Storage failed or stop pressed: keep what was written.
+			// Storage failed: keep what was written.
 			failed = true
 			android.util.Log.e("AiptvRecorder", "Recording failed", e)
 		} finally {
@@ -475,7 +536,7 @@ class RecordService : Service() {
 				NotificationCompat.Builder(this, Recorder.NOTIF_CHANNEL).setSmallIcon(android.R.drawable.stat_sys_download_done)
 					.setContentTitle(getString(msg, label)).build(),
 			) }.onFailure { android.util.Log.e("AiptvRecorder", "Could not notify recording result", it) }
-			if (jobs.isEmpty()) stopSelf()
+			next()
 		}
 	}
 

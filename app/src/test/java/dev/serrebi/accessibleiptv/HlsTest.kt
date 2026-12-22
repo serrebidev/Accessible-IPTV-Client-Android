@@ -109,4 +109,47 @@ class HlsTest {
 		assertTrue(wrote)
 		assertEquals("AAA", out.toString())
 	}
+
+	@Test fun aDroppedRequestIsAskedAgainWithoutLosingOrRepeatingASegment() {
+		val files = mapOf("http://h/index.m3u8" to "#EXTM3U\n#EXTINF:4,\na.ts\n#EXTINF:4,\nb.ts\n#EXT-X-ENDLIST\n", "http://h/a.ts" to "AAA", "http://h/b.ts" to "BBB")
+		val failOnce = mutableSetOf("http://h/index.m3u8", "http://h/b.ts")
+		val out = ByteArrayOutputStream()
+		val wrote = Hls.download(
+			open = { url -> if (failOnce.remove(url)) throw java.io.IOException("dropped"); ByteArrayInputStream(files.getValue(url).toByteArray()) },
+			url = "http://h/index.m3u8", out = out, done = { false }, sleep = {},
+		)
+		assertTrue(wrote)
+		assertEquals("AAABBB", out.toString())
+	}
+
+	@Test fun aDeadPlaylistStillEndsTheDownload() {
+		var asked = 0
+		assertThrows(java.io.IOException::class.java) {
+			Hls.download(open = { asked++; throw java.io.IOException("gone") }, url = "http://h/index.m3u8", out = ByteArrayOutputStream(), done = { false }, sleep = {})
+		}
+		assertEquals(10, asked)
+	}
+
+	@Test fun aSegmentThatNeverComesEndsTheDownload() {
+		assertThrows(java.io.IOException::class.java) {
+			Hls.download(
+				open = { url -> if (url.endsWith("m3u8")) ByteArrayInputStream("#EXTM3U\n#EXTINF:4,\ngone.ts\n#EXT-X-ENDLIST\n".toByteArray()) else throw java.io.IOException("404") },
+				url = "http://h/index.m3u8", out = ByteArrayOutputStream(), done = { false }, sleep = {},
+			)
+		}
+	}
+
+	@Test fun aServerThatRestartsItsNumberingIsFollowed() {
+		val media = listOf(
+			"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:900\n#EXTINF:4,\nold.ts\n",
+			"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:4,\nnew.ts\n#EXT-X-ENDLIST\n",
+		)
+		var asked = 0
+		val out = ByteArrayOutputStream()
+		Hls.download(
+			open = { url -> ByteArrayInputStream((if (url.endsWith("m3u8")) media[minOf(asked++, 1)] else url.substringAfterLast('/')).toByteArray()) },
+			url = "http://h/index.m3u8", out = out, done = { asked > 5 }, sleep = {},
+		)
+		assertEquals("old.tsnew.ts", out.toString())
+	}
 }

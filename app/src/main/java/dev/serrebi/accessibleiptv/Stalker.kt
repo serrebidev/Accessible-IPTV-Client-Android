@@ -25,6 +25,8 @@ class Stalker(private val src: Source) {
 		c.setRequestProperty("Cookie", "stb_lang=en; timezone=UTC; mac=${src.mac}")
 		if (withToken && token.isNotEmpty()) c.setRequestProperty("Authorization", "Bearer $token")
 		try {
+			// The portal dropped the token: keeping it would fail every call until it expires.
+			if (c.responseCode == 401 || c.responseCode == 403) token = ""
 			if (c.responseCode !in 200..299) throw IOException("Portal answered ${c.responseCode}")
 			return JSONObject(c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) })
 		} finally {

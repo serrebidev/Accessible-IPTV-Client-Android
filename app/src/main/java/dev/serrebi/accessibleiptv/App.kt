@@ -65,13 +65,13 @@ class App : Application() {
 	private fun cacheFile(src: Source, section: String) = File(filesDir, "channels_${src.id}_$section.json")
 
 	/** Loads one section from cache, downloading sources with no cache, or all when [force]. */
-	suspend fun load(section: String, force: Boolean): List<String> = withContext(Dispatchers.IO) {
+	suspend fun load(section: String, force: Boolean, maxAgeMs: Long = 12 * 3_600_000L): List<String> = withContext(Dispatchers.IO) {
 		val errors = ArrayList<String>()
 		val all = ArrayList<Channel>()
 		for (src in prefs.sources) {
 			val cache = cacheFile(src, section)
 			// Providers add and drop channels: a cache older than 12 hours is fetched again.
-			val fresh = cache.exists() && System.currentTimeMillis() - cache.lastModified() < 12 * 3_600_000L
+			val fresh = cache.exists() && System.currentTimeMillis() - cache.lastModified() < maxAgeMs
 			all += if (!force && fresh) {
 				try {
 					readCache(cache)

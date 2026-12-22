@@ -61,4 +61,30 @@ class RecurringRulesTest {
 		Recorder.noteRecorded(ctx, "s:1", "News", seedStart, seedStart + 1_800_000L)
 		assertEquals(listOf(RecordedEntry("s:1", "News", seedStart, seedStart + 1_800_000L)), Recorder.recorded(ctx))
 	}
+
+	@Test fun paddingDoesNotHideTheEpisodeRightAfterAScheduledOne() {
+		val next = p(seedStart + 1_800_000L)
+		val padded = listOf(Recorder.Scheduled(1, "s:1", "Ch", "News", seedStart, seedStart + 1_800_000L + 120_000L))
+		assertEquals(listOf(next), RecurringRules.unseen(listOf(seed, next), padded, emptySet(), emptyList(), seedStart - day, 0, 120_000L))
+	}
+
+	@Test fun aRunningRecordingGivesUpOnlyItsPaddingToTheNextOne() {
+		val min = 60_000L
+		// Ends 21:00 plus two minutes; the next programme starts at 21:00.
+		assertEquals(100 * min, Recorder.handoverAt(102 * min, 100 * min, 0, 2 * min))
+		// The next one starts a minute into the padding.
+		assertEquals(101 * min, Recorder.handoverAt(102 * min, 101 * min, 0, 2 * min))
+		// Early padding on the next one never cuts the programme that is on.
+		assertEquals(100 * min, Recorder.handoverAt(102 * min, 95 * min, 5 * min, 2 * min))
+		// Programmes that really overlap, and a recording without an end, are left alone.
+		assertEquals(null, Recorder.handoverAt(102 * min, 90 * min, 0, 2 * min))
+		assertEquals(null, Recorder.handoverAt(0, 100 * min, 0, 2 * min))
+	}
+
+	@Test fun recordingsScheduledInTheSameMillisecondKeepTheirOwnIds() {
+		val ctx = RuntimeEnvironment.getApplication()
+		val ch = Channel("s", "ids", "Ch", "", "http://h/1.ts")
+		repeat(20) { Recorder.schedule(ctx, ch, "Show", seedStart + it * day, seedStart + it * day + 1_800_000L) }
+		assertEquals(20, Recorder.scheduled(ctx).filter { it.channelKey == ch.key }.map { it.id }.toSet().size)
+	}
 }
