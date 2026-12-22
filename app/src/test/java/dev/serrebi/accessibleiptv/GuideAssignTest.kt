@@ -83,8 +83,10 @@ class GuideAssignTest {
 
 	@Test fun oneDeadGuideAddressDoesNotKeepTheOthersOut() {
 		val good = listOf(server.url + "/g.xml")
-		val channels = listOf(bbc, ch("ITV", "itv.uk"))
+		server.text("/g.xml", xml(mapOf("bbc1.uk" to "BBC One", "itv.uk" to "ITV"), listOf(Triple("bbc1.uk", now - h / 2, "A"), Triple("itv.uk", now - h / 2, "B"))))
+		val channels = listOf(ch("BBC One", "bbc1.uk"), ch("ITV", "itv.uk"))
 		val alone = epg.import(good, channels, now - 24 * h, now + 48 * h) {}
+		assertEquals(2, alone)
 		assertEquals(alone, epg.import(listOf(server.url + "/missing.php") + good, channels, now - 24 * h, now + 48 * h) {})
 		org.junit.Assert.assertThrows(java.io.IOException::class.java) { epg.import(listOf(server.url + "/missing.php"), channels, now - 24 * h, now + 48 * h) {} }
 	}
