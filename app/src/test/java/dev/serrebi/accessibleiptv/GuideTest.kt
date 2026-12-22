@@ -117,8 +117,24 @@ class GuideTest {
 	@Test fun aFailedImportKeepsTheOldGuide() {
 		server.text("/g.xml", xml(standard, ab))
 		import("/g.xml")
-		try { import("/g.xml", "/missing.xml"); fail() } catch (_: java.io.IOException) {}
+		try { import("/missing.xml"); fail() } catch (_: java.io.IOException) {}
 		assertEquals("A", epg.nowNext(bbc, now).now?.title)
+		assertNoStagingTables()
+	}
+
+	@Test fun aGuideThatGoesMissingKeepsItsProgrammesWhileTheOthersUpdate() {
+		val itv = ch("ITV", "itv.uk")
+		fun both(vararg paths: String) = epg.import(paths.map { server.url + it }, listOf(bbc, itv), now - 24 * h, now + 48 * h) {}
+		server.text("/g.xml", xml(mapOf("bbc1.uk" to "BBC One"), listOf(P("bbc1.uk", now - h, now + h, "Old"))))
+		server.text("/i.xml", xml(mapOf("itv.uk" to "ITV"), listOf(P("itv.uk", now - h, now + h, "Kept"))))
+		both("/g.xml", "/i.xml")
+		server.text("/g.xml", xml(mapOf("bbc1.uk" to "BBC One"), listOf(P("bbc1.uk", now - h, now + h, "New"))))
+		// Cut off part-way: nothing of the half guide may stay.
+		server.text("/i.xml", xml(mapOf("itv.uk" to "ITV"), listOf(P("itv.uk", now - h, now + h, "Half"))).substringBefore("</tv>") + "<programme")
+		both("/g.xml", "/i.xml")
+		assertEquals("New", epg.nowNext(bbc, now).now?.title)
+		assertEquals("Kept", epg.nowNext(itv, now).now?.title)
+		assertEquals(1, epg.schedule(itv, now - 24 * h, now + 24 * h).size)
 		assertNoStagingTables()
 	}
 
