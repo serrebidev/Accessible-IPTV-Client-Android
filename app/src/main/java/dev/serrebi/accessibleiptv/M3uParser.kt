@@ -125,7 +125,7 @@ object M3uParser {
 	fun splitHeaders(url: String): Pair<String, Map<String, String>> {
 		val bar = url.indexOf('|')
 		if (bar < 0) return url to emptyMap()
-		val headers = url.substring(bar + 1).split('&').mapNotNull { part ->
+		val headers = url.substring(bar + 1).split('&', '|').mapNotNull { part ->
 			val eq = part.indexOf('=')
 			if (eq <= 0) null else {
 				val k = part.substring(0, eq).trim().let { canonicalHeaders[it.lowercase()] ?: it }

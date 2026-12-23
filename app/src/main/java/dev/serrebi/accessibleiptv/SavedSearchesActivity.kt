@@ -96,17 +96,7 @@ class SavedSearchesActivity : ListScreen() {
 	}
 
 	private fun showResults(s: SavedSearches.Search) {
-		lifecycleScope.launch {
-			val programmes = withContext(Dispatchers.IO) {
-				val out = ArrayList<Programme>()
-				for (ch in app.channels.filter { it.isLive }) {
-					if (s.channelKeys.isNotEmpty() && ch.key !in s.channelKeys) continue
-					out += app.epg.schedule(ch, System.currentTimeMillis(), System.currentTimeMillis() + SavedSearches.WINDOW_MS)
-				}
-				out
-			}
-			startActivity(SavedSearchResultsActivity.intent(this@SavedSearchesActivity, s, programmes))
-		}
+		startActivity(SavedSearchResultsActivity.intent(this, s))
 	}
 }
 
@@ -131,11 +121,28 @@ class SavedSearchResultsActivity : ListScreen() {
 			bindRow(row, "${l1.text}, ${l2.text}", { alert(p.title, p.description.ifBlank { l2.text.toString() }) }, actions)
 		}
 		list.adapter = adapter
-		val outcome = SavedSearches.match(search(), programmes())
-		adapter.submit(outcome.matches)
-		heading.text = getString(R.string.search_results_count, outcome.matches.size)
-		if (outcome.truncated) status.status(getString(R.string.matches_truncated))
-		if (outcome.matches.isEmpty()) status.status(getString(R.string.no_matches))
+		status.status(getString(R.string.loading))
+		lifecycleScope.launch {
+			// Searched here, not handed over in the Intent: a big guide does not fit in one and crashed the app.
+			val outcome = withContext(Dispatchers.IO) { find(search()) }
+			adapter.submit(outcome.matches)
+			heading.text = getString(R.string.search_results_count, outcome.matches.size)
+			status.status(when {
+				outcome.truncated -> getString(R.string.matches_truncated)
+				outcome.matches.isEmpty() -> getString(R.string.no_matches)
+				else -> heading.text.toString()
+			})
+		}
+	}
+
+	private fun find(s: SavedSearches.Search): SavedSearches.Outcome {
+		val now = System.currentTimeMillis()
+		val found = ArrayList<Programme>()
+		for (ch in app.channels) {
+			if (!ch.isLive || (s.channelKeys.isNotEmpty() && ch.key !in s.channelKeys)) continue
+			found += SavedSearches.match(s, app.epg.schedule(ch, now, now + SavedSearches.WINDOW_MS), now).matches
+		}
+		return SavedSearches.match(s, found, now)
 	}
 
 	private fun channelFor(p: Programme): Channel = app.channels.firstOrNull { it.key == p.channelKey }
@@ -146,19 +153,10 @@ class SavedSearchResultsActivity : ListScreen() {
 		(intent.getStringArrayExtra("ch") ?: emptyArray()).toSet(),
 	)
 
-	private fun programmes(): List<Programme> {
-		val a = intent.getStringArrayExtra("progs") ?: return emptyList()
-		return a.mapNotNull { line ->
-			val parts = line.split("\u0001")
-			if (parts.size < 5) null else Programme(parts[0], parts[1].toLongOrNull() ?: 0, parts[2].toLongOrNull() ?: 0, parts[3], parts.getOrNull(5) ?: "", parts[4])
-		}
-	}
-
 	companion object {
-		fun intent(c: android.content.Context, s: SavedSearches.Search, programmes: List<Programme>): android.content.Intent =
+		fun intent(c: android.content.Context, s: SavedSearches.Search): android.content.Intent =
 			android.content.Intent(c, SavedSearchResultsActivity::class.java)
 				.putExtra("id", s.id).putExtra("q", s.query).putExtra("d", s.description)
 				.putExtra("ch", s.channelKeys.toTypedArray())
-				.putExtra("progs", programmes.map { listOf(it.channelKey, it.start.toString(), it.stop.toString(), it.title, it.channelName, it.description).joinToString("\u0001") }.toTypedArray())
 	}
 }

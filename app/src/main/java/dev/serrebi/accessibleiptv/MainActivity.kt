@@ -550,8 +550,9 @@ class MainActivity : AppCompatActivity() {
 		if (!Updater.ensureInstallAllowed(this)) { status.status(getString(R.string.allow_installs)); return }
 		status.status(getString(R.string.downloading_update))
 		lifecycleScope.launch {
-			val apk = withContext(Dispatchers.IO) { runCatching { Updater.download(this@MainActivity, r) } }
-			apk.onSuccess { Updater.install(this@MainActivity, it); status.status(getString(R.string.installing_update)) }
+			// Handing the file over can fail too (no space left), and is no work for the main thread.
+			val handed = withContext(Dispatchers.IO) { runCatching { Updater.install(this@MainActivity, Updater.download(this@MainActivity, r)) } }
+			handed.onSuccess { status.status(getString(R.string.installing_update)) }
 				.onFailure { status.status(getString(R.string.update_failed, it.message.orEmpty())) }
 		}
 	}

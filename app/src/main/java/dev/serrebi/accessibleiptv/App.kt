@@ -125,19 +125,23 @@ class App : Application() {
 
 	/**
 	 * Channel ids can change under the user (0.2.5 and older used list position; a provider
-	 * may renumber its tvg-ids). Favourites, remembered tracks, recent and scheduled
-	 * recordings follow their channel by stream URL, so nobody has to set them again.
+	 * may renumber its tvg-ids). Everything saved per channel, schedules and reminders included,
+	 * follows its channel by stream URL, so nobody has to set them again.
 	 */
 	private fun migrateKeys(oldCache: File, fresh: List<Channel>) {
 		if (fresh.isEmpty() || !oldCache.exists()) return
 		val old = runCatching { readCache(oldCache) }.getOrDefault(emptyList())
-		// First occurrence wins: two entries sharing a URL must not steal the move.
+		// An entry that is still there keeps its keys. Else the first with its URL takes them:
+		// two entries sharing a URL must not steal the move.
+		val same = fresh.associateBy { it.key to it.url }
 		val byUrl = HashMap<String, Channel>()
 		fresh.forEach { byUrl.putIfAbsent(it.url, it) }
-		val moved = old.mapNotNull { o -> byUrl[o.url]?.let { o.key to it.key } }.toMap().filter { (a, b) -> a != b }
+		val pairs = old.mapNotNull { o -> (same[o.key to o.url] ?: byUrl[o.url])?.let { o to it } }.filter { (o, n) -> o.id != n.id || o.tvgId != n.tvgId || o.name != n.name }
+		val moved = pairs.associate { (o, n) -> o.key to n.key }.filter { (a, b) -> a != b }
+		prefs.remapChannelKeys(moved, pairs.associate { (o, n) -> GuideAssign.key(o) to GuideAssign.key(n) })
 		if (moved.isEmpty()) return
-		prefs.remapChannelKeys(moved)
 		Recorder.remap(this, moved)
+		Reminders.remap(this, moved)
 	}
 
 	/** Playlist text from a URL or from a file the user picked (content://). */

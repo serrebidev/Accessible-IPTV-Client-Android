@@ -35,9 +35,18 @@ class Prefs(context: Context) {
 
 	@Synchronized fun setSourceEpgUrl(id: String, url: String) { sources = sources.map { if (it.id == id) it.copy(epgUrl = url) else it } }
 
-	/** Moves favourites, remembered tracks and recent keys after the channel ids changed. */
-	@Synchronized fun remapChannelKeys(moved: Map<String, String>) {
+	/**
+	 * Moves what is saved per channel after the channel ids changed. [moved] maps channel
+	 * keys, [movedGuide] maps [GuideAssign.key]s (favourite lists and guide assignments).
+	 */
+	@Synchronized fun remapChannelKeys(moved: Map<String, String>, movedGuide: Map<String, String> = emptyMap()) {
+		if (movedGuide.isNotEmpty()) {
+			favouriteLists = favouriteLists.map { l -> l.copy(entries = l.entries.map { e -> movedGuide[e.key]?.let { e.copy(key = it) } ?: e }) }
+			epgOverrides = epgOverrides.mapKeys { movedGuide[it.key] ?: it.key }
+		}
 		if (moved.isEmpty()) return
+		savedSearches = savedSearches.map { s -> s.copy(channelKeys = s.channelKeys.mapTo(HashSet()) { moved[it] ?: it }) }
+		resume = resume.map { (k, p) -> (moved[k] ?: k) to p }
 		favorites = favorites.mapTo(HashSet()) { moved[it] ?: it }
 		recent = recent.map { moved[it] ?: it }
 		val t = tracks

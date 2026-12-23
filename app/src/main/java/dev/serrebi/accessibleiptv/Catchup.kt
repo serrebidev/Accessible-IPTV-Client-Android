@@ -3,6 +3,7 @@ package dev.serrebi.accessibleiptv
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
 /** Catch-up (archive) URLs, ported from the desktop client's rules. */
@@ -62,7 +63,7 @@ object Catchup {
 	fun url(ch: Channel, startMs: Long, endMs: Long, zone: ZoneId = ZoneId.systemDefault(), nowMs: Long = System.currentTimeMillis()): String? {
 		val (start, end) = shiftedWindow(startMs, endMs, ch.attrs["catchup-offset"]?.toDoubleOrNull() ?: 0.0)
 		val durationMin = maxOf(1L, (endMs - startMs) / 60_000)
-		val source = ch.attrs["catchup-source"].orEmpty().trim()
+		val source = ch.attrs["catchup-source"].orEmpty().trim().ifEmpty { implicitSource(ch) }
 		val (base, headerTail) = ch.url.indexOf('|').let { if (it < 0) ch.url to "" else ch.url.substring(0, it) to ch.url.substring(it) }
 
 		if (source.isEmpty()) {
@@ -77,7 +78,7 @@ object Catchup {
 
 		if (tokens.any { it.first in source }) {
 			var expanded = source
-			for ((t, kind) in tokens) expanded = expanded.replace(t, value(kind, start, end, nowMs, zone))
+			for ((t, kind) in tokens) expanded = expanded.replace(t, value(kind, start, end, nowMs, wallClock(start, ch, zone), wallClock(end, ch, zone)))
 			// catchup="default": the template is the whole archive URL, not a tail for the live one.
 			if (expanded.startsWith("http://", true) || expanded.startsWith("https://", true)) return expanded + headerTail
 			if ('?' in base && expanded.startsWith("?")) expanded = "&" + expanded.substring(1)
@@ -98,6 +99,16 @@ object Catchup {
 		return url + headerTail
 	}
 
+	/**
+	 * The template of a known provider that only sends `timeshift` (Python
+	 * `_implicit_catchup_source`): teleelevidenie leaves catchup-source out of its newer playlists.
+	 */
+	private fun implicitSource(ch: Channel): String {
+		if (!ch.attrs["catchup"].isNullOrBlank() || (archiveWindowDays(ch.attrs["timeshift"]) ?: 0) <= 0) return ""
+		val host = runCatching { java.net.URI(ch.url.substringBefore('|').trim()).host }.getOrNull().orEmpty().lowercase().trimEnd('.')
+		return if (host == "teleelevidenie.com" || host.endsWith(".teleelevidenie.com")) "?utc=\${start}&lutc=\${timestamp}" else ""
+	}
+
 	/** Archive start on the provider's clock: "UTC" (Dispatcharr), an IANA zone, else local. */
 	private fun wallClock(ms: Long, ch: Channel, zone: ZoneId) = Instant.ofEpochMilli(ms).atZone(
 		when (val tz = ch.attrs["catchup-timezone"].orEmpty().trim()) {
@@ -107,9 +118,7 @@ object Catchup {
 		},
 	)
 
-	private fun value(kind: String, start: Long, end: Long, now: Long, zone: ZoneId): String {
-		val s = Instant.ofEpochMilli(start).atZone(zone)
-		val e = Instant.ofEpochMilli(end).atZone(zone)
+	private fun value(kind: String, start: Long, end: Long, now: Long, s: ZonedDateTime, e: ZonedDateTime): String {
 		return when (kind) {
 			"start" -> (start / 1000).toString()
 			"end" -> (end / 1000).toString()

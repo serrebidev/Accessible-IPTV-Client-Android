@@ -165,6 +165,18 @@ class ParsingTest {
 	private fun ch(url: String, attrs: Map<String, String>) = Channel("s", "1", "C", "G", url, attrs = attrs)
 	private val start = 1_760_000_400_000L // 2025-10-09 09:00 UTC
 
+	@Test fun aTimeshiftOnlyTeleelevidenieChannelHasCatchup() {
+		val c = ch("http://a.teleelevidenie.com/x.m3u8?t=1|User-Agent=X", mapOf("timeshift" to "3"))
+		assertEquals("http://a.teleelevidenie.com/x.m3u8?t=1&utc=${start / 1000}&lutc=5|User-Agent=X", Catchup.url(c, start, start + 60_000, ZoneOffset.UTC, 5_000))
+		assertNull("no archive", Catchup.url(c.copy(attrs = mapOf("timeshift" to "0")), start, start + 60_000))
+		assertNull("another host", Catchup.url(c.copy(url = "http://notteleelevidenie.com/x.m3u8"), start, start + 60_000))
+	}
+
+	@Test fun dateTokensUseTheProvidersClock() {
+		val c = ch("http://h/s.m3u8", mapOf("catchup-source" to "http://a/{H}{M}?s={utc}", "catchup-timezone" to "UTC"))
+		assertEquals("http://a/0900?s=${start / 1000}", Catchup.url(c, start, start + 60_000, ZoneId.of("America/New_York")))
+	}
+
 	@Test fun xtreamCatchupKeepsQueryAndHeaders() {
 		val url = Catchup.url(ch("http://h/live/u/p/42.ts?token=t|User-Agent=X", mapOf("catchup" to "xc")), start, start + 3_600_000, ZoneOffset.UTC)
 		assertEquals("http://h/timeshift/u/p/60/2025-10-09:09-00/42.ts?token=t|User-Agent=X", url)

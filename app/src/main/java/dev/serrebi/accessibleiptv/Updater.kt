@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.provider.Settings
+import android.widget.Toast
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
@@ -113,9 +114,14 @@ object Updater {
 
 	class InstallReceiver : BroadcastReceiver() {
 		override fun onReceive(c: Context, intent: Intent) {
-			if (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -1) == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-				val confirm = androidx.core.content.IntentCompat.getParcelableExtra(intent, Intent.EXTRA_INTENT, Intent::class.java) ?: return
-				c.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+			when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -1)) {
+				PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+					val confirm = androidx.core.content.IntentCompat.getParcelableExtra(intent, Intent.EXTRA_INTENT, Intent::class.java) ?: return
+					c.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+				}
+				// Installed, or the user said no: nothing to report.
+				PackageInstaller.STATUS_SUCCESS, PackageInstaller.STATUS_FAILURE_ABORTED -> Unit
+				else -> Toast.makeText(c, c.getString(R.string.update_failed, intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE).orEmpty()), Toast.LENGTH_LONG).show()
 			}
 		}
 	}

@@ -65,6 +65,16 @@ object Reminders {
 		c.getSystemService(AlarmManager::class.java).cancel(intent(c, r.id))
 	}
 
+	/** Moves reminders when channel ids changed under them; the alarm id is made from the key. */
+	@Synchronized fun remap(c: Context, moved: Map<String, String>) {
+		val list = all(c)
+		val changed = list.filter { it.channelKey in moved }
+		if (changed.isEmpty()) return
+		save(c, list.map { if (it.channelKey in moved) it.copy(channelKey = moved.getValue(it.channelKey)) else it }.distinctBy { it.id })
+		changed.forEach { c.getSystemService(AlarmManager::class.java).cancel(intent(c, it.id)) }
+		rearm(c)
+	}
+
 	private fun arm(c: Context, r: Reminder) {
 		val am = c.getSystemService(AlarmManager::class.java)
 		val at = maxOf(System.currentTimeMillis() + 1_000, r.notifyAt)

@@ -255,6 +255,15 @@ class AppTest {
 		assertEquals(1, Recorder.scheduled(app).size)
 	}
 
+	@Test fun aFavouriteStaysOnItsEntryWhenAnotherSharesTheStream() {
+		server.text("/list.m3u", "#EXTM3U\n#EXTINF:-1 tvg-id=\"a\",One\nhttp://h/1.ts\n#EXTINF:-1 tvg-id=\"b\",Two\nhttp://h/1.ts")
+		load(force = true)
+		val two = app.channels.first { it.name == "Two" }
+		app.prefs.toggleFavorite(two.key)
+		load(force = true)
+		assertEquals(setOf(two.key), app.prefs.favorites)
+	}
+
 	@Test fun renumberedChannelsKeepSchedulesTracksAndRecent() {
 		load()
 		val bbc = app.channels.first { it.name == "BBC One" }
@@ -263,6 +272,11 @@ class AppTest {
 		app.prefs.addRecent(bbc.key)
 		val start = System.currentTimeMillis() + 3_600_000
 		Recorder.schedule(app, bbc, "News", start, start + 1_800_000)
+		assertTrue(Reminders.add(app, Programme(bbc.key, start, start + 1_800_000, "News"), bbc))
+		app.prefs.setEpgOverride(bbc, "guide.bbc")
+		app.prefs.savedSearches = listOf(SavedSearches.newSearch("news", false, setOf(bbc.key))!!)
+		val lists = FavouriteLists.create(emptyList(), "Mine")
+		app.prefs.favouriteLists = FavouriteLists.add(lists, lists[0].id, bbc)
 		// The provider renumbers its ids: same streams, new keys.
 		server.text("/list.m3u", playlist.replace("tvg-id=\"bbc1.uk\"", "tvg-id=\"bbc1.new\""))
 		load(force = true)
@@ -272,5 +286,9 @@ class AppTest {
 		assertEquals("the remembered track followed", "English", app.prefs.rememberedTrack(moved.key))
 		assertEquals("recent followed", moved.key, app.prefs.recent.first())
 		assertEquals("the scheduled recording followed", moved.key, Recorder.scheduled(app).single().channelKey)
+		assertEquals("the reminder followed", moved.key, Reminders.all(app).single().channelKey)
+		assertEquals("the guide assignment followed", "guide.bbc", GuideAssign.assigned(app.prefs.epgOverrides, moved))
+		assertEquals("the saved search followed", setOf(moved.key), app.prefs.savedSearches.single().channelKeys)
+		assertEquals("the favourite list followed", moved.key, FavouriteLists.resolve(app.prefs.favouriteLists.single(), app.channels).single().second?.key)
 	}
 }

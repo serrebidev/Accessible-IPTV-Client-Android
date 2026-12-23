@@ -98,13 +98,13 @@ object SavedSearches {
 		val prefs = Prefs(c)
 		val searches = prefs.savedSearches
 		if (searches.isEmpty()) return 0
-		var seen = normalizeSeen(prefs.savedSearchSeen, now)
+		val seen = HashMap(normalizeSeen(prefs.savedSearchSeen, now))
 		var fresh = 0
 		for (s in searches) {
 			for (p in match(s, programmes, now).matches) {
 				val id = identity(s, p)
 				if (id !in seen) fresh++
-				seen = seen + (id to p.stop)
+				seen[id] = p.stop
 			}
 		}
 		prefs.savedSearchSeen = normalizeSeen(seen, now)

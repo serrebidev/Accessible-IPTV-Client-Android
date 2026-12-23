@@ -31,6 +31,9 @@ class CoreTest {
 		assertEquals("http://a/b.ts", url)
 		assertEquals("VLC", h["User-Agent"])
 		assertEquals("http://x", h["Referer"])
+		val piped = M3uParser.splitHeaders("http://a/b.ts|User-Agent=VLC|Referer=http://x").second
+		assertEquals("VLC", piped["User-Agent"])
+		assertEquals("http://x", piped["Referer"])
 		assertEquals("a lower-case name is the same header", "Zebra", M3uParser.splitHeaders("http://a/b.ts|user-agent=Zebra").second["User-Agent"])
 	}
 
