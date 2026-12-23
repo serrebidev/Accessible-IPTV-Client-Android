@@ -67,7 +67,7 @@ jobs:
           echo "$KEYSTORE" | base64 -d > "$key"
           keytool -list -v -keystore "$key" -storepass android -alias androiddebugkey | grep 'E6:86:D1:94' > /dev/null || { echo "secret is not the owner's key"; exit 1; }
 
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Build
         run: ./gradlew --no-daemon --warning-mode all testDebugUnitTest lintDebug assembleRelease
