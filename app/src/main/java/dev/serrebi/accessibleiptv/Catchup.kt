@@ -73,7 +73,7 @@ object Catchup {
 			val (user, pass, id) = m.destructured
 			val token = wallClock(start, ch, zone).format(tokenFmt)
 			val query = uri.rawQuery?.let { "?$it" }.orEmpty()
-			return "${uri.scheme}://${uri.rawAuthority}/timeshift/$user/$pass/$durationMin/$token/$id.ts$query$headerTail"
+			return "${uri.scheme}://${uri.rawAuthority}/timeshift/$user/$pass/$durationMin/$token/$id.${ch.attrs[Channel.CATCHUP_EXT] ?: "ts"}$query$headerTail"
 		}
 
 		if (tokens.any { it.first in source }) {
@@ -100,13 +100,16 @@ object Catchup {
 	}
 
 	/**
-	 * The template of a known provider that only sends `timeshift` (Python
+	 * `catchup="shift"` names this template (Kodi), as teleelevidenie's OTT Navigator playlist does.
+	 * Also the template of a known provider that only sends `timeshift` (Python
 	 * `_implicit_catchup_source`): teleelevidenie leaves catchup-source out of its newer playlists.
 	 */
 	private fun implicitSource(ch: Channel): String {
+		val shift = "?utc=\${start}&lutc=\${timestamp}"
+		if (ch.attrs["catchup"].equals("shift", true)) return shift
 		if (!ch.attrs["catchup"].isNullOrBlank() || (archiveWindowDays(ch.attrs["timeshift"]) ?: 0) <= 0) return ""
 		val host = runCatching { java.net.URI(ch.url.substringBefore('|').trim()).host }.getOrNull().orEmpty().lowercase().trimEnd('.')
-		return if (host == "teleelevidenie.com" || host.endsWith(".teleelevidenie.com")) "?utc=\${start}&lutc=\${timestamp}" else ""
+		return if (host == "teleelevidenie.com" || host.endsWith(".teleelevidenie.com")) shift else ""
 	}
 
 	/** Archive start on the provider's clock: "UTC" (Dispatcharr), an IANA zone, else local. */

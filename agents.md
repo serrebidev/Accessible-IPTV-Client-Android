@@ -42,6 +42,8 @@ cvs-health/android-view-accessibility-techniques.
   ids change, favourites, remembered tracks, recent and schedules move by stream URL (`migrateKeys`).
 - `Epg.kt` - SQLite guide. Import streams XMLTV (gzip sniffed), keeps only guide channels a playlist channel matches (tvg-id, then `Xmltv.nameKey`), within the catch-up window to `epgDaysAhead`.
 - `Xtream.kt` - player_api. Live URLs use `.ts`: Dispatcharr answers `.m3u8` with HTTP 500.
+  Exception: `allowed_output_formats` has m3u8 but no ts (teleelevidenie) = `.m3u8`, archive too (`catchup-ext`).
+- `Hls.download`: relative segments resolve against the address after redirects (`landed`), never the one asked for.
 - `Catchup.kt`, `AudioTracks.kt`, `M3uParser.kt`, `Xmltv.kt` - pure Kotlin ports of desktop rules; covered by `ParsingTest`.
 - M3U channel id = `tvg-id|name` (+`#n` for repeats), never list position: favourites, remembered tracks and schedules key on it.
   `#EXTVLCOPT`/`http-user-agent` headers ride in the URL's `|Key=Value` tail; `x-tvg-url` fills a blank guide URL.

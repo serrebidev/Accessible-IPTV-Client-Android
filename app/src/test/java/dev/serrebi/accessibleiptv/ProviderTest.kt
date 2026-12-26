@@ -134,7 +134,7 @@ class ProviderTest {
 
 	// ---- Xtream ----
 
-	private fun xtreamServer() {
+	private fun xtreamServer(formats: String = """["m3u8","ts","rtmp"]""") {
 		server.on("/player_api.php") { ex ->
 			val q = ex.query()
 			if (q["username"] != "me" || q["password"] != "p&w") return@on ex.reply(200, """{"user_info":{"auth":0}}""")
@@ -148,7 +148,7 @@ class ProviderTest {
 				"get_series_categories" -> """[]"""
 				"get_series" -> """[{"series_id":3,"name":"Show","plot":"About"}]"""
 				"get_series_info" -> """{"episodes":[[{"id":"100","episode_num":1,"title":"Show - S01E01 - Pilot","container_extension":"mp4","info":{"plot":"P"}}],[{"id":"200","title":""}]]}"""
-				null -> """{"user_info":{"status":"Active","exp_date":"1","is_trial":"0","active_cons":"0","max_connections":"1"}}"""
+				null -> """{"user_info":{"status":"Active","exp_date":"1","is_trial":"0","active_cons":"0","max_connections":"1","allowed_output_formats":$formats}}"""
 				else -> "[]"
 			})
 		}
@@ -168,6 +168,15 @@ class ProviderTest {
 		assertFalse(ch[1].hasCatchup)
 		// TS, and the password is escaped inside the path.
 		assertEquals("${server.url}/live/me/p%26w/10.ts", ch[0].url)
+	}
+
+	@Test fun xtreamPanelWithoutTsPlaysHls() {
+		// teleelevidenie: the .ts address answers with an HLS playlist, so nothing played.
+		xtreamServer("""["hls","m3u8"]""")
+		val ch = Xtream.liveChannels(xtream())[0]
+		assertEquals("${server.url}/live/me/p%26w/10.m3u8", ch.url)
+		val url = Catchup.url(ch, 0, 1_800_000, java.time.ZoneOffset.UTC)
+		assertEquals("${server.url}/timeshift/me/p%26w/30/1970-01-01:00-00/10.m3u8", url)
 	}
 
 	@Test fun xtreamMoviesAndSeries() {

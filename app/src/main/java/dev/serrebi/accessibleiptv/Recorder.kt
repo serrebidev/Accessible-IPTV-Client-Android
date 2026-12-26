@@ -483,7 +483,10 @@ class RecordService : Service() {
 					// The tap reconnects a live stream itself; a download (a file) ends at its end,
 					// and an HLS stream is followed one request at a time.
 					ok = when {
-						hls -> Hls.download(open = { Net.open(it, headers) }, url = plain, out = out, done = done)
+						hls -> {
+							var at: String? = null
+							Hls.download(open = { u -> Net.open(u, headers) { at = it.url.toString() } }, url = plain, out = out, done = done, landed = { at })
+						}
 						shared != null -> Recorder.copy({ shared.reader() }, out, reconnect = false, done = done)
 						else -> Recorder.copy({ Net.open(plain, headers) }, out, reconnect = false, done = done)
 					}

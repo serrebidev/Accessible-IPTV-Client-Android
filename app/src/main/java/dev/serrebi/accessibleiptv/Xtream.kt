@@ -79,6 +79,7 @@ object Xtream {
 		val cats = categories(src, "get_live_categories")
 		val user = Source.enc(src.username)
 		val pass = Source.enc(src.password)
+		val hls = hlsOnly(src)
 		val out = ArrayList<Channel>()
 		Net.forEachObject(api(src, "get_live_streams")) { o ->
 			val id = o["stream_id"].orEmpty()
@@ -88,17 +89,28 @@ object Xtream {
 				id = id,
 				name = o["name"].orEmpty(),
 				group = cats[o["category_id"]] ?: "Ungrouped",
-				// TS, not m3u8: some servers (Dispatcharr) answer m3u8 with HTTP 500.
-				url = "${src.url}/live/$user/$pass/$id.ts",
+				// TS unless the panel has none: some servers (Dispatcharr) answer m3u8 with HTTP 500.
+				url = "${src.url}/live/$user/$pass/$id.${if (hls) "m3u8" else "ts"}",
 				tvgId = o["epg_channel_id"]?.takeUnless { it == "null" }.orEmpty(),
 				attrs = buildMap {
 				if (archive) { put("catchup", "xc"); put("catchup-days", o["tv_archive_duration"].orEmpty()) }
+				if (archive && hls) put(Channel.CATCHUP_EXT, "m3u8")
 				o["num"]?.takeIf { it.isNotBlank() && it != "null" }?.let { put(Channel.CHNO, it) }
 			},
 			)
 		}
 		return out
 	}
+
+	/**
+	 * True when the account lists m3u8 but not ts as an output (teleelevidenie): its ".ts" address
+	 * answers with an HLS playlist, which cannot play as TS. Only a hint, so a failure means no.
+	 */
+	private fun hlsOnly(src: Source): Boolean = runCatching {
+		val formats = JSONObject(Net.text(api(src))).getJSONObject("user_info").getJSONArray("allowed_output_formats")
+		val names = (0 until formats.length()).map { formats.getString(it).lowercase() }
+		"m3u8" in names && "ts" !in names
+	}.getOrDefault(false)
 
 	/** category_id -> name. The returned strings are shared by every item in the group. */
 	private fun categories(src: Source, action: String): Map<String, String> {

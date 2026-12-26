@@ -102,6 +102,9 @@ data class Channel(
 		const val STALKER_SCHEME = "stalker:"
 		const val CHNO = "tvg-chno"
 
+		/** Set on channels of an HLS-only Xtream panel: its archive addresses end in this, not ts. */
+		const val CATCHUP_EXT = "catchup-ext"
+
 		/** "Go to channel number": the provider's number first, else the [n]th entry, like the desktop. */
 		fun byNumber(list: List<Channel>, n: String): Channel? {
 			val num = n.trim().toIntOrNull()?.takeIf { it > 0 } ?: return null

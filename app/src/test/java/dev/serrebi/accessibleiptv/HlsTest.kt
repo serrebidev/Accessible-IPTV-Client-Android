@@ -55,6 +55,18 @@ class HlsTest {
 		assertEquals(listOf("http://h/index.m3u8", "http://h/a.ts", "http://h/b.ts"), log)
 	}
 
+	@Test fun segmentsBelongToTheAddressARedirectLandedOn() {
+		// teleelevidenie: the playlist address redirects to another host, which has the segments.
+		val files = mapOf("http://h/play/c1.m3u8" to "#EXTM3U\n#EXTINF:4,\na.ts\n#EXT-X-ENDLIST\n", "http://cdn/tvp/a.ts" to "AAA")
+		var at: String? = null
+		val out = ByteArrayOutputStream()
+		Hls.download(
+			open = { url -> at = if (url.endsWith("m3u8")) "http://cdn/tvp/video.m3u8" else url; ByteArrayInputStream(files.getValue(url).toByteArray()) },
+			url = "http://h/play/c1.m3u8", out = out, done = { false }, sleep = {}, landed = { at },
+		)
+		assertEquals("AAA", out.toString())
+	}
+
 	@Test fun aLivePlaylistIsFollowedAndEverySegmentIsFetchedOnce() {
 		val media = listOf(
 			"#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:1\n#EXTINF:4,\ns1.ts\n",

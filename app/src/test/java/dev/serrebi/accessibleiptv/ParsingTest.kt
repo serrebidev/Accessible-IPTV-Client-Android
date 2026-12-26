@@ -177,6 +177,11 @@ class ParsingTest {
 		assertEquals("http://a/0900?s=${start / 1000}", Catchup.url(c, start, start + 60_000, ZoneId.of("America/New_York")))
 	}
 
+	@Test fun shiftCatchupNeedsNoTemplate() {
+		val c = ch("http://h/play/mpegts-c1", mapOf("catchup" to "shift", "catchup-days" to "3"))
+		assertEquals("http://h/play/mpegts-c1?utc=${start / 1000}&lutc=5", Catchup.url(c, start, start + 60_000, ZoneOffset.UTC, 5_000))
+	}
+
 	@Test fun xtreamCatchupKeepsQueryAndHeaders() {
 		val url = Catchup.url(ch("http://h/live/u/p/42.ts?token=t|User-Agent=X", mapOf("catchup" to "xc")), start, start + 3_600_000, ZoneOffset.UTC)
 		assertEquals("http://h/timeshift/u/p/60/2025-10-09:09-00/42.ts?token=t|User-Agent=X", url)

@@ -13,13 +13,18 @@ object Hls {
 	/** Failed requests in a row before a download gives up; the live copy loop allows as many. */
 	private const val MAX_MISSES = 10
 
-	/** Copies [url] into [out]: the playlist, then every segment in order, each fetched once. */
+	/**
+	 * Copies [url] into [out]: the playlist, then every segment in order, each fetched once.
+	 * [landed] is the address the last [open] ended at after redirects, when it knows: a
+	 * playlist's relative addresses belong to that one, not to the one asked for.
+	 */
 	fun download(
 		open: (String) -> InputStream,
 		url: String,
 		out: OutputStream,
 		done: () -> Boolean,
 		sleep: (Long) -> Unit = { Thread.sleep(it) },
+		landed: () -> String? = { null },
 	): Boolean {
 		var wrote = false
 		var media = url
@@ -39,15 +44,16 @@ object Hls {
 		}
 		while (!done()) {
 			val body = fetch(media)?.toString(Charsets.UTF_8) ?: continue
+			val base = landed() ?: media
 			if (!variant && isMaster(body)) {
 				// A master playlist names its renditions; the first one carries the segments.
-				media = firstVariant(body, media) ?: return wrote
+				media = firstVariant(body, base) ?: return wrote
 				variant = true
 				continue
 			}
 			if (!init) {
 				// A fragmented MP4 stream needs its initialisation segment before its media.
-				val map = mapUri(body, media)
+				val map = mapUri(body, base)
 				if (map != null) {
 					val bytes = fetch(map) ?: continue
 					out.write(bytes)
@@ -55,7 +61,7 @@ object Hls {
 				}
 				init = true
 			}
-			val segments = segments(body, media)
+			val segments = segments(body, base)
 			val sequence = mediaSequence(body)
 			// The server restarted its numbering: everything it lists now is new.
 			if (next - (sequence + segments.size) > segments.size) next = sequence
